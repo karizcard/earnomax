@@ -10,7 +10,8 @@ defined('ABSPATH') || exit;
 final class Query {
     public const KINDS = ['member' => 'عضو', 'guest' => 'مهمان ثبت‌شده', 'anonymous' => 'ناشناس'];
     public const DEVICES = ['mobile' => 'موبایل', 'tablet' => 'تبلت', 'desktop' => 'رایانه'];
-    public const PAGE_SIZE = 25;
+    private const LOG_PAGE_SIZE = 7;
+    private const TIMELINE_PAGE_SIZE = 25;
 
     private array $conditions = ['1=1'];
     private array $args = [];
@@ -203,15 +204,15 @@ final class Query {
             "SELECT COUNT(DISTINCT e.actor_key,e.category,e.item_key) total FROM $table e WHERE $where",
             $this->args
         )[0]['total'];
-        $pages = max(1, (int) ceil($count / self::PAGE_SIZE));
+        $pages = max(1, (int) ceil($count / self::LOG_PAGE_SIZE));
         $page = min($pages, max(1, $page));
         // The MAX per group selects the latest event ID while COUNT counts that group's clicks.
-        $offset = ($page - 1) * self::PAGE_SIZE;
+        $offset = ($page - 1) * self::LOG_PAGE_SIZE;
         $rows = self::select("SELECT e.*, latest.clicks FROM $table e INNER JOIN (
                 SELECT MAX(e.id) latest_id, COUNT(*) clicks $grouped
                 ORDER BY latest_id DESC LIMIT %d OFFSET %d
             ) latest ON e.id = latest.latest_id ORDER BY e.id DESC",
-            array_merge($this->args, [self::PAGE_SIZE, $offset]));
+            array_merge($this->args, [self::LOG_PAGE_SIZE, $offset]));
         return ['rows' => array_map([self::class, 'format'], $rows), 'page' => $page, 'pages' => $pages, 'count' => $count];
     }
 
@@ -219,9 +220,9 @@ final class Query {
         $table = Storage::events();
         $where = $this->where();
         $rows = self::select("SELECT e.* FROM $table e WHERE $where AND e.id < %d ORDER BY e.id DESC LIMIT %d",
-            array_merge($this->args, [$before, self::PAGE_SIZE + 1]));
-        $next = count($rows) > self::PAGE_SIZE ? (int) $rows[self::PAGE_SIZE - 1]['id'] : null;
-        return ['rows' => array_map([self::class, 'format'], array_slice($rows, 0, self::PAGE_SIZE)), 'next' => $next];
+            array_merge($this->args, [$before, self::TIMELINE_PAGE_SIZE + 1]));
+        $next = count($rows) > self::TIMELINE_PAGE_SIZE ? (int) $rows[self::TIMELINE_PAGE_SIZE - 1]['id'] : null;
+        return ['rows' => array_map([self::class, 'format'], array_slice($rows, 0, self::TIMELINE_PAGE_SIZE)), 'next' => $next];
     }
 
     public static function snapshot(): int {

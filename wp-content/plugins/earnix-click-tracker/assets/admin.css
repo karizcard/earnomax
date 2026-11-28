@@ -372,15 +372,17 @@ body.toplevel_page_earnix-click-tracker #wpcontent {
 }
 
 #earnix-click-admin .ect-table {
+    max-height: min(27rem, 54vh);
     overflow: auto;
     border: 1px solid var(--line);
     border-radius: 11px;
 }
+#earnix-click-admin .ect-table:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 #earnix-click-admin table { width: 100%; border-collapse: collapse; text-align: right; white-space: nowrap; }
 #earnix-click-admin :is(td, th) { padding: 11px 12px; border-bottom: 1px solid var(--line); }
 #earnix-click-admin tbody tr:last-child td { border-bottom: 0; }
-#earnix-click-admin th { background: var(--surface); font-weight: 750; }
+#earnix-click-admin th { position: sticky; top: 0; z-index: 1; background: var(--surface); font-weight: 750; }
 #earnix-click-admin tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface) 68%, var(--panel)); }
 #earnix-click-admin tbody tr:hover { background: color-mix(in srgb, var(--soft) 65%, var(--panel)); }
 #earnix-click-admin td bdi { display: inline-block; }

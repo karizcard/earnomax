@@ -94,9 +94,9 @@ $periods = [
         </section>
 
         <section class="ect-panel">
-            <header class="ect-section-head"><h2>لاگ کلیک‌ها</h2><span class="ect-muted">آخرین کلیک و تعداد هر کاربر برای هر مؤسسه</span></header>
+            <header class="ect-section-head"><h2 id="ect-log-title">لاگ کلیک‌ها</h2><span class="ect-muted">آخرین کلیک و تعداد هر کاربر برای هر مؤسسه</span></header>
             <p class="ect-state" data-log-status role="status" hidden></p>
-            <div class="ect-table" data-log-table>
+            <div class="ect-table" data-log-table role="region" aria-labelledby="ect-log-title" tabindex="0">
                 <table><thead><tr><th scope="col">نام</th><th scope="col">موبایل</th><th scope="col">نوع کاربر</th><th scope="col">دسته</th><th scope="col">آیتم</th><th scope="col">تاریخ شمسی</th><th scope="col">ساعت</th><th scope="col">تعداد کلیک</th><th scope="col">عملیات</th></tr></thead><tbody data-log></tbody></table>
             </div>
             <footer class="ect-pager" data-pager>

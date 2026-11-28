@@ -179,7 +179,9 @@
             body.append(tr);
         }
         page = log.page;
-        by('[data-log-table]').hidden = log.count === 0;
+        const logTable = by('[data-log-table]');
+        logTable.hidden = log.count === 0;
+        logTable.scrollTop = 0;
         by('[data-pager]').hidden = log.count === 0;
         by('[data-page-label]').textContent = 'صفحهٔ ' + number(page) + ' از ' + number(log.pages) + ' · ' + number(log.count) + ' ردیف';
         by('[data-next-page="-1"]').disabled = page <= 1;
