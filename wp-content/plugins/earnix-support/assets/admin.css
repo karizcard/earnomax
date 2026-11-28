@@ -1,0 +1,120 @@
+@font-face {
+    font-family: EarnixSupportVazirmatn;
+    src: url("vazirmatn.woff") format("woff");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+body.toplevel_page_earnix-support #wpcontent { padding-inline-start: 0; }
+#earnix-support-admin {
+    --bg: #edf3fa; --card: #fff; --surface: #f5f8fd; --ink: #172d4a; --muted: #50647d;
+    --line: #dce5ef; --accent: #08786f; --soft: #e3f5ee; --error: #942848; --alert: #fbebef;
+    --c1: #129586; --c2: #3b70bc; --c3: #795bb5; --c4: #a16222; --space: clamp(11px, 1.3vw, 22px);
+    box-sizing: border-box;
+    margin: var(--space);
+    padding: var(--space);
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    background: radial-gradient(ellipse at 90% 0%, #dceafa, transparent 35%), var(--bg);
+    color: var(--ink);
+    font: 400 14px/1.7 EarnixSupportVazirmatn, Tahoma, sans-serif;
+}
+
+#earnix-support-admin[data-theme="dark"] {
+    --bg: #0e1828; --card: #16243a; --surface: #1d2d46; --ink: #edf5ff; --muted: #afc2d9;
+    --line: #30445e; --accent: #84e4d6; --soft: #1c403f; --error: #ffb9cc; --alert: #4b2738;
+    --c1: #45bfb1; --c2: #89aaf3; --c3: #bca0f0; --c4: #efb273;
+    background-image: radial-gradient(ellipse at 90% 0%, #182b46, transparent 35%);
+    color-scheme: dark;
+}
+
+#earnix-support-admin * { box-sizing: border-box; }
+#earnix-support-admin [hidden] { display: none !important; }
+#earnix-support-admin :is(h1,h2,h3,p) { margin: 0; color: inherit; }
+#earnix-support-admin h1 { font-size: clamp(23px, 3vw, 37px); line-height: 1.28; padding: 0; font-weight: 780; }
+#earnix-support-admin h2 { font-size: 17px; font-weight: 750; }
+#earnix-support-admin h3 { font-size: 15px; }
+#earnix-support-admin .esa-hero {
+    padding: clamp(14px, 2vw, 27px);
+    margin-bottom: var(--space);
+    border-radius: 15px;
+    background: radial-gradient(ellipse at 90% 0%, #255979, transparent 67%), linear-gradient(117deg,#0d223f,#106463);
+    color: #f4f9ff;
+    box-shadow: 0 8px 24px #091e4128;
+}
+#earnix-support-admin .esa-hero p { color: #a9eee1; font-weight: 700; }
+#earnix-support-admin :is(.esa-hero,.esa-head,.esa-actions,.esa-pager) { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+#earnix-support-admin :is(.esa-hero,.esa-head) { justify-content: space-between; }
+#earnix-support-admin .esa-head { margin-bottom: 12px; }
+#earnix-support-admin :is(button,input,select,textarea) {
+    min-height: 38px; max-width: 100%; margin: 0; padding: 6px 10px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+    color: var(--ink); font: inherit; box-shadow: none;
+}
+#earnix-support-admin :is(button,input,select,textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#earnix-support-admin button { cursor: pointer; font-weight: 650; }
+#earnix-support-admin button:hover:not(:disabled) { border-color: var(--accent); }
+#earnix-support-admin button:disabled { opacity: .55; cursor: default; }
+#earnix-support-admin .es-primary { background: #087a71; border-color: #087a71; color: white; }
+#earnix-support-admin .esa-hero button { background: #fff2; color: #f4f9ff; border-color: #c3d9e973; }
+#earnix-support-admin .esa-hero [data-presence][aria-pressed="true"] { background: #a5efdf; color: #144139; }
+#earnix-support-admin .esa-card {
+    min-width: 0; padding: var(--space); border: 1px solid var(--line); border-radius: 13px; background: var(--card);
+    box-shadow: 0 12px 28px #1126490b;
+}
+#earnix-support-admin .esa-metrics { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: var(--space); margin-bottom: var(--space); }
+#earnix-support-admin [data-metric] { --key: var(--c1); border-block-start: 3px solid var(--key); background: linear-gradient(150deg,color-mix(in srgb,var(--key) 11%,transparent),transparent 74%),var(--card); }
+#earnix-support-admin [data-metric="pending"] { --key: var(--c4); }
+#earnix-support-admin [data-metric="answered"] { --key: var(--c2); }
+#earnix-support-admin [data-metric="closed"] { --key: var(--c3); }
+#earnix-support-admin [data-metric="average"] { --key: #64d4c3; background: linear-gradient(127deg,#11253f,#194a5b); color: #f5fbff; }
+#earnix-support-admin [data-metric] h2 { font-size: 14px; }
+#earnix-support-admin [data-metric] strong { display: block; margin-top: 5px; font-size: clamp(20px, 2.7vw, 37px); line-height: 1.22; }
+#earnix-support-admin .esa-filters { display: grid; grid-template-columns: minmax(150px,1.55fr) repeat(4,minmax(0,1fr)); gap: 8px; margin-bottom: 12px; }
+#earnix-support-admin .esa-filters .esa-actions { grid-column: 1 / -1; }
+#earnix-support-admin label { display: grid; gap: 4px; align-content: start; font-weight: 620; }
+#earnix-support-admin label :is(input,select,textarea) { width: 100%; max-width: none; min-width: 0; }
+#earnix-support-admin label select { appearance: auto; background-image: none; padding-inline-end: 20px; }
+#earnix-support-admin [data-unread] { border-radius: 20px; background: var(--soft); color: var(--accent); padding: 3px 9px; }
+#earnix-support-admin .esa-table { overflow: auto; border: 1px solid var(--line); border-radius: 9px; }
+#earnix-support-admin table { width: 100%; border-collapse: collapse; white-space: nowrap; text-align: right; }
+#earnix-support-admin :is(td,th) { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+#earnix-support-admin th { background: var(--surface); }
+#earnix-support-admin tr[data-unread] { background: color-mix(in srgb,var(--soft) 48%,var(--card)); }
+#earnix-support-admin .esa-subject { max-width: 320px; white-space: normal; overflow-wrap: anywhere; }
+#earnix-support-admin .esa-chip { display: inline-block; padding: 1px 8px; border-radius: 20px; color: var(--muted); background: var(--surface); }
+#earnix-support-admin .esa-chip:is([data-status="open"],[data-status="answered"]) { background: var(--soft); color: var(--accent); }
+#earnix-support-admin .esa-chip:is([data-priority="high"],[data-priority="urgent"]) { background: var(--alert); color: var(--error); }
+#earnix-support-admin .esa-pager { justify-content: center; margin-top: 13px; color: var(--muted); }
+#earnix-support-admin .esa-notice { padding: 9px 12px; margin-bottom: 11px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 8px; }
+#earnix-support-admin .esa-notice[data-error] { background: var(--alert); color: var(--error); }
+#earnix-support-admin dialog { width: min(1050px,calc(100% - 24px)); max-width: none; max-height: calc(100% - 26px); margin: auto; padding: var(--space); border-radius: 15px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+#earnix-support-admin dialog::backdrop { background: #0b1733aa; }
+#earnix-support-admin .esa-detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; margin-top: 12px; }
+#earnix-support-admin .esa-settings,
+#earnix-support-admin .esa-reply,
+#earnix-support-admin [data-template-form] { display: grid; gap: 8px; margin-top: 10px; }
+#earnix-support-admin .esa-summary,
+#earnix-support-admin .es-message-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+#earnix-support-admin .esa-thread { display: grid; gap: 7px; background: var(--surface); border-radius: 8px; padding: 9px; max-height: 42vh; overflow: auto; }
+#earnix-support-admin .es-message { width: fit-content; max-width: 96%; padding: 6px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+#earnix-support-admin .es-message[data-sender="agent"] { margin-inline-start: auto; background: var(--soft); }
+#earnix-support-admin .es-message[data-internal] { background: var(--alert); color: var(--error); }
+#earnix-support-admin .es-message-time { display: block; color: var(--muted); font-size: 11px; }
+#earnix-support-admin .es-message-text { margin-top: 3px; }
+#earnix-support-admin .es-sources { padding-inline-start: 15px; }
+#earnix-support-admin a { color: var(--accent); }
+#earnix-support-admin .esa-templates { width: min(520px,calc(100% - 24px)); }
+#earnix-support-admin [data-templates] { margin: 0; padding: 0; list-style: none; }
+#earnix-support-admin [data-templates] li { display: flex; justify-content: space-between; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+
+@media (max-width: 1020px) {
+    #earnix-support-admin .esa-filters { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    #earnix-support-admin .esa-detail { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+    #earnix-support-admin :is(.esa-metrics,.esa-filters) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 400px) {
+    #earnix-support-admin { margin-inline: 7px; --space: 8px; }
+}
