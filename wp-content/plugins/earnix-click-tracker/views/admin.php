@@ -77,7 +77,7 @@ $periods = [
                     </div>
                     <ul class="ect-list" data-audience></ul>
                 </div>
-                <p class="ect-muted">یکتایی غیراعضا و ناشناس‌ها بر اساس مرورگر و تقریبی است.</p>
+                <p class="ect-muted">یکتایی غیراعضا و ناشناس‌ها بر اساس نشست مرورگر و تقریبی است.</p>
             </article>
         </section>
 

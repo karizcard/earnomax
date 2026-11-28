@@ -4,7 +4,9 @@ namespace Earnix\ClickTracker;
 defined('ABSPATH') || exit;
 
 final class Frontend {
-    private const COOKIE = 'earnix_click_session';
+    private const COOKIE = 'earnix_click_browser_session';
+    private const LEGACY_COOKIE = 'earnix_click_session';
+    private const TOKEN_MAX_AGE = 30 * DAY_IN_SECONDS;
 
     public static function hooks(): void {
         foreach (['wp_ajax_', 'wp_ajax_nopriv_'] as $prefix) {
@@ -81,20 +83,24 @@ final class Frontend {
         if (!preg_match('/\A([0-9a-f]{32})\.([0-9]{10})\.([0-9a-f]{64})\z/', $token, $parts)) {
             return false;
         }
-        return (int) $parts[2] > time() && hash_equals(self::hash('token:' . $parts[1] . '.' . $parts[2]), $parts[3]);
+        return (int) $parts[2] > time() && hash_equals(self::hash('browser-token:' . $parts[1] . '.' . $parts[2]), $parts[3]);
     }
 
-    private static function set_token(string $id): string {
-        $expires = time() + 30 * DAY_IN_SECONDS;
-        $payload = $id . '.' . $expires;
-        $token = $payload . '.' . self::hash('token:' . $payload);
-        setcookie(self::COOKIE, $token, [
+    private static function cookie_options(int $expires): array {
+        return [
             'expires' => $expires,
             'path' => defined('COOKIEPATH') && COOKIEPATH ? COOKIEPATH : '/',
             'secure' => is_ssl(),
             'httponly' => true,
             'samesite' => 'Lax',
-        ]);
+        ];
+    }
+
+    private static function set_token(string $id): string {
+        $payload = $id . '.' . (time() + self::TOKEN_MAX_AGE);
+        $token = $payload . '.' . self::hash('browser-token:' . $payload);
+        // The server reaps abandoned sessions even though browsers get a session-only cookie.
+        setcookie(self::COOKIE, $token, self::cookie_options(0));
         return $token;
     }
 
@@ -109,6 +115,9 @@ final class Frontend {
             wp_send_json_success(['showForm' => false, 'nonce' => wp_create_nonce('earnix_click:member')]);
         }
 
+        if (isset($_COOKIE[self::LEGACY_COOKIE])) {
+            setcookie(self::LEGACY_COOKIE, '', self::cookie_options(time() - HOUR_IN_SECONDS));
+        }
         $token = self::token();
         if (!$token) {
             $token = self::set_token(bin2hex(random_bytes(16)));
@@ -183,7 +192,7 @@ final class Frontend {
                     wp_send_json_error(['code' => 'form'], 422);
                 }
                 if ($submitted && $state !== 'off') {
-                    $remember = ['expires' => gmdate('Y-m-d H:i:s', time() + 30 * DAY_IN_SECONDS)];
+                    $remember = ['expires' => gmdate('Y-m-d H:i:s', time() + self::TOKEN_MAX_AGE)];
                 }
             } elseif ($state === 'required') {
                 wp_send_json_error(['code' => 'form'], 422);
