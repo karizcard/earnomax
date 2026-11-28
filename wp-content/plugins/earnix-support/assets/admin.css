@@ -76,10 +76,18 @@ body.toplevel_page_earnix-support #wpcontent { padding-inline-start: 0; }
 #earnix-support-admin label :is(input,select,textarea) { width: 100%; max-width: none; min-width: 0; }
 #earnix-support-admin label select { appearance: auto; background-image: none; padding-inline-end: 20px; }
 #earnix-support-admin [data-unread] { border-radius: 20px; background: var(--soft); color: var(--accent); padding: 3px 9px; }
-#earnix-support-admin .esa-table { overflow: auto; border: 1px solid var(--line); border-radius: 9px; }
+#earnix-support-admin .esa-table { max-height: min(22rem, 54vh); overflow: auto; border: 1px solid var(--line); border-radius: 9px; }
+#earnix-support-admin .esa-table:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #earnix-support-admin table { width: 100%; border-collapse: collapse; white-space: nowrap; text-align: right; }
 #earnix-support-admin :is(td,th) { padding: 8px 10px; border-bottom: 1px solid var(--line); }
-#earnix-support-admin th { background: var(--surface); }
+#earnix-support-admin th { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+#earnix-support-admin .esa-row-actions { display: flex; align-items: center; gap: 6px; }
+#earnix-support-admin .esa-delete {
+    border-color: color-mix(in srgb, var(--error) 35%, var(--line));
+    background: var(--alert);
+    color: var(--error);
+}
+#earnix-support-admin .esa-delete:hover:not(:disabled) { border-color: var(--error); }
 #earnix-support-admin tr[data-unread] { background: color-mix(in srgb,var(--soft) 48%,var(--card)); }
 #earnix-support-admin .esa-subject { max-width: 320px; white-space: normal; overflow-wrap: anywhere; }
 #earnix-support-admin .esa-chip { display: inline-block; padding: 1px 8px; border-radius: 20px; color: var(--muted); background: var(--surface); }

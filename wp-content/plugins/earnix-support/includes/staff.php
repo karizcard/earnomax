@@ -5,6 +5,7 @@ defined('ABSPATH') || exit;
 
 final class Staff {
     public const PAGE = 'earnix-support';
+    private const PAGE_SIZE = 6;
 
     public static function hooks(): void {
         add_action('wp_ajax_earnix_support_staff', [self::class, 'dispatch']);
@@ -95,6 +96,7 @@ final class Staff {
                 'thread' => self::thread(self::public_ticket($id), $staff, Input::id($data, 'before')),
                 'update' => self::update($id, $staff, $data),
                 'reply' => self::reply($id, $staff, $data),
+                'deleteTicket' => self::delete_ticket($id, Input::id($data, 'revision')),
                 'saveTemplate' => self::save_template($data),
                 'deleteTemplate' => self::delete_template(Input::id($data, 'template')),
                 'file' => self::file($id, Input::id($data, 'message')),
@@ -170,7 +172,7 @@ final class Staff {
         $condition = implode(' AND ', $where);
         $page = max(1, min(10000, Input::id($data, 'page')));
         $total = (int) Store::row("SELECT COUNT(*) total FROM $tickets t LEFT JOIN {$wpdb->users} u ON u.ID=t.user_id WHERE $condition", $args)['total'];
-        $pages = max(1, (int) ceil($total / 20));
+        $pages = max(1, (int) ceil($total / self::PAGE_SIZE));
         $page = min($page, $pages);
         $rows = Store::rows("SELECT t.*, (SELECT latest.created_at FROM $messages latest
                 WHERE latest.ticket_id=t.id AND latest.internal=0 ORDER BY latest.id DESC LIMIT 1) last_message_at,
@@ -178,7 +180,8 @@ final class Staff {
                 LEFT JOIN $reads r ON r.ticket_id=m.ticket_id AND r.user_id=%d
                 WHERE m.ticket_id=t.id AND m.sender IN ('user','system') AND m.internal=0 AND m.id>COALESCE(r.message_id,0)) unread
             FROM $tickets t LEFT JOIN {$wpdb->users} u ON u.ID=t.user_id WHERE $condition
-            ORDER BY t.updated_at DESC,t.id DESC LIMIT 20 OFFSET %d", [$staff, ...$args, ($page - 1) * 20]);
+            ORDER BY t.updated_at DESC,t.id DESC LIMIT %d OFFSET %d",
+            [$staff, ...$args, self::PAGE_SIZE, ($page - 1) * self::PAGE_SIZE]);
         $counts = array_fill_keys(array_keys(Store::STATUSES), 0);
         foreach (Store::rows("SELECT t.status,COUNT(*) total FROM $tickets t LEFT JOIN {$wpdb->users} u ON u.ID=t.user_id
             WHERE $condition GROUP BY t.status", $args) as $row) {
@@ -202,8 +205,11 @@ final class Staff {
         if (!$before && $messages) {
             $reads = Store::table('reads');
             $last = end($messages);
-            Store::execute("INSERT INTO $reads (ticket_id,user_id,message_id) VALUES (%d,%d,%d)
-                ON DUPLICATE KEY UPDATE message_id=GREATEST(message_id,VALUES(message_id))", [$id, $staff, $last['id']]);
+            Store::transaction(static function () use ($reads, $id, $staff, $last): void {
+                self::public_ticket($id, true);
+                Store::execute("INSERT INTO $reads (ticket_id,user_id,message_id) VALUES (%d,%d,%d)
+                    ON DUPLICATE KEY UPDATE message_id=GREATEST(message_id,VALUES(message_id))", [$id, $staff, $last['id']]);
+            });
         }
         return ['ticket' => Store::format($ticket, true), 'messages' => $messages,
             'before' => count($messages) === 100 ? $messages[0]['id'] : null, 'badge' => self::badge($staff)];
@@ -240,6 +246,22 @@ final class Staff {
             return self::public_ticket($id);
         });
         return self::thread($ticket, $staff);
+    }
+
+    private static function delete_ticket(int $id, int $revision): array {
+        Store::transaction(static function () use ($id, $revision): void {
+            $ticket = self::public_ticket($id, true);
+            if ((int) $ticket['revision'] !== $revision) {
+                throw new Problem('تیکت تغییر کرده است. پیش از حذف، آن را دوباره بررسی کنید.', 409);
+            }
+            $tickets = Store::table('tickets');
+            $messages = Store::table('messages');
+            $reads = Store::table('reads');
+            Store::execute("DELETE FROM $reads WHERE ticket_id=%d", [$id]);
+            Store::execute("DELETE FROM $messages WHERE ticket_id=%d", [$id]);
+            Store::execute("DELETE FROM $tickets WHERE id=%d", [$id]);
+        });
+        return ['deleted' => $id];
     }
 
     private static function reply(int $id, int $staff, array $data): array {

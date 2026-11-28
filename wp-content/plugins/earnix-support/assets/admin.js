@@ -21,6 +21,7 @@
     let agents = [], templates = [], tickets = [], activeFilters = {}, page = 1;
     let opened, shownRevision = -1, revision = -1, historic = [], before, queueRun = 0, threadRun = 0;
     let online = false, dirty = false, threadBusy = false, queueBusy = false;
+    const deleting = new Set();
     const request = (op, fields = {}, files = []) => ui.request('staff', {op, nonce: config.staffNonce, ...fields}, files);
 
     function refill(select, options, preferred = select.value) {
@@ -56,9 +57,14 @@
                 row.append(cell);
             });
             const operation = ui.node('td');
+            const actions = ui.node('div', undefined, 'esa-row-actions');
             const open = ui.button('مشاهده گفتگو', {'aria-label': 'مشاهده گفتگو ' + ticket.number});
+            const remove = ui.button('حذف تیکت', {class: 'esa-delete', 'aria-label': 'حذف تیکت ' + ticket.number});
             open.addEventListener('click', () => openThread(ticket.id));
-            operation.append(open);
+            remove.disabled = deleting.has(ticket.id);
+            remove.addEventListener('click', () => deleteTicket(ticket, remove));
+            actions.append(open, remove);
+            operation.append(actions);
             row.append(operation);
             by('[data-rows]').append(row);
         });
@@ -91,12 +97,38 @@
             const data = await request('queue', {...selected, page: nextPage});
             if (run !== queueRun) return;
             activeFilters = selected;
+            const resetScroll = apply || page !== data.page;
             page = data.page;
             queueRows(data);
+            if (resetScroll) by('[data-table]').scrollTop = 0;
             ui.status(queueNotice);
+            return true;
         } catch (error) {
             if (run === queueRun) ui.status(queueNotice, error.message, true);
         } finally { if (run === queueRun) queueBusy = false; }
+    }
+
+    async function deleteTicket(ticket, button) {
+        if (deleting.has(ticket.id) || !window.confirm(
+            'تیکت ' + ticket.number + ' همراه با پیام‌ها، یادداشت‌ها و پیوست‌هایش برای همیشه حذف شود؟'
+        )) return;
+        deleting.add(ticket.id);
+        button.disabled = true;
+        let failure;
+        try {
+            await request('deleteTicket', {ticket: ticket.id, revision: ticket.revision});
+        } catch (error) {
+            failure = error;
+        } finally {
+            deleting.delete(ticket.id);
+            button.disabled = false;
+        }
+        if (failure) {
+            if ([404, 409].includes(failure.status)) await loadQueue(page);
+            ui.status(queueNotice, failure.message, true);
+        } else if (await loadQueue(page)) {
+            ui.status(queueNotice, 'تیکت ' + ticket.number + ' حذف شد.');
+        }
     }
 
     function download(entry) {
@@ -148,7 +180,10 @@
             showThread(data, older);
             if (!quiet) ui.status(threadNotice);
         } catch (error) {
-            if (run === threadRun) ui.status(threadNotice, error.message, true);
+            if (run === threadRun) {
+                if (error.status === 404) revision = -1;
+                ui.status(threadNotice, error.message, true);
+            }
         }
     }
 

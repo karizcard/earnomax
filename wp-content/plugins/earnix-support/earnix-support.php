@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Earnix Support
  * Description: گفت‌وگوی انسانی و تیکت در ارنیکس
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.4
  * Requires PHP: 8.3
  */

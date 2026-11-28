@@ -214,7 +214,10 @@
                 visibleStatus('');
                 return true;
             } catch (error) {
-                if (run === turn) visibleStatus(error.message, true);
+                if (run === turn) {
+                    if (error.status === 404 && origin) unavailable(origin);
+                    else visibleStatus(error.message, true);
+                }
                 return false;
             } finally {
                 if (run === turn) busy = false;
@@ -252,7 +255,7 @@
             }
         });
 
-        parts.fresh.addEventListener('click', () => {
+        function resetThread() {
             turn++;
             busy = false;
             ticket = null;
@@ -269,6 +272,17 @@
             parts.older.hidden = true;
             if (parts.feedback) parts.feedback.hidden = true;
             visibleStatus('');
+        }
+
+        function unavailable(id) {
+            if (ticket?.id !== id) return;
+            resetThread();
+            visibleStatus('این گفتگو دیگر در دسترس نیست.', true);
+            if (!listPanel.hidden) listPage(page);
+        }
+
+        parts.fresh.addEventListener('click', () => {
+            resetThread();
             if (native) input.focus();
         });
 
@@ -297,7 +311,9 @@
             try {
                 const result = await call('thread', {ticket: id});
                 if (run === turn && ticket?.id === id) accept(result);
-            } catch {}
+            } catch (error) {
+                if (run === turn && error.status === 404) unavailable(id);
+            }
         }, 4000);
         window.addEventListener('pagehide', event => { if (!event.persisted) clearInterval(timer); }, {once: true});
         return ensureOpen;

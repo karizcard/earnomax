@@ -40,7 +40,7 @@ defined('ABSPATH') || exit;
             <div class="esa-actions"><button type="submit" class="es-primary">اعمال فیلترها</button><button type="reset">پاک‌کردن</button></div>
         </form>
         <p class="esa-notice" data-empty hidden>گفتگویی با این فیلترها پیدا نشد.</p>
-        <div class="esa-table" data-table hidden>
+        <div class="esa-table" data-table role="region" aria-labelledby="esa-list-title" tabindex="0" hidden>
             <table>
                 <thead><tr>
                     <th scope="col">شماره</th><th scope="col">نام</th><th scope="col">موبایل</th><th scope="col">نوع کاربر</th><th scope="col">موضوع</th>
