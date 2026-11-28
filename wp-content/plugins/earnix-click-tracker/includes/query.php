@@ -136,8 +136,15 @@ final class Query {
              WHERE $where AND e.id <= %d GROUP BY e.category", $args) as $row) {
             $categories[$row['category']] = (int) $row['clicks'];
         }
+        $nonmembers = self::select("SELECT COUNT(DISTINCT COALESCE(e.session_key,e.actor_key)) people
+             FROM $table e WHERE $where AND e.id <= %d AND e.actor_type IN ('guest','anonymous')", $args);
 
-        return ['total' => array_sum(array_column($kinds, 'clicks')), 'kinds' => $kinds, 'categories' => $categories];
+        return [
+            'total' => array_sum(array_column($kinds, 'clicks')),
+            'kinds' => $kinds,
+            'categories' => $categories,
+            'nonmember_people' => (int) $nonmembers[0]['people'],
+        ];
     }
 
     public function top(): array {

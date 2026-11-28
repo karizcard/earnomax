@@ -69,7 +69,7 @@ $periods = [
                     <div class="ect-chart ect-donut"><canvas role="img" aria-label="نمودار سهم اعضا و غیراعضا" data-chart="audience"></canvas></div>
                     <ul class="ect-list" data-audience></ul>
                 </div>
-                <p class="ect-muted">یکتایی ناشناس‌ها بر اساس مرورگر و تقریبی است.</p>
+                <p class="ect-muted">یکتایی غیراعضا و ناشناس‌ها بر اساس مرورگر و تقریبی است.</p>
             </article>
         </section>
 

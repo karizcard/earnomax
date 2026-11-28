@@ -76,7 +76,7 @@
         audience.replaceChildren();
         const clicks = value => number(value) + ' · ' + percent(value, total);
         addLine(audience, 'اعضا · ' + number(kinds.member.people) + ' یکتا', clicks(kinds.member.clicks));
-        addLine(audience, 'غیراعضا', clicks(nonmembers));
+        addLine(audience, 'غیراعضا · حدود ' + number(summary.nonmember_people) + ' یکتا', clicks(nonmembers));
         addLine(audience, 'مهمان ثبت‌شده · ' + number(kinds.guest.people) + ' یکتا', clicks(kinds.guest.clicks), 'ect-subgroup');
         addLine(audience, 'ناشناس · حدود ' + number(kinds.anonymous.people) + ' یکتا', clicks(kinds.anonymous.clicks), 'ect-subgroup');
 
