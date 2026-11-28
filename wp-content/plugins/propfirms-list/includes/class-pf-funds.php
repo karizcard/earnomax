@@ -123,7 +123,7 @@ final class Earnix_PF_Funds {
                 <button class="pf-compare" type="button" aria-pressed="false" aria-label="<?php echo esc_attr('مقایسه ' . $title); ?>">＋ مقایسه</button>
                 <div class="pf-actions">
                     <a href="<?php echo esc_url($review); ?>">بررسی صندوق</a>
-                    <?php if (!empty($fund['website'])) : ?><a class="pf-external" href="<?php echo esc_url($fund['website']); ?>" target="_blank" rel="noopener">سایت صندوق</a><?php endif; ?>
+                    <?php if (!empty($fund['website'])) : ?><a class="pf-external" href="<?php echo esc_url($fund['website']); ?>" target="_blank" rel="noopener" data-earnix-category="investment-funds" data-earnix-item="<?php echo esc_attr(basename(rtrim(wp_parse_url($fund['review'], PHP_URL_PATH) ?: '', '/'))); ?>">سایت صندوق</a><?php endif; ?>
                 </div>
             </div>
         </article>

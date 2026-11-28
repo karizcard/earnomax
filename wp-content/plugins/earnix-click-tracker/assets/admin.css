@@ -1,0 +1,67 @@
+@font-face{font-family:EarnixVazirmatn;src:url("vazirmatn.woff") format("woff");font-weight:100 900;font-display:swap}
+#earnix-click-admin{--bg:#edf2f6;--panel:#fff;--text:#132b47;--muted:#53677b;--line:#dce5ed;--accent:#087a71;--accent-fill:#249d91;--soft:#e3f4f0;--navy:#132c4b;--error:#9c3141;--error-bg:#fbe9ec;--chart-alt:#5575a9;--chart-muted:#98b1c5;box-sizing:border-box;max-width:1440px;margin:20px 0 0 20px;padding:18px;background:var(--bg);border-radius:16px;color:var(--text);font:400 14px/1.65 EarnixVazirmatn,Tahoma,sans-serif;text-align:right}
+#earnix-click-admin[data-theme=dark]{--bg:#101a27;--panel:#182539;--text:#edf5ff;--muted:#b5c6d9;--line:#33465e;--accent:#82e6d6;--accent-fill:#41bdb0;--soft:#163c3e;--navy:#101826;--error:#ffabb7;--error-bg:#44252f;--chart-alt:#819bc3;--chart-muted:#9ab3c5;color-scheme:dark}
+#earnix-click-admin *,#earnix-click-admin *::before,#earnix-click-admin *::after{box-sizing:border-box}
+#earnix-click-admin [hidden]{display:none!important}
+#earnix-click-admin h1,#earnix-click-admin h2,#earnix-click-admin h3,#earnix-click-admin p{margin:0;color:inherit}
+#earnix-click-admin h1{padding:0;font-size:clamp(24px,4vw,36px);font-weight:760;line-height:1.25}
+#earnix-click-admin h2{font-size:17px;font-weight:730}
+#earnix-click-admin a{color:var(--accent)}
+#earnix-click-admin input,#earnix-click-admin select,#earnix-click-admin button{min-height:39px;max-width:100%;margin:0;padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;box-shadow:none}
+#earnix-click-admin input:focus-visible,#earnix-click-admin select:focus-visible,#earnix-click-admin button:focus-visible,#earnix-click-admin a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#earnix-click-admin button{cursor:pointer;font-weight:650}
+#earnix-click-admin button:disabled{opacity:.55;cursor:default}
+#earnix-click-admin input::placeholder{color:var(--muted);opacity:1}
+#earnix-click-admin .ect-primary{background:#087a71;border-color:#087a71;color:white}
+#earnix-click-admin .ect-header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding:19px 23px;margin-bottom:13px;border-radius:13px;background:var(--navy);color:#f3f7ff}
+#earnix-click-admin .ect-header p{color:#cdd9e6}
+#earnix-click-admin .ect-brand{font-weight:800;margin-bottom:4px!important}
+#earnix-click-admin .ect-actions,#earnix-click-admin .ect-section-head,#earnix-click-admin .ect-pager{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+#earnix-click-admin .ect-actions{justify-content:flex-start}
+#earnix-click-admin .ect-panel{min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#earnix-click-admin .ect-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:13px}
+#earnix-click-admin label{display:grid;align-content:start;gap:4px;font-weight:600}
+#earnix-click-admin label input,#earnix-click-admin label select{width:100%;max-width:none;min-width:0}
+#earnix-click-admin select{padding-inline-end:22px;background-image:none;appearance:auto}
+#earnix-click-admin .ect-search{grid-column:span 3}
+#earnix-click-admin .ect-filters .ect-actions{grid-column:span 2;align-self:end}
+#earnix-click-admin .ect-cards,#earnix-click-admin .ect-layout{display:grid;gap:13px;margin-bottom:13px}
+#earnix-click-admin .ect-cards{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:5px}
+#earnix-click-admin .ect-main-charts{grid-template-columns:1.55fr 1fr}
+#earnix-click-admin .ect-secondary-charts{grid-template-columns:1.25fr 1fr}
+#earnix-click-admin .ect-metric{display:block;margin:5px 0;font-size:32px;font-weight:800;line-height:1.15}
+#earnix-click-admin .ect-muted{color:var(--muted)}
+#earnix-click-admin .ect-change{color:var(--accent);font-weight:750}
+#earnix-click-admin .ect-change[data-decrease]{color:var(--error)}
+#earnix-click-admin .ect-period-note{margin:0 2px 11px}
+#earnix-click-admin .ect-section-head{margin-bottom:9px}
+#earnix-click-admin .ect-chart{position:relative;min-width:0}
+#earnix-click-admin .ect-line,#earnix-click-admin .ect-bar{height:190px}
+#earnix-click-admin .ect-audience{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:13px;margin-bottom:8px}
+#earnix-click-admin .ect-donut{height:110px}
+#earnix-click-admin .ect-list{margin:0;padding:0;list-style:none}
+#earnix-click-admin .ect-list li{display:flex;justify-content:space-between;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
+#earnix-click-admin .ect-list li:last-child{border-bottom:0}
+#earnix-click-admin .ect-list strong{flex:none;font-weight:720}
+#earnix-click-admin [data-audience] .ect-subgroup{padding-inline-start:8px;color:var(--muted)}
+#earnix-click-admin .ect-table{overflow:auto}
+#earnix-click-admin table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
+#earnix-click-admin td,#earnix-click-admin th{padding:9px;border-bottom:1px solid var(--line)}
+#earnix-click-admin th{background:var(--bg)}
+#earnix-click-admin td bdi{display:inline-block}
+#earnix-click-admin .ect-pager{justify-content:center;margin-top:12px;color:var(--muted)}
+#earnix-click-admin .ect-state,#earnix-click-admin .ect-chart-empty{padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--muted);text-align:center}
+#earnix-click-admin [data-status]{margin-bottom:13px}
+#earnix-click-admin [data-error]{color:var(--error);background:var(--error-bg)}
+#earnix-click-admin dialog{width:min(440px,calc(100% - 24px));max-width:none;margin:auto;padding:19px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);box-shadow:0 16px 60px #0c193647}
+#earnix-click-admin dialog::backdrop{background:#0d1c36a8}
+#earnix-click-admin dialog form{display:grid;gap:12px}
+#earnix-click-admin .ect-drawer{inset:0 0 0 auto;width:min(475px,100%);height:100%;max-height:100%;margin:0 0 0 auto;border-radius:0;overflow:auto}
+#earnix-click-admin .ect-drawer [data-export-person]{margin:12px 0}
+#earnix-click-admin .ect-timeline{margin:10px 5px 12px 0;padding:0 14px 0 0;border-inline-start:2px solid var(--line);list-style:none}
+#earnix-click-admin .ect-timeline li{position:relative;padding-bottom:13px;overflow-wrap:anywhere}
+#earnix-click-admin .ect-timeline li::before{content:'';position:absolute;inset-inline-start:-19px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--accent-fill)}
+#earnix-click-admin .ect-timeline-links{display:flex;gap:9px;flex-wrap:wrap}
+@media(max-width:1100px){#earnix-click-admin .ect-audience{grid-template-columns:1fr}#earnix-click-admin .ect-donut{width:105px;justify-self:center}}
+@media(max-width:950px){#earnix-click-admin .ect-main-charts,#earnix-click-admin .ect-secondary-charts{grid-template-columns:1fr}#earnix-click-admin .ect-audience{grid-template-columns:110px 1fr}#earnix-click-admin .ect-filters{grid-template-columns:repeat(3,minmax(0,1fr))}#earnix-click-admin .ect-search,#earnix-click-admin .ect-filters .ect-actions{grid-column:span 1}}
+@media(max-width:670px){#earnix-click-admin{margin:12px 0 0 10px;padding:10px}#earnix-click-admin .ect-header{padding:15px}#earnix-click-admin .ect-panel{padding:12px}#earnix-click-admin .ect-cards,#earnix-click-admin .ect-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#earnix-click-admin .ect-filters .ect-actions{grid-column:1/-1}#earnix-click-admin .ect-metric{font-size:27px}}

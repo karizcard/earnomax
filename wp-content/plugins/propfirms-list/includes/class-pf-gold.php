@@ -145,7 +145,7 @@ final class Earnix_PF_Gold {
                 <button class="pf-compare" type="button" aria-pressed="false" aria-label="<?php echo esc_attr('مقایسه ' . $title); ?>">＋ مقایسه</button>
                 <div class="pf-actions">
                     <a href="<?php echo esc_url($review); ?>">بررسی پلتفرم</a>
-                    <?php if (!$inactive && !empty($platform['website'])) : ?><a class="pf-external" href="<?php echo esc_url($platform['website']); ?>" target="_blank" rel="noopener">سایت پلتفرم</a><?php endif; ?>
+                    <?php if (!$inactive && !empty($platform['website'])) : ?><a class="pf-external" href="<?php echo esc_url($platform['website']); ?>" target="_blank" rel="noopener" data-earnix-category="gold-platforms" data-earnix-item="<?php echo esc_attr(basename(rtrim(wp_parse_url($platform['review'], PHP_URL_PATH) ?: '', '/'))); ?>">سایت پلتفرم</a><?php endif; ?>
                 </div>
             </div>
         </article>

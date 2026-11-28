@@ -370,7 +370,7 @@ final class Earnix_PF_Render {
                 <button class="pf-compare" type="button" aria-pressed="false">＋ مقایسه</button>
                 <div class="pf-actions">
                     <a href="<?php echo esc_url($firm['url']); ?>"><?php echo esc_html('بررسی ' . $noun); ?></a>
-                    <?php if ($firm['website_url']) : ?><a class="pf-external" href="<?php echo esc_url($firm['website_url']); ?>" target="_blank" rel="nofollow noopener"><?php echo esc_html('سایت ' . $noun); ?> <span aria-hidden="true">↗</span></a><?php endif; ?>
+                    <?php if ($firm['website_url']) : ?><a class="pf-external" href="<?php echo esc_url($firm['website_url']); ?>" target="_blank" rel="nofollow noopener" data-earnix-category="<?php echo esc_attr($stock ? 'stock-brokers' : ($exchange ? 'crypto-exchanges' : ($broker ? 'brokers' : 'prop-firms'))); ?>" data-earnix-item="<?php echo esc_attr((string) $firm['id']); ?>"><?php echo esc_html('سایت ' . $noun); ?> <span aria-hidden="true">↗</span></a><?php endif; ?>
                 </div>
             </div>
         </article>
