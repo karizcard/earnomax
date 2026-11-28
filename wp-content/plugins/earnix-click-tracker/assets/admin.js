@@ -5,6 +5,8 @@
 
     const by = selector => root.querySelector(selector);
     const filters = by('[data-filters]');
+    const categoryFilter = filters.elements.namedItem('category');
+    const itemFilter = filters.elements.namedItem('item');
     const status = by('[data-status]');
     const report = by('[data-report]');
     const drawer = by('[data-drawer]');
@@ -50,16 +52,16 @@
     }
 
     function setItems() {
-        const category = filters.elements.category.value;
-        const selection = filters.elements.item.value;
+        const category = categoryFilter.value;
+        const selection = itemFilter.value;
         const options = [new Option('همه مؤسسات', '')];
         for (const item of allItems) {
             if (category && item.category !== category) continue;
             const label = category ? item.name : item.name + ' · ' + config.categories[item.category];
             options.push(new Option(label, item.category + '/' + item.item_key));
         }
-        filters.elements.item.replaceChildren(...options);
-        if (options.some(option => option.value === selection)) filters.elements.item.value = selection;
+        itemFilter.replaceChildren(...options);
+        if (options.some(option => option.value === selection)) itemFilter.value = selection;
     }
 
     function addLine(container, label, text, className) {
@@ -175,7 +177,10 @@
         by('[data-page-label]').textContent = 'صفحهٔ ' + number(page) + ' از ' + number(log.pages) + ' · ' + number(log.count) + ' ردیف';
         by('[data-next-page="-1"]').disabled = page <= 1;
         by('[data-next-page="1"]').disabled = page >= log.pages;
-        showStatus(by('[data-log-status]'), log.count ? '' : 'کلیکی با این فیلترها یافت نشد.');
+        const hasFilters = Object.values(activeFilters).some(value => value.trim() !== '');
+        showStatus(by('[data-log-status]'), log.count ? '' : (
+            hasFilters ? 'کلیکی با این فیلترها یافت نشد.' : 'هنوز کلیکی ثبت نشده است. با اولین بازدید ثبت‌شده از سایت یک مؤسسه، لاگ اینجا نمایش داده می‌شود.'
+        ));
     }
 
     async function load(nextPage = 1, onlyLog = false) {
@@ -297,7 +302,7 @@
     by('[data-open-settings]').addEventListener('click', () => settings.showModal());
     root.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
     drawer.addEventListener('close', () => { timelineRequest?.abort(); });
-    filters.elements.category.addEventListener('change', setItems);
+    categoryFilter.addEventListener('change', setItems);
     filters.addEventListener('submit', event => { event.preventDefault(); load(); });
     filters.addEventListener('reset', () => setTimeout(() => { setItems(); load(); }, 0));
     root.querySelectorAll('[data-next-page]').forEach(button =>
