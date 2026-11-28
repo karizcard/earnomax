@@ -4,20 +4,23 @@ namespace Earnix\ClickTracker;
 defined('ABSPATH') || exit;
 
 $periods = [
-    'today' => ['امروز', 'نسبت به دیروز'],
-    'last7' => ['۷ روز اخیر', 'نسبت به ۷ روز قبل'],
-    'last30' => ['۳۰ روز اخیر', 'نسبت به ۳۰ روز قبل'],
-    'total' => ['کل کلیک‌ها', 'رشد مجموع در ۳۰ روز'],
+    'today' => ['امروز', 'نسبت به دیروز', 'clock'],
+    'last7' => ['۷ روز اخیر', 'نسبت به ۷ روز قبل', 'calendar-alt'],
+    'last30' => ['۳۰ روز اخیر', 'نسبت به ۳۰ روز قبل', 'chart-line'],
+    'total' => ['کل کلیک‌ها', 'رشد مجموع در ۳۰ روز', 'chart-bar'],
 ];
 ?>
 <main class="wrap" id="earnix-click-admin" dir="rtl" lang="fa">
     <?php settings_errors(); ?>
     <header class="ect-header">
-        <div><p class="ect-brand">ارنیکس</p><h1>آمار کلیک‌ها</h1><p>بازدید از سایت مؤسسات مالی · ساعت تهران</p></div>
+        <div class="ect-heading">
+            <span class="ect-heading-icon dashicons dashicons-chart-area" aria-hidden="true"></span>
+            <div><p class="ect-brand">ارنیکس</p><h1>آمار کلیک‌ها</h1><p>بازدید از سایت مؤسسات مالی · ساعت تهران</p></div>
+        </div>
         <div class="ect-actions">
-            <button type="button" data-theme-toggle aria-pressed="false">حالت تاریک</button>
-            <button type="button" data-open-settings>تنظیمات</button>
-            <button type="button" class="ect-primary" data-export disabled>خروجی اکسل</button>
+            <button type="button" data-theme-toggle aria-pressed="false"><span class="ect-theme-icon" aria-hidden="true"></span><span data-theme-label>حالت تاریک</span></button>
+            <button type="button" data-open-settings><span class="dashicons dashicons-admin-generic" aria-hidden="true"></span>تنظیمات</button>
+            <button type="button" class="ect-primary" data-export disabled><span class="dashicons dashicons-download" aria-hidden="true"></span>خروجی اکسل</button>
         </div>
     </header>
 
@@ -46,12 +49,14 @@ $periods = [
     <p class="ect-state" role="status" data-status>در حال بارگذاری گزارش…</p>
     <div data-report hidden>
         <section class="ect-cards" aria-label="شاخص‌های دوره‌ای">
-            <?php foreach ($periods as $key => [$label, $comparison]) : ?>
-                <article class="ect-panel">
-                    <h2><?php echo esc_html($label); ?></h2>
+            <?php foreach ($periods as $key => [$label, $comparison, $icon]) : ?>
+                <article class="ect-panel ect-scorecard" data-period="<?php echo esc_attr($key); ?>">
+                    <header><h2><?php echo esc_html($label); ?></h2><span class="ect-score-icon dashicons dashicons-<?php echo esc_attr($icon); ?>" aria-hidden="true"></span></header>
                     <strong class="ect-metric" data-count="<?php echo esc_attr($key); ?>"></strong>
-                    <span class="ect-change" data-change="<?php echo esc_attr($key); ?>"></span>
-                    <span class="ect-muted"><?php echo esc_html($comparison); ?></span>
+                    <div class="ect-comparison">
+                        <span class="ect-change" data-change="<?php echo esc_attr($key); ?>"></span>
+                        <span class="ect-muted"><?php echo esc_html($comparison); ?></span>
+                    </div>
                 </article>
             <?php endforeach; ?>
         </section>
@@ -59,14 +64,17 @@ $periods = [
 
         <section class="ect-layout ect-main-charts" aria-label="روند و ترکیب کاربران">
             <article class="ect-panel">
-                <header class="ect-section-head"><h2>روند کلیک‌ها</h2><span class="ect-muted" data-trend-caption></span></header>
+                <header class="ect-section-head"><h2>روند کلیک‌ها</h2><span class="ect-period-chip" data-trend-caption></span></header>
                 <div class="ect-chart ect-line"><canvas role="img" aria-label="نمودار روند کلیک‌ها" data-chart="trend"></canvas></div>
                 <p class="ect-chart-empty" data-trend-empty hidden>در این بازه کلیکی ثبت نشده است.</p>
             </article>
             <article class="ect-panel">
-                <header class="ect-section-head"><h2>سهم اعضا و غیراعضا</h2><b data-total></b></header>
+                <header class="ect-section-head"><h2>سهم اعضا و غیراعضا</h2></header>
                 <div class="ect-audience">
-                    <div class="ect-chart ect-donut"><canvas role="img" aria-label="نمودار سهم اعضا و غیراعضا" data-chart="audience"></canvas></div>
+                    <div class="ect-chart ect-donut">
+                        <canvas role="img" aria-label="نمودار سهم اعضا و غیراعضا" data-chart="audience"></canvas>
+                        <div class="ect-donut-total"><b data-total></b><span>کلیک</span></div>
+                    </div>
                     <ul class="ect-list" data-audience></ul>
                 </div>
                 <p class="ect-muted">یکتایی غیراعضا و ناشناس‌ها بر اساس مرورگر و تقریبی است.</p>
@@ -117,7 +125,7 @@ $periods = [
         <header class="ect-section-head"><h2 id="ect-drawer-title">خط زمانی کلیک‌ها</h2><button type="button" data-close aria-label="بستن">×</button></header>
         <p class="ect-muted" data-person></p>
         <p class="ect-muted">بازه و فیلترهای گزارش فعلی اعمال می‌شوند.</p>
-        <button type="button" class="ect-primary" data-export-person>خروجی اکسل این کاربر</button>
+        <button type="button" class="ect-primary" data-export-person><span class="dashicons dashicons-download" aria-hidden="true"></span>خروجی اکسل این کاربر</button>
         <p role="status" class="ect-state" data-timeline-status hidden></p>
         <ol class="ect-timeline" data-timeline></ol>
         <button type="button" data-more hidden>کلیک‌های قدیمی‌تر</button>

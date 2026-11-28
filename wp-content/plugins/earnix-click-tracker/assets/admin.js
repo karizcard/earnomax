@@ -73,12 +73,12 @@
     function renderSummary(summary, top) {
         const {total, kinds, categories} = summary;
         const nonmembers = kinds.guest.clicks + kinds.anonymous.clicks;
-        by('[data-total]').textContent = number(total) + ' کلیک';
+        by('[data-total]').textContent = number(total);
         const audience = by('[data-audience]');
         audience.replaceChildren();
         const clicks = value => number(value) + ' · ' + percent(value, total);
-        addLine(audience, 'اعضا · ' + number(kinds.member.people) + ' یکتا', clicks(kinds.member.clicks));
-        addLine(audience, 'غیراعضا · حدود ' + number(summary.nonmember_people) + ' یکتا', clicks(nonmembers));
+        addLine(audience, 'اعضا · ' + number(kinds.member.people) + ' یکتا', clicks(kinds.member.clicks), 'ect-member-key');
+        addLine(audience, 'غیراعضا · حدود ' + number(summary.nonmember_people) + ' یکتا', clicks(nonmembers), 'ect-nonmember-key');
         addLine(audience, 'مهمان ثبت‌شده · ' + number(kinds.guest.people) + ' یکتا', clicks(kinds.guest.clicks), 'ect-subgroup');
         addLine(audience, 'ناشناس · حدود ' + number(kinds.anonymous.people) + ' یکتا', clicks(kinds.anonymous.clicks), 'ect-subgroup');
 
@@ -108,6 +108,7 @@
         const color = read('--muted');
         const grid = read('--line');
         const accent = read('--accent-fill');
+        const categoryColors = Object.keys(config.categories).map((_, index) => read('--category-' + (index + 1)));
         const font = {family: 'EarnixVazirmatn, Tahoma, sans-serif', size: 11};
         const options = {
             responsive: true, maintainAspectRatio: false,
@@ -123,7 +124,7 @@
                 data: {
                     labels: trend.map(bucket => digits(bucket.label)),
                     datasets: [{label: 'کلیک', data: trend.map(bucket => Number(bucket.clicks)), borderColor: accent,
-                        backgroundColor: read('--soft'), fill: true, tension: .26, pointRadius: 2, borderWidth: 2.5}]
+                        backgroundColor: read('--trend-fill'), fill: true, tension: .26, pointRadius: 2, borderWidth: 2.5}]
                 },
                 options: {...options, scales: {x: {...axis, reverse: true, ticks: {...axis.ticks, maxTicksLimit: 7}}, y: {...numeric, position: 'right'}}}
             });
@@ -143,7 +144,7 @@
             data: {
                 labels: Object.values(config.categories),
                 datasets: [{label: 'کلیک', data: Object.keys(config.categories).map(key => summary.categories[key]),
-                    backgroundColor: accent, borderRadius: 4}]
+                    backgroundColor: categoryColors, borderRadius: 6, maxBarThickness: 22}]
             },
             options: {...options, indexAxis: 'y', scales: {x: {...numeric, reverse: true}, y: {...axis, position: 'right'}}}
         });
@@ -160,12 +161,18 @@
                 const cell = make('td');
                 const text = make('bdi', value);
                 if ([1, 5, 6].includes(index)) text.dir = 'ltr';
+                if (index === 2) {
+                    text.className = 'ect-user-type';
+                    text.dataset.kind = row.kind;
+                }
+                if (index === 7) text.className = 'ect-click-count';
                 cell.append(text);
                 tr.append(cell);
             });
             const cell = make('td');
             const details = make('button', 'جزئیات');
             details.type = 'button';
+            details.className = 'ect-details-button';
             details.addEventListener('click', () => openDetails(row));
             cell.append(details);
             tr.append(cell);
@@ -206,7 +213,8 @@
                 for (const [key, period] of Object.entries(data.cards)) {
                     by('[data-count="' + key + '"]').textContent = number(period.count);
                     const change = by('[data-change="' + key + '"]');
-                    change.textContent = period.change === null ? '—' : number(period.change) + '٪';
+                    change.textContent = period.change === null ? '—' : (period.change > 0 ? '+' : '') + number(period.change) + '٪';
+                    change.toggleAttribute('data-unavailable', period.change === null);
                     change.toggleAttribute('data-decrease', period.change < 0);
                 }
                 renderSummary(data.summary, data.top);
@@ -290,7 +298,8 @@
         root.dataset.theme = dark ? 'dark' : 'light';
         const button = by('[data-theme-toggle]');
         button.setAttribute('aria-pressed', String(dark));
-        button.textContent = dark ? 'حالت روشن' : 'حالت تاریک';
+        by('[data-theme-label]').textContent = dark ? 'حالت روشن' : 'حالت تاریک';
+        button.firstElementChild.className = dark ? 'ect-theme-icon dashicons dashicons-lightbulb' : 'ect-theme-icon';
         if (data) renderCharts();
     }
 
