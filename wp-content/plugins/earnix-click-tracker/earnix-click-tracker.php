@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Earnix Click Tracker
- * Description: گزارش بازدید از سایت مؤسسات مالی ارنیکس
- * Version: 1.0.1
+ * Description: گزارش بازدید از سایت مؤسسات مالی ارنومکس
+ * Version: 1.0.3
  * Requires at least: 6.4
  * Requires PHP: 8.3
  */

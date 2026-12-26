@@ -15,6 +15,7 @@ final class Frontend {
         }
         add_action('wp_enqueue_scripts', [self::class, 'assets']);
         add_action('wp_footer', [self::class, 'dialog']);
+        add_action('wp_logout', [self::class, 'clear_browser_session']);
     }
 
     public static function mode($value): string {
@@ -104,9 +105,27 @@ final class Frontend {
         return $token;
     }
 
+    public static function clear_browser_session(): void {
+        foreach ([self::COOKIE, self::LEGACY_COOKIE] as $cookie) {
+            if (isset($_COOKIE[$cookie])) {
+                setcookie($cookie, '', self::cookie_options(time() - HOUR_IN_SECONDS));
+                unset($_COOKIE[$cookie]);
+            }
+        }
+    }
+
     private static function token(): string {
         $cookie = $_COOKIE[self::COOKIE] ?? '';
         return is_string($cookie) && self::signed_token($cookie) ? $cookie : '';
+    }
+
+    private static function tab_scope(): string {
+        $tab = self::request('tab', 32);
+        return preg_match('/\A[0-9a-f]{32}\z/', $tab) ? $tab : '';
+    }
+
+    private static function session_key(string $token, string $tab): string {
+        return self::hash('tab-session:' . substr($token, 0, 32) . ':' . $tab);
     }
 
     public static function context(): void {
@@ -115,6 +134,10 @@ final class Frontend {
             wp_send_json_success(['showForm' => false, 'nonce' => wp_create_nonce('earnix_click:member')]);
         }
 
+        $tab = self::tab_scope();
+        if (!$tab) {
+            wp_send_json_error(['code' => 'session'], 403);
+        }
         if (isset($_COOKIE[self::LEGACY_COOKIE])) {
             setcookie(self::LEGACY_COOKIE, '', self::cookie_options(time() - HOUR_IN_SECONDS));
         }
@@ -122,24 +145,27 @@ final class Frontend {
         if (!$token) {
             $token = self::set_token(bin2hex(random_bytes(16)));
         }
-        $session = self::hash('session:' . substr($token, 0, 32));
+        $session = self::session_key($token, $tab);
         $mode = self::mode(get_option('earnix_click_mode'));
         wp_send_json_success([
             'showForm' => $mode !== 'off' && !Storage::remembered($session),
             'allowSkip' => $mode === 'optional',
             'nonce' => wp_create_nonce('earnix_click:' . $session),
-            'token' => $token,
         ]);
     }
 
     public static function record(): void {
         self::same_origin();
         $user = wp_get_current_user();
-        $token = $user->exists() ? '' : self::request('token', 108);
-        if (!$user->exists() && !self::signed_token($token)) {
-            wp_send_json_error(['code' => 'session'], 403);
+        $session = '';
+        if (!$user->exists()) {
+            $token = self::token();
+            $tab = self::tab_scope();
+            if (!$tab || !$token) {
+                wp_send_json_error(['code' => 'session'], 403);
+            }
+            $session = self::session_key($token, $tab);
         }
-        $session = $token ? self::hash('session:' . substr($token, 0, 32)) : '';
         $nonce_action = 'earnix_click:' . ($user->exists() ? 'member' : $session);
         if (!wp_verify_nonce(self::request('nonce', 20), $nonce_action)) {
             wp_send_json_error(['code' => 'nonce'], 403);
@@ -192,7 +218,7 @@ final class Frontend {
                     wp_send_json_error(['code' => 'form'], 422);
                 }
                 if ($submitted && $state !== 'off') {
-                    $remember = ['expires' => gmdate('Y-m-d H:i:s', time() + self::TOKEN_MAX_AGE)];
+                    $remember = ['expires' => gmdate('Y-m-d H:i:s', (int) substr($token, 33, 10))];
                 }
             } elseif ($state === 'required') {
                 wp_send_json_error(['code' => 'form'], 422);
@@ -223,9 +249,6 @@ final class Frontend {
         ], $remember);
         if (!$recorded) {
             wp_send_json_error(['code' => 'storage'], 503);
-        }
-        if ($remember) {
-            self::set_token(substr($token, 0, 32));
         }
         wp_send_json_success(['recorded' => true]);
     }

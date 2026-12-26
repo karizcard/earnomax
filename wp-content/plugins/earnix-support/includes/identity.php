@@ -5,9 +5,10 @@ defined('ABSPATH') || exit;
 
 final class Identity {
     private const COOKIE = 'earnix_support_guest';
-    private const GUEST_TTL = 180 * DAY_IN_SECONDS;
 
-    public static function owner(bool $bootstrap = false): array {
+    public const LOGIN_REQUIRED = 'برای ارسال پیام، وارد حساب ارنومکس شوید یا ثبت‌نام کنید.';
+
+    public static function owner(): ?array {
         $user = get_current_user_id();
         if ($user) {
             return ['key' => self::hash('member:' . $user), 'user' => $user];
@@ -21,18 +22,7 @@ final class Identity {
                 return ['key' => $key, 'user' => 0];
             }
         }
-        if (!$bootstrap) {
-            throw new Problem('نشست گفتگو منقضی شده است. صفحه را دوباره باز کنید.', 403);
-        }
-        $cookie = bin2hex(random_bytes(32));
-        $key = self::hash('guest:' . $cookie);
-        $expires = time() + self::GUEST_TTL;
-        Store::execute("INSERT INTO $guests (token_hash,expires_at) VALUES (%s,%s)", [$key, gmdate('Y-m-d H:i:s', $expires)]);
-        setcookie(self::COOKIE, $cookie, [
-            'expires' => $expires, 'path' => defined('COOKIEPATH') && COOKIEPATH ? COOKIEPATH : '/',
-            'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Lax',
-        ]);
-        return ['key' => $key, 'user' => 0];
+        return null;
     }
 
     private static function hash(string $value): string {
@@ -135,6 +125,9 @@ final class Input {
         $types = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf', 'text/plain'];
         $files = [];
         $total = 0;
+        if (!class_exists(\finfo::class)) {
+            throw new Problem('بررسی نوع پیوست روی این سرور در دسترس نیست.', 503);
+        }
         $detector = new \finfo(FILEINFO_MIME_TYPE);
         foreach ($names as $index => $name) {
             $path = $upload['tmp_name'][$index] ?? '';
@@ -154,10 +147,19 @@ final class Input {
             if (!is_string($bytes)) {
                 throw new Problem('خواندن فایل پیوست ناموفق بود.', 422);
             }
-            $name = mb_strcut(sanitize_file_name((string) $name), 0, 200, 'UTF-8') ?: 'attachment';
+            $name = self::attachment_name((string) $name);
             $files[] = ['name' => $name, 'type' => $type, 'bytes' => $bytes];
         }
         return $files;
+    }
+
+    private static function attachment_name(string $name): string {
+        $name = substr(sanitize_file_name($name), 0, 200);
+        // A byte limit must not leave the end of a multibyte character behind.
+        while ($name !== '' && !preg_match('//u', $name)) {
+            $name = substr($name, 0, -1);
+        }
+        return $name === '' ? 'attachment' : $name;
     }
 
     public static function download(int $ticket, int $message, bool $staff): void {

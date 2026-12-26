@@ -2,6 +2,7 @@
 namespace Earnix\ClickTracker;
 
 use RuntimeException;
+use ZipStream\CompressionMethod;
 use ZipStream\ZipStream;
 
 defined('ABSPATH') || exit;
@@ -29,7 +30,10 @@ final class Xlsx {
         spl_autoload_register([self::class, 'autoload']);
         $output = self::temporary_file();
         try {
-            $zip = new ZipStream(outputStream: $output, sendHttpHeaders: false);
+            $compression = function_exists('deflate_init') && function_exists('deflate_add')
+                ? CompressionMethod::DEFLATE
+                : CompressionMethod::STORE;
+            $zip = new ZipStream(outputStream: $output, defaultCompressionMethod: $compression, sendHttpHeaders: false);
             $sheets = ['خلاصه'];
             $total = $summary['total'];
             $members = $summary['kinds']['member']['clicks'];

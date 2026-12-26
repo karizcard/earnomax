@@ -7,24 +7,37 @@ final class Customer {
     public static function hooks(): void {
         add_action('wp_ajax_earnix_support_customer', [self::class, 'dispatch']);
         add_action('wp_ajax_nopriv_earnix_support_customer', [self::class, 'dispatch']);
+        add_filter('rest_request_before_callbacks', [self::class, 'require_chat_login'], 10, 3);
+    }
+
+    public static function require_chat_login($response, array $handler, \WP_REST_Request $request) {
+        if (!is_user_logged_in() && in_array($request->get_route(), ['/earnix/v1/support-chat', '/earnix/v1/chat-knowledge'], true)) {
+            return new \WP_Error('earnix_support_login_required', Identity::LOGIN_REQUIRED, ['status' => 401]);
+        }
+        return $response;
     }
 
     public static function dispatch(): void {
         try {
             $data = Input::post();
             $op = Input::text($data, 'op', 25);
+            if (!is_user_logged_in() && !in_array($op, ['boot', 'list', 'thread', 'file'], true)) {
+                throw new Problem(Identity::LOGIN_REQUIRED, 401);
+            }
+            $owner = Identity::owner();
             if ($op === 'boot') {
                 Identity::limit('boot:' . ($_SERVER['REMOTE_ADDR'] ?? ''), 100);
-                $owner = Identity::owner(true);
                 wp_send_json_success(self::boot($owner));
             }
 
-            $owner = Identity::owner();
+            if (!$owner) {
+                throw new Problem(Identity::LOGIN_REQUIRED, 401);
+            }
             Identity::verify($owner, Input::text($data, 'nonce', 24));
             $ticket = Input::id($data, 'ticket');
             $result = match ($op) {
                 'list' => self::listing($owner, Input::id($data, 'page')),
-                'thread' => self::details(Store::ticket($ticket, false, $owner['key']), Input::id($data, 'before')),
+                'thread' => self::details(self::owned_ticket($ticket, $owner), Input::id($data, 'before')),
                 'send' => self::send($data, $owner),
                 'handoff' => self::handoff($data, $owner),
                 'feedback' => self::feedback($data, $owner),
@@ -32,6 +45,8 @@ final class Customer {
                 default => throw new Problem('درخواست گفتگو شناخته نشد.', 400),
             };
             wp_send_json_success($result);
+        } catch (TopicConflict $error) {
+            wp_send_json_error(['message' => $error->getMessage(), 'existingTicket' => $error->ticket], $error->status);
         } catch (Problem $error) {
             wp_send_json_error(['message' => $error->getMessage()], $error->status);
         } catch (\Throwable $error) {
@@ -39,12 +54,28 @@ final class Customer {
         }
     }
 
-    private static function boot(array $owner): array {
+    private static function boot(?array $owner): array {
+        if (!$owner) {
+            return ['member' => false, 'history' => false, 'active' => null];
+        }
         $table = Store::table('tickets');
-        $ticket = Store::row("SELECT * FROM $table WHERE owner_key=%s AND status<>'closed'
+        $status = $owner['user'] ? "status<>'closed'" : "status<>'ai'";
+        $ticket = Store::row("SELECT * FROM $table WHERE owner_key=%s AND $status
             ORDER BY updated_at DESC,id DESC LIMIT 1", [$owner['key']]);
+        $avatar_url = $owner['user'] && class_exists(\Earnix_Account_Avatar::class, false)
+            ? esc_url_raw(\Earnix_Account_Avatar::photo_url($owner['user'])) : '';
         return ['nonce' => Identity::nonce($owner), 'member' => (bool) $owner['user'],
+            'history' => (bool) $owner['user'] || $ticket !== null,
+            'avatarUrl' => $avatar_url,
             'active' => $ticket ? self::details($ticket) : null];
+    }
+
+    private static function owned_ticket(int $id, array $owner): array {
+        $ticket = Store::ticket($id, false, $owner['key']);
+        if (!$owner['user'] && $ticket['status'] === 'ai') {
+            throw new Problem('گفتگو پیدا نشد.', 404);
+        }
+        return $ticket;
     }
 
     private static function listing(array $owner, int $page): array {
@@ -86,9 +117,6 @@ final class Customer {
 
     private static function send(array $data, array $owner): array {
         Identity::limit('send:' . $owner['key'], 25);
-        if (!$owner['user']) {
-            Identity::limit('guest-send:' . ($_SERVER['REMOTE_ADDR'] ?? ''), 60);
-        }
         $message = Input::text($data, 'message', 4000, true);
         $files = Input::files();
         if (!$message && !$files) {
@@ -120,9 +148,10 @@ final class Customer {
             $changed = ['updated_at' => Store::now(), 'revision' => (int) $ticket['revision'] + 1];
             if ($ticket['status'] !== 'ai') {
                 if ($ticket['status'] === 'answered') {
-                    $changed['status'] = 'pending';
+                    Store::transition($ticket, 'pending', $changed);
+                } else {
+                    Store::patch_ticket($id, $changed);
                 }
-                Store::patch_ticket($id, $changed);
                 return ['ticket' => Store::ticket($id)];
             }
             if ($reason) {
@@ -175,17 +204,15 @@ final class Customer {
 
     private static function handoff(array $data, array $owner): array {
         Identity::limit('handoff:' . $owner['key'], 16);
-        $id = (int) self::current($data, $owner)['id'];
-        $profile = [];
-        if (!empty($data['complete']) && !$owner['user']) {
-            $profile = ['name' => Input::text($data, 'name', 120), 'mobile' => Input::text($data, 'mobile', 30)];
-            if (!$profile['name'] || Identity::phone($profile['mobile']) === '') {
-                throw new Problem('نام و نام خانوادگی و شمارهٔ معتبر موبایل ایران را وارد کنید.', 422);
-            }
+        $complete = ($data['complete'] ?? false) === true;
+        $topic = $complete ? Input::id($data, 'topic') : 0;
+        if ($complete && !$topic) {
+            throw new Problem('یکی از موضوع‌های فهرست مؤسسات مالی را انتخاب کنید.', 422);
         }
-        $ticket = Store::transaction(static function () use ($id, $owner, $profile): array {
+        $id = (int) self::current($data, $owner)['id'];
+        $ticket = Store::transaction(static function () use ($id, $owner, $topic): array {
             $ticket = Store::ticket($id, true, $owner['key']);
-            return Routing::escalate($ticket, 'request', $profile);
+            return Routing::escalate($ticket, 'request', $topic);
         });
         return self::details($ticket);
     }
@@ -213,7 +240,7 @@ final class Customer {
     }
 
     private static function file(int $ticket, array $owner, int $message): never {
-        Store::ticket($ticket, false, $owner['key']);
+        self::owned_ticket($ticket, $owner);
         Input::download($ticket, $message, false);
         exit;
     }

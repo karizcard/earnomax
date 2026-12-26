@@ -1,0 +1,182 @@
+.earnix-smart {
+    --smart-ink: var(--account-text, #142f45);
+    --smart-muted: var(--account-muted, #4c647a);
+    --smart-edge: var(--account-border, #d6e5ec);
+    --smart-surface: var(--account-background, #fff);
+    --smart-field: #f7fafb;
+    --smart-accent: var(--account-accent, #087761);
+    color: var(--smart-ink);
+    display: grid;
+    gap: 16px;
+}
+
+[data-earnix-theme="dark"] .earnix-smart {
+    --smart-ink: #eaf2f8;
+    --smart-muted: #bdcfe0;
+    --smart-edge: #344960;
+    --smart-surface: #17273c;
+    --smart-field: #1b3045;
+    --smart-accent: #7bdac3;
+}
+
+.earnix-smart .earnix-smart-card,
+.earnix-smart.earnix-smart-card {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(16px, 3vw, 28px);
+    border: 1px solid var(--smart-edge);
+    border-radius: 20px;
+    background: var(--smart-surface);
+}
+
+.earnix-smart :is(h1, h2, h3, p, dl) { margin: 0; }
+.earnix-smart :is(small, dt, header p) { color: var(--smart-muted); }
+.earnix-smart a { color: var(--smart-accent); }
+.earnix-smart summary { cursor: pointer; }
+.earnix-smart progress { width: 100%; height: 14px; color: var(--smart-accent); accent-color: var(--smart-accent); }
+
+.earnix-smart-grid,
+.earnix-smart-metrics {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+}
+
+.earnix-smart-metrics > div {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--smart-edge);
+}
+
+.earnix-smart-metrics dd { margin: 5px 0 0; font-weight: 750; }
+.earnix-smart-form { display: grid; min-width: 0; gap: 10px; }
+.earnix-smart-form label { font-weight: 690; }
+.earnix-smart-form :is(input:not([type="checkbox"], [type="hidden"]), select) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 9px 12px;
+    color: var(--smart-ink);
+    background-color: var(--smart-field);
+    border: 1px solid var(--smart-edge);
+    border-radius: 12px;
+    font: inherit;
+}
+
+.earnix-smart-form :is(input, select, button):focus-visible {
+    outline: 2px solid var(--smart-accent);
+    outline-offset: 2px;
+}
+
+.earnix-smart-form button { width: fit-content; }
+.earnix-smart-checkbox { display: flex; align-items: center; gap: 8px; }
+.earnix-smart-checkbox input { accent-color: var(--smart-accent); }
+.earnix-smart output { font-weight: 700; color: var(--smart-accent); }
+.earnix-smart-compare-choice { border-top: 1px solid var(--smart-edge); padding-top: 15px; }
+.earnix-smart-table { overflow-x: auto; }
+.earnix-smart-table table { width: 100%; min-width: 420px; border-collapse: collapse; }
+.earnix-smart-table :is(th,td) { text-align: start; padding: 10px; border: 1px solid var(--smart-edge); }
+.earnix-smart-priority { background: var(--smart-field); }
+
+.earnix-smart-market-sources { margin-block-start: 14px; }
+.earnix-smart-market-sources summary { cursor: pointer; font-weight: 700; }
+.earnix-smart-market-sources a { color: var(--ex-secondary-text, #086756); }
+
+.earnix-goal-date { position: relative; }
+.earnix-smart-form .earnix-goal-date > input {
+    padding-right: 56px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.earnix-goal-calendar > summary {
+    position: absolute;
+    inset-block-start: 5px;
+    inset-inline-start: 5px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 38px;
+    border-radius: 9px;
+    color: var(--smart-accent);
+    list-style: none;
+}
+.earnix-goal-calendar > summary::-webkit-details-marker { display: none; }
+.earnix-goal-calendar[open] > summary,
+.earnix-goal-calendar > summary:hover { background: color-mix(in srgb, var(--smart-accent) 15%, transparent); }
+.earnix-goal-calendar > summary:focus-visible { outline: 2px solid var(--smart-accent); outline-offset: 2px; }
+.earnix-goal-calendar-icon {
+    width: 17px;
+    height: 16px;
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+    background: linear-gradient(currentColor, currentColor) center 4px / 100% 1px no-repeat;
+}
+.earnix-goal-calendar-panel {
+    position: absolute;
+    z-index: 20;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    width: min(320px, max(100%, 238px));
+    max-width: calc(100vw - 32px);
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--smart-edge);
+    border-radius: 16px;
+    background: var(--smart-surface);
+    box-shadow: 0 16px 36px #07152135;
+}
+.earnix-goal-calendar-panel.opens-above {
+    inset-block-start: auto;
+    inset-block-end: calc(100% + 8px);
+}
+.earnix-goal-calendar-nav {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) minmax(53px, .7fr) 32px;
+    gap: 4px;
+    align-items: center;
+}
+.earnix-smart-form .earnix-goal-calendar-nav :is(input, select) {
+    min-height: 36px;
+    padding: 3px 4px;
+    text-align: center;
+    border-radius: 8px;
+}
+.earnix-goal-calendar-week,
+.earnix-goal-calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+    text-align: center;
+}
+.earnix-goal-calendar-week { font-size: .82em; color: var(--smart-muted); }
+.earnix-smart-form .earnix-goal-calendar-panel button {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 32px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--smart-ink);
+    font: inherit;
+    cursor: pointer;
+}
+.earnix-smart-form .earnix-goal-calendar-panel button:disabled { opacity: .48; cursor: default; }
+.earnix-smart-form .earnix-goal-calendar-panel button:hover:enabled { background: var(--smart-field); }
+.earnix-smart-form .earnix-goal-calendar-panel button[aria-current="date"] { border-color: var(--smart-accent); }
+.earnix-smart-form .earnix-goal-calendar-panel button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--smart-accent) 24%, var(--smart-surface));
+    color: var(--smart-ink);
+    border-color: var(--smart-accent);
+    font-weight: 750;
+}
+.earnix-smart-form .earnix-goal-calendar-panel .earnix-goal-calendar-today {
+    border-top: 1px solid var(--smart-edge);
+    border-radius: 0 0 8px 8px;
+    color: var(--smart-accent);
+}

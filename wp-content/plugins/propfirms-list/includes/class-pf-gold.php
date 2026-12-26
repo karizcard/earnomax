@@ -15,7 +15,7 @@ final class Earnix_PF_Gold {
         <section class="pf-directory pf-gold-platforms" dir="rtl" lang="fa">
             <header class="pf-intro">
                 <h1>پلتفرم‌های خرید و فروش آنلاین طلا</h1>
-                <p>کارمزد، حداقل خرید و شعب فیزیکی پلتفرم‌های طلا را در Earnix کنار هم ببینید.</p>
+                <p>کارمزد، حداقل خرید و شعب فیزیکی پلتفرم‌های طلا را در Earnomax کنار هم ببینید.</p>
                 <div class="pf-directory-links">
                     <a href="#<?php echo esc_attr($list_id); ?>">مشاهده پلتفرم‌ها</a>
                     <a href="#<?php echo esc_attr($guide_id); ?>">راهنمای بررسی پلتفرم</a>
@@ -161,7 +161,7 @@ final class Earnix_PF_Gold {
                     <h2>مقایسه پلتفرم‌های طلا</h2><p>حداقل خرید، کارمزد و تعداد شعب را در یک جدول ببینید.</p><span>بازگشت به فهرست</span>
                 </a>
                 <a class="pf-promo pf-promo--guide" href="<?php echo esc_url(home_url('/gold-prices/')); ?>">
-                    <h2>قیمت طلا و سکه</h2><p>قیمت بازار را در Earnix دنبال کنید.</p><span>مشاهده قیمت‌ها</span>
+                    <h2>قیمت طلا و سکه</h2><p>قیمت بازار را در Earnomax دنبال کنید.</p><span>مشاهده قیمت‌ها</span>
                 </a>
             </div>
             <section class="pf-resource-panel">

@@ -5,9 +5,35 @@ defined('ABSPATH') || exit;
 
 final class Ui {
     public static function hooks(): void {
+        add_action('wp', [self::class, 'bridge_chatics']);
         add_action('wp_enqueue_scripts', [self::class, 'customer_assets']);
         add_action('wp_footer', [self::class, 'widget'], 15);
         add_action('admin_enqueue_scripts', [self::class, 'staff_assets']);
+    }
+
+    public static function bridge_chatics(): void {
+        if (remove_action('wp_footer', 'chatics_render_widget')) {
+            add_action('wp_footer', [self::class, 'render_chatics']);
+        }
+    }
+
+    public static function render_chatics(): void {
+        ob_start();
+        \chatics_render_widget();
+        $html = new \WP_HTML_Tag_Processor(ob_get_clean());
+        if (!$html->next_tag(['class_name' => 'chatics-content'])) {
+            return;
+        }
+        // Only the authenticated WordPress proxy may contact the chat webhook.
+        $html->remove_attribute('data-endpoint');
+        $html->remove_attribute('data-knowledge-endpoint');
+        if ($html->next_tag('FORM')) {
+            $html->set_attribute('hidden', true);
+        }
+        if ($html->next_tag('IFRAME')) {
+            $html->remove_attribute('data-src');
+        }
+        echo $html->get_updated_html();
     }
 
     private static function asset(string $name): string {
@@ -41,7 +67,7 @@ final class Ui {
             <button type="button" class="es-launch" data-es-launch hidden aria-haspopup="dialog">گفتگو با پشتیبان</button>
             <dialog class="es-dialog es-customer" data-es-widget aria-labelledby="es-widget-title">
                 <header class="es-panel-head">
-                    <h2 id="es-widget-title">پشتیبانی ارنیکس</h2>
+                    <h2 id="es-widget-title">پشتیبانی ارنومکس</h2>
                     <button type="button" data-es-close aria-label="بستن">×</button>
                 </header>
                 <?php self::customer_view(false); ?>
@@ -60,6 +86,13 @@ final class Ui {
     }
 
     private static function customer_view(bool $account): void {
+        $login_page = get_page_by_path('login');
+        $register_page = get_page_by_path('register');
+        $login_url = $login_page && $login_page->post_status === 'publish' ? get_permalink($login_page) : wp_login_url();
+        $register_url = $register_page && $register_page->post_status === 'publish' ? get_permalink($register_page) : wp_registration_url();
+        if (wp_get_environment_type() === 'local' && class_exists(\Earnix_Local_OTP::class)) {
+            $login_url = $register_url = \Earnix_Local_OTP::login_url();
+        }
         require __DIR__ . '/../views/customer.php';
     }
 

@@ -1,0 +1,1149 @@
+.home .elementor-location-header > [data-id="9c8dbaa"] {
+    display: none;
+}
+
+.home .ex-hero:has(> .earnix-hero-effects) {
+    position: relative;
+    isolation: isolate;
+}
+
+.ex-hero .elementor-button:has(> .earnix-hero-click-spray) {
+    position: relative;
+    isolation: isolate;
+}
+
+.ex-hero .earnix-hero-click-spray {
+    --spray-ink: #ffd584;
+    --spray-soft: #ffd584a8;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.ex-hero .ex-btn-accent .earnix-hero-click-spray {
+    --spray-ink: #713e0b;
+    --spray-soft: #9a5c1fbc;
+}
+
+.ex-hero .earnix-hero-click-spray::before {
+    content: "";
+    position: absolute;
+    top: var(--spray-y);
+    left: var(--spray-x);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--spray-ink);
+    box-shadow:
+        14px -10px var(--spray-ink), -11px -15px 0 -0.5px var(--spray-soft),
+        2px -23px 0 -0.5px var(--spray-soft), 22px 2px var(--spray-soft),
+        -23px 0 0 -0.5px var(--spray-ink), -15px 12px var(--spray-soft),
+        5px 19px var(--spray-ink), 15px 13px 0 -0.5px var(--spray-soft);
+    animation: earnix-hero-click-burst .2s ease-out both;
+}
+
+@keyframes earnix-hero-click-burst {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(.12); }
+    50% { opacity: .94; }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.25); }
+}
+
+.ex-hero > .earnix-hero-effects {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 6% 18%, #b8ddffd9 0 1px, #6eaaff44 2px, transparent 5px),
+        radial-gradient(circle at 13% 11%, #91d6fdb0 0 .7px, transparent 2px),
+        radial-gradient(circle at 25% 7%, #92e4d7e0 0 1px, #66d8cf44 2px, transparent 4px),
+        radial-gradient(circle at 35% 12%, #9dbaff8c 0 .8px, transparent 2px),
+        radial-gradient(circle at 50% 15%, #afcbf59e 0 1px, transparent 2px),
+        radial-gradient(circle at 67% 8%, #a8c8ffc2 0 1px, #6d9cff40 2px, transparent 4px),
+        radial-gradient(circle at 89% 10%, #91ead1ad 0 1px, transparent 2.5px),
+        radial-gradient(circle at 96% 29%, #8ccadbaf 0 1px, transparent 2px),
+        radial-gradient(circle at 4% 72%, #f8c17abf 0 1px, #f8c17a3b 2px, transparent 5px),
+        radial-gradient(circle at 10% 66%, #78bdff9c 0 .8px, transparent 2px),
+        radial-gradient(circle at 93% 66%, #8ec8ff9c 0 1px, transparent 2px),
+        linear-gradient(126deg, transparent 12%, #3865c12b 23%, transparent 37%),
+        radial-gradient(ellipse at 83% 0%, #11665b52, transparent 53%),
+        radial-gradient(ellipse at 24% 72%, #2451a677, transparent 45%),
+        radial-gradient(ellipse at 4% 87%, #af74352b, transparent 26%),
+        linear-gradient(155deg, #0d1d39 0%, #071326 57%, #0a162b 100%);
+}
+
+/* A bounded light layer moves above the stationary floor and rings. */
+.earnix-hero-effects::before {
+    content: "";
+    position: absolute;
+    top: 16%;
+    left: 10%;
+    width: clamp(17rem, 42vw, 35rem);
+    height: clamp(12rem, 27vw, 23rem);
+    background:
+        radial-gradient(ellipse 50% 49% at 50% 50%, #6488ff52, #426cea32 50%, transparent),
+        radial-gradient(ellipse 36% 43% at 37% 51%, #55d5c74d, transparent);
+}
+
+.earnix-hero-effects::after {
+    content: "";
+    position: absolute;
+    inset: auto -16% -3%;
+    height: 64%;
+    background-image:
+        linear-gradient(#85bddb3d 1px, transparent 1px),
+        linear-gradient(90deg, #85bddb36 1px, transparent 1px);
+    background-position: center bottom;
+    background-size: 42px 38px;
+    mask-image: linear-gradient(transparent 7%, #000 52%);
+    transform: perspective(570px) rotateX(51deg);
+    transform-origin: center bottom;
+}
+
+.earnix-hero-effects__orbit {
+    position: absolute;
+    top: 25%;
+    left: 7%;
+    width: min(45%, 46rem);
+    height: clamp(9rem, 19vw, 19rem);
+    border: 1px solid #8cc9f465;
+    border-radius: 50%;
+    outline: 1px solid #75dcc62e;
+    outline-offset: 20px;
+    box-shadow: inset 0 0 22px #75abff20, 0 0 27px #4c87ff25;
+    transform: perspective(650px) rotateY(-12deg) rotateZ(-24deg);
+}
+
+.earnix-hero-effects__orbit::before {
+    position: absolute;
+    inset: -12px -32px;
+    border: 1px solid transparent;
+    border-block-start-color: #9dc7ff63;
+    border-inline-start-color: #70d5be40;
+    border-radius: 50%;
+    transform: rotate(12deg);
+    content: "";
+}
+
+.earnix-hero-effects__orbit::after {
+    position: absolute;
+    top: 46%;
+    right: -3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #d3faff;
+    box-shadow: 0 0 5px 2px #8cecdf90, -66px -100px 0 -1px #90b8ffbd;
+    content: "";
+}
+
+@property --earnix-orbit-travel {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
+.earnix-orbit-trace {
+    --earnix-orbit-head-offset: -5.8px;
+    --earnix-orbit-core-offset: -3.4px;
+    --earnix-orbit-spray-offset: 3.8px;
+    --earnix-orbit-dust-offset: 6.4px;
+    --earnix-orbit-ink: #b7deff;
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--earnix-orbit-ink);
+    stroke-linecap: round;
+}
+
+.earnix-orbit-trace--outer {
+    --earnix-orbit-offset: 21px;
+    --earnix-orbit-phase: 40px;
+    --earnix-orbit-head-offset: 0px;
+    --earnix-orbit-core-offset: 0px;
+    --earnix-orbit-spray-offset: -6.6px;
+    --earnix-orbit-dust-offset: -8.7px;
+    --earnix-orbit-ink: #a0efdb;
+    inset: calc(-1 * var(--earnix-orbit-offset));
+    width: calc(100% + 2 * var(--earnix-orbit-offset));
+    height: calc(100% + 2 * var(--earnix-orbit-offset));
+}
+
+.earnix-orbit-trace ellipse { vector-effect: non-scaling-stroke; }
+
+.earnix-orbit-beam {
+    stroke-width: 1px;
+    stroke-opacity: .34;
+    stroke-dasharray: 6 94;
+    stroke-dashoffset: var(--earnix-orbit-travel);
+}
+
+.earnix-orbit-beam-core {
+    stroke-width: 1.55px;
+    stroke-opacity: .78;
+    stroke-dasharray: 2.4 97.6;
+    stroke-dashoffset: calc(var(--earnix-orbit-travel) + var(--earnix-orbit-core-offset));
+}
+
+.earnix-orbit-head,
+.earnix-orbit-halo {
+    stroke-dasharray: .13 99.87;
+    stroke-dashoffset: calc(var(--earnix-orbit-travel) + var(--earnix-orbit-head-offset));
+}
+
+.earnix-orbit-halo {
+    stroke-width: 6px;
+    stroke-opacity: .2;
+}
+
+.earnix-orbit-head {
+    stroke: #edfbff;
+    stroke-width: 2.5px;
+}
+
+.earnix-orbit-spray {
+    stroke-width: 1.1px;
+    stroke-opacity: .66;
+    stroke-dasharray: .025 .425 .05 .62 .08 .85 .035 .69 .07 97.155;
+    stroke-dashoffset: calc(var(--earnix-orbit-travel) + var(--earnix-orbit-spray-offset));
+}
+
+.earnix-orbit-dust {
+    stroke-width: .8px;
+    stroke-opacity: .34;
+    stroke-dasharray: .025 .825 .015 1.33 .04 .55 .025 97.19;
+    stroke-dashoffset: calc(var(--earnix-orbit-travel) + var(--earnix-orbit-dust-offset));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .earnix-orbit-trace {
+        display: block;
+        animation: earnix-orbit-travel 18s linear infinite paused;
+    }
+
+    .earnix-orbit-trace--outer { animation-direction: reverse; }
+
+    .earnix-hero-effects.is-in-view .earnix-orbit-trace {
+        animation-play-state: running;
+    }
+}
+
+@keyframes earnix-orbit-travel {
+    from { --earnix-orbit-travel: var(--earnix-orbit-phase, 0px); }
+    to { --earnix-orbit-travel: calc(var(--earnix-orbit-phase, 0px) - 100px); }
+}
+
+.earnix-hero-effects__space,
+.earnix-hero-effects__space::before {
+    position: absolute;
+    inset: 0;
+}
+
+.earnix-hero-effects__space::before {
+    content: "";
+    inset: -14px;
+    background:
+        radial-gradient(circle at 23% 68%, #b4caf36b 0 .45px, transparent 1.2px) 7px 23px / 147px 131px repeat,
+        radial-gradient(circle at 67% 26%, #92c3eb91 0 .6px, transparent 1.6px) 31px 4px / 211px 163px repeat,
+        radial-gradient(circle at 37% 81%, #abd9f2ba 0 .8px, #76aceb3d 1.7px, transparent 3.2px) 17px 49px / 337px 223px repeat;
+}
+
+.earnix-hero-effects__galaxy {
+    position: absolute;
+    top: var(--galaxy-top);
+    left: var(--galaxy-left);
+    width: var(--galaxy-size);
+    aspect-ratio: 1;
+    translate: calc(-1 * var(--galaxy-left)) calc(-1 * var(--galaxy-top));
+    background: url("hero-galaxy-spiral.png?depth=3") center / contain no-repeat;
+}
+
+.earnix-hero-effects__galaxy:nth-child(even) {
+    background-image: url("hero-galaxy-inclined.png?depth=2");
+}
+
+.earnix-hero-effects__galaxy:nth-child(1) {
+    --galaxy-left: 7%;
+    --galaxy-top: 41%;
+    --galaxy-size: clamp(27px, 3.25vw, 62px);
+    --galaxy-drift-x: clamp(6px, .95vw, 18px);
+    --galaxy-drift-y: clamp(4px, .55vw, 10px);
+    --galaxy-duration: 27s;
+    --galaxy-delay: -5s;
+}
+
+.earnix-hero-effects__galaxy:nth-child(2) {
+    --galaxy-left: 42%;
+    --galaxy-top: 16%;
+    --galaxy-size: clamp(19px, 1.95vw, 36px);
+    --galaxy-drift-x: -8px;
+    --galaxy-drift-y: 5px;
+    --galaxy-duration: 35s;
+    --galaxy-delay: -12s;
+}
+
+.earnix-hero-effects__galaxy:nth-child(3) {
+    --galaxy-left: 68%;
+    --galaxy-top: 17%;
+    --galaxy-size: clamp(17px, 1.45vw, 27px);
+    --galaxy-drift-x: 5px;
+    --galaxy-drift-y: -4px;
+    --galaxy-duration: 41s;
+    --galaxy-delay: -15s;
+}
+
+.earnix-hero-effects__galaxy:nth-child(4) {
+    --galaxy-left: 94%;
+    --galaxy-top: 52%;
+    --galaxy-size: clamp(24px, 2.7vw, 51px);
+    --galaxy-drift-x: clamp(-16px, -.85vw, -5px);
+    --galaxy-drift-y: -8px;
+    --galaxy-duration: 31s;
+    --galaxy-delay: -8s;
+}
+
+.earnix-hero-effects__meteor {
+    --meteor-path-x: clamp(62px, 8vw, 130px);
+    --meteor-path-y: clamp(25px, 3.2vw, 53px);
+    --meteor-angle: 22deg;
+    position: absolute;
+    top: 16%;
+    left: 5%;
+    width: clamp(26px, 3vw, 52px);
+    height: 2px;
+    border-radius: 100%;
+    background: linear-gradient(90deg, transparent, #9dc6ff80 63%, #e8f7fff5 94%, transparent);
+    opacity: 0;
+}
+
+.earnix-hero-effects__meteor:nth-child(even of .earnix-hero-effects__meteor) {
+    --meteor-path-x: clamp(-130px, -8vw, -62px);
+    --meteor-angle: 158deg;
+    width: clamp(22px, 2.6vw, 45px);
+}
+
+.earnix-hero-effects__meteor:nth-child(2 of .earnix-hero-effects__meteor) {
+    --meteor-duration: 27s;
+    --meteor-delay: 9s;
+    top: 16%;
+    left: 91%;
+}
+
+.earnix-hero-effects__meteor:nth-child(3 of .earnix-hero-effects__meteor) {
+    --meteor-duration: 23s;
+    --meteor-delay: 6s;
+    top: 44%;
+    left: 10%;
+}
+
+.earnix-hero-effects__meteor:nth-child(4 of .earnix-hero-effects__meteor) {
+    --meteor-duration: 31s;
+    --meteor-delay: 13s;
+    top: 39%;
+    left: 94%;
+}
+
+.earnix-hero-effects__meteor:nth-child(5 of .earnix-hero-effects__meteor) {
+    --meteor-duration: 37s;
+    --meteor-delay: 17s;
+    top: 73%;
+    left: 6%;
+}
+
+.earnix-hero-effects__meteor:nth-child(6 of .earnix-hero-effects__meteor) {
+    --meteor-duration: 21s;
+    --meteor-delay: 5s;
+    top: 70%;
+    left: 90%;
+}
+
+.earnix-hero-effects__meteor:nth-child(7 of .earnix-hero-effects__meteor) {
+    --meteor-duration: 29s;
+    --meteor-delay: 11s;
+    top: 83%;
+    left: 15%;
+}
+
+.earnix-hero-effects__meteor:nth-child(8 of .earnix-hero-effects__meteor) {
+    --meteor-duration: 25s;
+    --meteor-delay: 15s;
+    top: 82%;
+    left: 84%;
+}
+
+.earnix-hero-effects__meteor:nth-child(9 of .earnix-hero-effects__meteor) {
+    --meteor-duration: 33s;
+    --meteor-delay: 20s;
+    top: 14%;
+    left: 48%;
+}
+
+.earnix-hero-effects__meteor:nth-child(10 of .earnix-hero-effects__meteor) {
+    --meteor-duration: 29s;
+    --meteor-delay: 21s;
+    top: 24%;
+    left: 94%;
+}
+
+.earnix-hero-effects__meteor:nth-child(11 of .earnix-hero-effects__meteor) {
+    --meteor-duration: 33s;
+    --meteor-delay: 12s;
+    top: 26%;
+    left: 4%;
+}
+
+.earnix-hero-effects__meteor:nth-child(12 of .earnix-hero-effects__meteor) {
+    --meteor-duration: 35s;
+    --meteor-delay: 24s;
+    top: 76%;
+    left: 92%;
+}
+
+.earnix-hero-effects__meteor:nth-child(13 of .earnix-hero-effects__meteor) {
+    --meteor-duration: 43s;
+    --meteor-delay: 8s;
+    top: 86%;
+    left: 5%;
+}
+
+.earnix-hero-effects__stars {
+    position: absolute;
+    inset: 5% auto auto 3%;
+    width: min(64%, 42rem);
+    height: min(74%, 27rem);
+    opacity: .68;
+    background:
+        radial-gradient(circle at 5% 38%, #b4e8ff 0 1px, transparent 2px),
+        radial-gradient(circle at 11% 22%, #87b8ef 0 .7px, transparent 2px),
+        radial-gradient(circle at 13% 78%, #ffe1a3 0 1px, #eab17265 2px, transparent 4px),
+        radial-gradient(circle at 20% 5%, #c0dcff 0 .8px, transparent 2px),
+        radial-gradient(circle at 27% 28%, #aaf2da 0 1px, transparent 2.5px),
+        radial-gradient(circle at 36% 13%, #81bfff 0 .8px, transparent 2px),
+        radial-gradient(circle at 42% 52%, #99bbea 0 1px, transparent 2px),
+        radial-gradient(circle at 48% 9%, #d0e7ff 0 1px, #6eaaff55 2px, transparent 4px),
+        radial-gradient(circle at 58% 71%, #a5baf5 0 .8px, transparent 2px),
+        radial-gradient(circle at 64% 23%, #87e9d8 0 1px, transparent 2.5px),
+        radial-gradient(circle at 71% 37%, #9acdfa 0 .7px, transparent 2px),
+        radial-gradient(circle at 81% 8%, #c6dcff 0 1px, transparent 2.5px),
+        radial-gradient(circle at 90% 50%, #91dfe5 0 1px, #6bd5d34a 2px, transparent 4px),
+        radial-gradient(circle at 96% 29%, #a0b7f4 0 .8px, transparent 2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .earnix-hero-effects.is-in-view .earnix-hero-effects__space::before {
+        animation: earnix-hero-distant-star-drift 29s ease-in-out infinite alternate;
+    }
+
+    .earnix-hero-effects.is-in-view .earnix-hero-effects__galaxy {
+        animation: earnix-hero-galaxy-drift var(--galaxy-duration) var(--galaxy-delay) ease-in-out infinite alternate;
+    }
+
+    .earnix-hero-effects.is-in-view .earnix-hero-effects__meteor {
+        animation: earnix-hero-meteor-pass var(--meteor-duration, 19s) var(--meteor-delay, 3s) linear infinite;
+    }
+
+    .earnix-hero-effects.is-in-view .earnix-hero-effects__stars {
+        animation: earnix-hero-star-drift 13s 1s ease-in-out infinite alternate;
+    }
+
+    .earnix-hero-effects.is-in-view .earnix-hero-effects__stars::before,
+    .earnix-hero-effects.is-in-view .earnix-hero-effects__stars::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+    }
+
+    .earnix-hero-effects.is-in-view .earnix-hero-effects__stars::before {
+        background:
+            radial-gradient(circle at 5% 38%, #e1f4ff 0 1px, #94ccff66 2px, transparent 4px),
+            radial-gradient(circle at 48% 9%, #e6f0ff 0 1px, #a5baff59 2px, transparent 4px),
+            radial-gradient(circle at 71% 37%, #dee9ff 0 .8px, #81bfff58 2px, transparent 3.5px);
+        animation: earnix-hero-star-twinkle 7.6s -2.4s ease-in-out infinite;
+    }
+
+    .earnix-hero-effects.is-in-view .earnix-hero-effects__stars::after {
+        background:
+            radial-gradient(circle at 13% 78%, #fff0c1 0 1px, #f8c17a66 2px, transparent 4px),
+            radial-gradient(circle at 64% 23%, #d7fff2 0 1px, #81e8d15e 2px, transparent 4px),
+            radial-gradient(circle at 90% 50%, #dafcff 0 1px, #86d5ec5e 2px, transparent 4px);
+        animation: earnix-hero-star-twinkle 11.3s -7.1s ease-in-out infinite;
+    }
+
+    @keyframes earnix-hero-star-twinkle {
+        0%, 52%, 100% { opacity: 0; }
+        17% { opacity: .7; }
+        31% { opacity: .15; }
+    }
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .earnix-hero-effects::before {
+        animation: earnix-hero-light-drift 14s 1s ease-in-out 2 alternate both;
+    }
+
+    .earnix-hero-effects.is-in-view::after {
+        /* Move the existing grid by one row without repainting its gradients. */
+        animation: earnix-hero-grid-drift 11s 1s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes earnix-hero-distant-star-drift {
+    from { transform: translate(-4px, 3px); }
+    to { transform: translate(7px, -5px); }
+}
+
+@keyframes earnix-hero-galaxy-drift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(var(--galaxy-drift-x), var(--galaxy-drift-y)); }
+}
+
+@keyframes earnix-hero-meteor-pass {
+    0% { opacity: 0; transform: translate(0, 0) rotate(var(--meteor-angle)); }
+    1.2% { opacity: .8; }
+    5%, 100% { opacity: 0; transform: translate(var(--meteor-path-x), var(--meteor-path-y)) rotate(var(--meteor-angle)); }
+}
+
+@keyframes earnix-hero-light-drift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(14%, 11%); }
+}
+
+@keyframes earnix-hero-grid-drift {
+    from { transform: perspective(570px) rotateX(51deg) translateY(0); }
+    to { transform: perspective(570px) rotateX(51deg) translateY(38px); }
+}
+
+@keyframes earnix-hero-star-drift {
+    from { transform: translate(0, 0); opacity: .68; }
+    to { transform: translate(clamp(10px, 1.5vw, 22px), clamp(-12px, -.8vw, -6px)); opacity: .96; }
+}
+
+@media (max-width: 899px) {
+    .earnix-hero-effects::before { top: 46%; left: 2%; }
+    .earnix-hero-effects::after { height: 39%; background-size: 32px 30px; }
+    .earnix-hero-effects__orbit { top: 55%; left: 7%; width: 86%; outline-offset: 10px; }
+    .earnix-hero-effects__orbit::before { inset-inline: -12px; }
+    .earnix-orbit-trace--outer { --earnix-orbit-offset: 11px; }
+}
+
+.home .ex-hero .ex-search-widget--hero .elementor-search-form__container {
+    /* Override the site's existing important declarations for search widgets. */
+    align-items: stretch;
+    gap: 5px;
+    min-height: 60px;
+    padding: 5px;
+    border: 1px solid #7998bf70 !important;
+    border-radius: 17px !important;
+    background: linear-gradient(118deg, #1d3654, #111e35 80%) !important;
+    box-shadow: inset 0 1px #e6f4ff15, 0 8px 18px #02091632;
+}
+
+.home .ex-hero .ex-search-widget--hero .elementor-search-form__container:focus-within {
+    border-color: #9af4df !important;
+    outline: 2px solid #9af4df77;
+    outline-offset: 2px;
+}
+
+.home .ex-hero .ex-search-widget--hero input.elementor-search-form__input {
+    min-width: 0;
+    min-height: 48px;
+    padding-inline: clamp(9px, 1.6vw, 18px);
+    border: 0;
+    background: transparent;
+    color: #f0f7ff;
+    color-scheme: dark;
+    font-size: 1rem;
+    box-shadow: none;
+}
+
+.home .ex-hero .ex-search-widget--hero input.elementor-search-form__input::placeholder {
+    color: #b7cbe1;
+    opacity: 1;
+}
+
+.home .ex-hero .ex-search-widget--hero button.elementor-search-form__submit {
+    flex: 0 0 48px;
+    min-width: 48px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid #ffe0a29c;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #ffdb86, #f3ac35) !important;
+    color: #152034 !important;
+    box-shadow: inset 0 1px #fff3cc68;
+}
+
+.home .ex-hero .ex-search-widget--hero button.elementor-search-form__submit:hover {
+    background: #ffda82 !important;
+}
+
+.home .ex-hero .ex-search-widget--hero button.elementor-search-form__submit:focus-visible {
+    outline: 2px solid #10245a;
+    outline-offset: -4px;
+}
+
+.home .ex-hero .ex-search-widget--hero .earnix-search-preview {
+    border-radius: 15px;
+}
+
+.earnix-peak {
+    --peak-accent: #77aaff;
+    --peak-fill: #387cff;
+    --peak-dot-mid: #85bcff;
+    --peak-dot-end: #4089ff;
+    --peak-bottom-glow: radial-gradient(ellipse at 50% 110%, #6eaeff 0%, #3168ff73 33%, transparent 65%);
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 400px);
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid #6d9dfb61;
+    border-radius: clamp(25px, 4vw, 37px);
+    color: #f6f9ff;
+    background:
+        radial-gradient(ellipse at 81% -8%, #1f54a7 0%, transparent 46%),
+        radial-gradient(ellipse at 50% 104%, #184bc4 0%, #102759 37%, transparent 68%),
+        linear-gradient(155deg, #122c59, #090f20 48%, #101d39);
+    box-shadow: inset 0 -3px 8px #a6deffa3, inset 0 -17px 38px #2868ffa6,
+        0 22px 60px -28px #2868ff9c;
+}
+
+.earnix-peak--gold {
+    display: none;
+    --peak-accent: #79dfb6;
+    --peak-fill: #2ba985;
+    --peak-dot-mid: #9be8cb;
+    --peak-dot-end: #48b48e;
+    --peak-bottom-glow: radial-gradient(ellipse at 50% 113%, #85dcb6a6 0%, #27a6814d 34%, transparent 66%);
+    border-color: #68d6aa59;
+    background:
+        radial-gradient(ellipse at 80% -8%, #1a594d 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 104%, #145d4e 0%, #0e3835 40%, transparent 70%),
+        linear-gradient(155deg, #123a39, #091f26 48%, #102c2e);
+    box-shadow: inset 0 -3px 8px #a5f1c778, inset 0 -11px 28px #32ae895c,
+        0 16px 40px -25px #2ba98593;
+}
+
+.earnix-peak--bitcoin {
+    display: none;
+    --peak-accent: #ffd27d;
+    --peak-fill: #e6a53c;
+    --peak-dot-mid: #ffe0a8;
+    --peak-dot-end: #e8a640;
+    --peak-bottom-glow: radial-gradient(ellipse at 50% 110%, #ffce8787 0%, #d9872b55 35%, transparent 66%);
+    border-color: #e5b45774;
+    background:
+        radial-gradient(ellipse at 81% -8%, #916532 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 108%, #784d28 0%, #453327 42%, transparent 72%),
+        linear-gradient(155deg, #513820, #211d20 48%, #35291e);
+    box-shadow: inset 0 -3px 8px #ffe1a774, inset 0 -13px 37px #bd823972,
+        0 18px 45px -25px #cc964da3;
+}
+
+@media (min-width: 1180px) {
+    .elementor .ex-hero:has(.earnix-peak-pair) > .e-con-inner {
+        max-width: 1360px;
+        gap: clamp(36px, 3.5vw, 58px);
+    }
+
+    .elementor .ex-hero:has(.earnix-peak-pair) .ex-hero-copy {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+    }
+
+    .elementor .ex-hero:has(.earnix-peak-pair) .ex-hero-visual {
+        flex: 0 0 clamp(595px, 52vw, 680px);
+        width: auto;
+        min-width: 0;
+    }
+
+    .earnix-peak-pair {
+        position: relative;
+        isolation: isolate;
+        container-type: inline-size;
+        --peak-middle-x: -34cqw;
+        --peak-back-x: -63cqw;
+    }
+
+    .earnix-peak-pair > .earnix-peak {
+        --peak-x: 0px;
+        --peak-scale: 1;
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        width: min(56%, 400px);
+        margin: 0;
+        transform: translateX(var(--peak-x)) scale(var(--peak-scale));
+        transform-origin: right center;
+        transition: transform .48s cubic-bezier(.22, .75, .28, 1);
+    }
+
+    .earnix-peak-pair > [data-earnix-peak="market"] { position: relative; }
+
+    .earnix-peak-pair[data-peak-front="market"] > [data-earnix-peak="gold"],
+    .earnix-peak-pair:not([data-peak-front="market"]) > [data-earnix-peak="market"] {
+        --peak-x: var(--peak-middle-x);
+        --peak-scale: .78;
+        z-index: 2;
+    }
+
+    .earnix-peak-pair:not([data-peak-front="bitcoin"]) > [data-earnix-peak="bitcoin"],
+    .earnix-peak-pair[data-peak-front="bitcoin"] > [data-earnix-peak="gold"] {
+        --peak-x: var(--peak-back-x);
+        --peak-scale: .65;
+        z-index: 1;
+    }
+
+    .earnix-peak-pair[data-peak-auto][data-peak-front="gold"] > [data-earnix-peak="bitcoin"] {
+        --peak-x: var(--peak-middle-x);
+        --peak-scale: .78;
+        z-index: 2;
+    }
+
+    .earnix-peak-pair[data-peak-auto][data-peak-front="gold"] > [data-earnix-peak="market"] {
+        --peak-x: var(--peak-back-x);
+        --peak-scale: .65;
+        z-index: 1;
+    }
+
+    .earnix-peak-pair > .earnix-peak .earnix-peak__plot { margin-block-start: auto; }
+    .earnix-peak-pair > .earnix-peak .earnix-peak__value { font-size: clamp(38px, 8cqw, 59px); }
+
+    @media (prefers-reduced-motion: reduce) {
+        .earnix-peak-pair > .earnix-peak { transition: none; }
+    }
+}
+
+.earnix-peak__rim-light { display: none; }
+
+@media (min-width: 1180px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    @supports (offset-path: inset(1px round 36px)) {
+        .home .ex-hero:has(> .earnix-hero-effects.is-in-view) .earnix-peak-pair > .earnix-peak > .earnix-peak__rim-light {
+            display: block;
+            position: absolute;
+            inset: 0 auto auto 0;
+            z-index: 1;
+            width: 30px;
+            height: 7px;
+            pointer-events: none;
+            background: radial-gradient(ellipse, var(--peak-accent) 3%, transparent 70%);
+            opacity: .46;
+            offset-path: inset(1px round 36px);
+            animation: earnix-peak-rim-circuit 21s -3s linear infinite;
+        }
+
+        .home .ex-hero:has(> .earnix-hero-effects.is-in-view) [data-earnix-peak="gold"] > .earnix-peak__rim-light { animation-delay: -10s; }
+        .home .ex-hero:has(> .earnix-hero-effects.is-in-view) [data-earnix-peak="bitcoin"] > .earnix-peak__rim-light { animation-delay: -17s; }
+    }
+}
+
+@keyframes earnix-peak-rim-circuit {
+    to { offset-distance: 100%; }
+}
+
+.earnix-peak::before,
+.earnix-peak::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+}
+
+.earnix-peak.earnix-peak--gold::before {
+    background-image: linear-gradient(#8ce2b62a 1px, transparent 1px),
+        linear-gradient(90deg, #8ce2b62a 1px, transparent 1px);
+}
+
+.earnix-peak.earnix-peak--bitcoin::before {
+    background-image: linear-gradient(#ffd58b34 1px, transparent 1px),
+        linear-gradient(90deg, #ffd58b34 1px, transparent 1px);
+}
+
+.earnix-peak::before {
+    background-image: linear-gradient(#81abff38 1px, transparent 1px),
+        linear-gradient(90deg, #81abff38 1px, transparent 1px);
+    background-position: center bottom;
+    background-size: 27px 27px;
+    mask-image: radial-gradient(ellipse 56% 55% at 50% 80%, #000 9%, transparent 100%);
+}
+
+.earnix-peak::after {
+    background: var(--peak-bottom-glow);
+    opacity: .65;
+}
+
+.earnix-peak__spray { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .earnix-peak > .earnix-peak__spray {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .earnix-peak__spray > span {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--peak-particle-x);
+        width: var(--peak-particle-size);
+        opacity: 0;
+    }
+
+    .earnix-peak__spray > span::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--peak-dot-mid);
+        box-shadow: 0 0 6px var(--peak-accent);
+    }
+}
+
+.earnix-peak .earnix-peak__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 20px clamp(14px, 6%, 27px) 0;
+    color: #becdeb;
+    font-size: 12px;
+}
+
+.earnix-peak .earnix-peak__period {
+    appearance: none;
+    width: auto;
+    min-height: 38px;
+    padding: 3px 14px 3px 29px;
+    border: 1px solid #a6c3ff42;
+    border-radius: 100px;
+    font: inherit;
+    color: #edf4ff;
+    background: #b2c9ff24 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23bdd5ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") left 11px center / 10px no-repeat;
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.earnix-peak__period option { background: #14264a; }
+
+.earnix-peak__status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.earnix-peak__status i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--peak-dot-mid);
+    box-shadow: 0 0 10px var(--peak-accent);
+}
+
+.earnix-peak.earnix-peak--gold .earnix-peak__header {
+    padding: 17px 14px 0;
+    gap: 5px;
+    font-size: 11px;
+    color: #bee3d6;
+}
+
+.earnix-peak--gold .earnix-peak__source {
+    color: #baf3d7;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.earnix-peak--bitcoin .earnix-peak__source,
+.earnix-peak.earnix-peak--bitcoin .earnix-peak__caption { color: #f7deb2; }
+.earnix-peak--bitcoin .earnix-peak__source { text-decoration: underline; text-underline-offset: 3px; }
+
+.earnix-peak--gold [data-quote-state="loading"] i {
+    background: #a4c6bd;
+    box-shadow: none;
+}
+
+.earnix-peak [data-market-state="loading"] i,
+.earnix-peak [data-market-state="stale"] i,
+.earnix-peak [data-market-state="error"] i {
+    background: #f3c778;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+.earnix-peak--gold [data-quote-state="stale"] i,
+.earnix-peak--gold [data-quote-state="history"] i {
+    background: #f3c778;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+.earnix-peak .earnix-peak__history-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: #c3d8fd;
+    font-size: 11px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.earnix-peak--gold .earnix-peak__history-link { color: #baf3d7; }
+
+.earnix-peak__markets {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin: 12px clamp(14px, 6%, 27px) 0;
+}
+
+.earnix-peak .earnix-peak__markets button {
+    min-height: 36px;
+    padding: 3px 2px;
+    border: 1px solid #a6c3ff36;
+    border-radius: 10px;
+    background: #b2c9ff0d;
+    color: #c4d5f4;
+    font: inherit;
+    font-size: 12px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.earnix-peak .earnix-peak__markets button:hover,
+.earnix-peak .earnix-peak__markets button[aria-pressed="true"] {
+    border-color: #a6c3ff80;
+    background: #83adff36;
+    color: #f6f9ff;
+}
+
+.earnix-peak .earnix-peak__markets button[aria-pressed="true"] {
+    box-shadow: inset 0 -2px #88b8ff;
+}
+
+.earnix-peak__plot {
+    position: relative;
+    direction: ltr;
+    min-width: 0;
+    touch-action: pan-y;
+    cursor: crosshair;
+}
+
+.earnix-peak .earnix-peak__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 360 / 236;
+}
+
+.earnix-peak__line {
+    fill: none;
+    stroke: var(--peak-accent);
+    stroke-width: 3.7;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 7px var(--peak-fill));
+}
+
+.earnix-peak__fill-stop { stop-color: var(--peak-fill); }
+.earnix-peak__dot-mid { stop-color: var(--peak-dot-mid); }
+.earnix-peak__dot-end { stop-color: var(--peak-dot-end); }
+
+.earnix-peak__guide {
+    stroke: #afceff9c;
+    stroke-dasharray: 3 5;
+}
+
+.earnix-peak__dot {
+    stroke: var(--peak-dot-mid);
+    filter: drop-shadow(0 0 8px var(--peak-dot-end));
+}
+
+.earnix-peak__chart-spray {
+    fill: color-mix(in srgb, var(--peak-accent) 50%, white);
+    pointer-events: none;
+}
+
+.earnix-peak__points {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.earnix-peak__plot:focus-within,
+.earnix-peak .earnix-peak__markets button:focus-visible,
+.earnix-peak__period:focus-visible {
+    outline: 2px solid #b3d4ff;
+    outline-offset: -3px;
+}
+
+.earnix-peak__tooltip {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 10px;
+    border: 1px solid #a2c6ff58;
+    border-radius: 10px;
+    transform: translate(-50%, calc(-100% - 11px));
+    background: #101f40eb;
+    box-shadow: 0 8px 22px #04091580;
+    white-space: nowrap;
+    pointer-events: none;
+    font-size: 14px;
+}
+
+.earnix-peak__tooltip[hidden] { display: none; }
+.earnix-peak__tooltip span { color: #b9cdec; font-size: 11px; }
+
+.earnix-peak__summary {
+    position: relative;
+    padding: 0 12px clamp(27px, 9%, 39px);
+    text-align: center;
+}
+
+.earnix-peak .earnix-peak__title {
+    margin: 0 0 1px;
+    color: #c3d2ef;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.earnix-peak__value {
+    font-size: clamp(44px, 9vw, 65px);
+    font-weight: 650;
+    line-height: 1.13;
+    font-variant-numeric: tabular-nums;
+}
+
+[data-market-history-url] .earnix-peak__value { font-size: clamp(36px, 8vw, 59px); }
+
+.earnix-peak .earnix-peak__caption {
+    margin: 6px 0 0;
+    color: #d1def5;
+    font-size: 12px;
+}
+
+.earnix-peak--gold .earnix-peak__value { font-size: clamp(34px, 2.8vw, 43px); }
+.earnix-peak.earnix-peak--gold .earnix-peak__caption { color: #c5ebdf; }
+
+.earnix-peak.is-revealed .earnix-peak__line { animation: earnix-peak-fade .4s ease-out both; }
+.earnix-peak.is-revealed .earnix-peak__area { animation: earnix-peak-fade .8s .3s both; }
+.earnix-peak.is-revealed .earnix-peak__dot { animation: earnix-peak-fade .3s 1s both; }
+.earnix-peak.is-interacted .earnix-peak__svg > * { animation: none; }
+
+@keyframes earnix-peak-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .earnix-peak.is-revealed .earnix-peak__svg > * { animation: none; }
+}
+
+.ex-principles > li {
+    --principle-surface: #e2f4ed;
+    --principle-ink: #256a5e;
+    --principle-icon-size: clamp(54px, 4.7vw, 60px);
+    gap: 14px;
+}
+
+.ex-principles > li:nth-child(2) {
+    --principle-surface: #ede8f9;
+    --principle-ink: #664d91;
+}
+
+.ex-principles > li:nth-child(3) {
+    --principle-surface: #e7effb;
+    --principle-ink: #355e94;
+}
+
+.ex-principles > li:nth-child(4) {
+    --principle-surface: #f9eedc;
+    --principle-ink: #875a23;
+}
+
+.ex-principles > li > .ex-card__icon {
+    flex: 0 0 var(--principle-icon-size);
+    width: var(--principle-icon-size);
+    height: var(--principle-icon-size);
+    border-radius: 16px;
+    background: var(--principle-surface);
+    color: var(--principle-ink);
+}
+
+.ex-principles > li > .ex-card__icon svg {
+    width: 50%;
+    height: 50%;
+}
+
+.ex-principles > li > div {
+    min-width: 0;
+}
+
+.ex-principles > li > div > strong {
+    font-size: clamp(16px, 1.45vw, 17px);
+    line-height: 1.6;
+}
+
+.ex-principles > li > div > span {
+    color: #52647c;
+    font-size: 14.5px;
+    line-height: 1.8;
+}
+
+.ex-news-grid .ex-news-row {
+    --earnix-news-thumb: clamp(104px, 10vw, 148px);
+    align-items: center;
+}
+
+.ex-news-grid .ex-news-row > .elementor-widget-html {
+    flex: 0 0 var(--earnix-news-thumb);
+    width: var(--earnix-news-thumb);
+}
+
+.ex-news-grid .ex-news-row > .ex-stack {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+}
+
+.ex-news-grid .ex-news-row .ex-news-media { width: 100%; }
+.ex-news-grid .ex-news-media { overflow: hidden; }
+.ex-news-grid .ex-news-media::after { content: none; }
+
+.ex-news-grid .ex-news-media > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 520px) {
+    .ex-news-grid .ex-news-row {
+        --earnix-news-thumb: clamp(80px, 23vw, 104px);
+        gap: 12px;
+        padding: 14px;
+    }
+}

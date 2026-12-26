@@ -1,0 +1,31 @@
+.live-map-community {
+    --ep-bg: var(--live-bg);
+    --ep-paper: var(--live-paper);
+    --ep-text: var(--live-ink);
+    --ep-muted: var(--live-muted);
+    --ep-border: var(--live-border);
+    --ep-sticky: 66px;
+    margin-block-start: 22px;
+    color: var(--ep-text);
+}
+.admin-bar .live-map-community { --ep-sticky: 98px; }
+.live-map-community--stocks { --ep-accent: #364e99; --ep-bright: #c7d5ff; --ep-hero: #151e36; --ep-wash: #edf0ff; }
+.live-map-community--crypto, .live-map-community--forex { --ep-accent: #2359a6; --ep-bright: #a8d3ff; --ep-hero: #101b38; --ep-wash: #e9f2ff; }
+[data-earnix-theme="dark"] .live-map-community { --ep-accent: var(--ep-bright); --ep-wash: #1b2b3c; }
+.earnix-live .live-map-community h2 { font-size: clamp(1.2rem, 2.2vw, 1.58rem); }
+.earnix-live .live-map-community h3 { font-size: 1rem; }
+.earnix-live .live-map-community .ep-experiences-list { margin: 20px 0; }
+.live-map-comment-thread .children {
+    display: grid;
+    gap: 9px;
+    margin: 10px 0 0;
+    padding: 0;
+    padding-inline-start: clamp(8px, 2vw, 17px);
+    border-inline-start: 2px solid var(--ep-border);
+    list-style: none;
+}
+.live-map-comment-thread .live-map-comment-reply > .ep-experience-entry { background: var(--ep-bg); }
+.live-map-comment-thread .live-map-comment-reply > .ep-experience-staff-reply { background: var(--ep-wash); }
+.live-map-comment-thread :is(li[id^="comment-"], #respond), #live-map-community-title, #forex-community-title { scroll-margin-block-start: calc(var(--ep-sticky) + 22px); }
+.live-map-comment-thread .comment-reply-title small { margin-inline-start: 8px; }
+.live-map-comment-thread .ep-experience-compose form { gap: 8px; }

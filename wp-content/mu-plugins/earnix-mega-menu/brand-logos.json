@@ -1,0 +1,366 @@
+{
+  "/broker/wingo/": {
+    "file": "wingo.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/Wingo.png"
+  },
+  "/broker/rkx/": {
+    "file": "rkx.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/rkx.png"
+  },
+  "/broker/oneroyal/": {
+    "file": "oneroyal.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/oneroyal.png"
+  },
+  "/broker/liteforex/": {
+    "file": "liteforex.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/LiteFinance.png"
+  },
+  "/broker/amarkets/": {
+    "file": "amarkets.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/amarkets.png"
+  },
+  "/broker/alpari/": {
+    "file": "alpari.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/Alpari.png"
+  },
+  "/broker/errante/": {
+    "file": "errante.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/Errante.png"
+  },
+  "/broker/xchief/": {
+    "file": "xchief.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/XChief.png"
+  },
+  "/broker/wmmarkets/": {
+    "file": "wmmarkets.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/WMMarkets.png"
+  },
+  "/broker/eplanet/": {
+    "file": "eplanet.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/Eplanet.png"
+  },
+  "/broker/hycm/": {
+    "file": "hycm.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/HYCM.png"
+  },
+  "/broker/xs/": {
+    "file": "xs.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/XS.png"
+  },
+  "/broker/ifcmarkets/": {
+    "file": "ifcmarkets.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/IFC.png"
+  },
+  "/broker/fibo/": {
+    "file": "fibo.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/Fibo.png"
+  },
+  "/broker/opofinance/": {
+    "file": "opofinance.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/Opofinance.png"
+  },
+  "/broker/fxpro/": {
+    "file": "fxpro.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/FXpro.png"
+  },
+  "/broker/orbex/": {
+    "file": "orbex.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/Orbex.png"
+  },
+  "/broker/deltafx/": {
+    "file": "deltafx.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/deltafx.png"
+  },
+  "/broker/stbprovider/": {
+    "file": "stbprovider.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/broker/stbprovider.png"
+  },
+  "/exchange/lbank/": {
+    "file": "lbank.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/LBank.png"
+  },
+  "/exchange/nobitex/": {
+    "file": "nobitex.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/Bobitex.png"
+  },
+  "/exchange/bitpin/": {
+    "file": "bitpin.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/Bitpin.png"
+  },
+  "/exchange/wallex/": {
+    "file": "wallex.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/wallex.png"
+  },
+  "/exchange/ramzinex/": {
+    "file": "ramzinex.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/Ramzinex.png"
+  },
+  "/exchange/abantether/": {
+    "file": "abantether.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/Aban.png"
+  },
+  "/exchange/tabdil/": {
+    "file": "tabdil.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/tabdeal.png"
+  },
+  "/exchange/kifpoolme/": {
+    "file": "kifpoolme.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/kifpool.png"
+  },
+  "/exchange/ok-ex/": {
+    "file": "ok-ex.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/OKexchange.png"
+  },
+  "/exchange/ompfinex/": {
+    "file": "ompfinex.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/OMP.png"
+  },
+  "/exchange/tetherland/": {
+    "file": "tetherland.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/Teterland.png"
+  },
+  "/exchange/kcex/": {
+    "file": "kcex.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/KCX.png"
+  },
+  "/exchange/toobit/": {
+    "file": "toobit.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/Toobit.png"
+  },
+  "/exchange/bit24/": {
+    "file": "bit24.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/Bit24.png"
+  },
+  "/exchange/sarmayex/": {
+    "file": "sarmayex.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/sarmayex.png"
+  },
+  "/exchange/coinex/": {
+    "file": "coinex.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/exchange/Coinex.png"
+  },
+  "/bourse/mofid/": {
+    "file": "mofid.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/mofid.png"
+  },
+  "/bourse/agah/": {
+    "file": "agah.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/agah.png"
+  },
+  "/bourse/mobin-sarmaye/": {
+    "file": "mobin-sarmaye.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/mobinsarmaie.png"
+  },
+  "/bourse/farabi/": {
+    "file": "farabi.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/farabi.png"
+  },
+  "/bourse/nahayat-negar/": {
+    "file": "nahayat-negar.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/nahayat.png"
+  },
+  "/bourse/bourse-bime-iran/": {
+    "file": "bourse-bime-iran.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/bimeiran.png"
+  },
+  "/bourse/pasargad/": {
+    "file": "pasargad.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/pasargad.png"
+  },
+  "/bourse/charisma/": {
+    "file": "charisma.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/karizma.png"
+  },
+  "/bourse/hafez/": {
+    "file": "hafez.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/hafez.png"
+  },
+  "/bourse/samanbourse/": {
+    "file": "samanbourse.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/saman.png"
+  },
+  "/bourse/ebidar/": {
+    "file": "ebidar.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/bidar.png"
+  },
+  "/bourse/tadbir-garan-farda/": {
+    "file": "tadbir-garan-farda.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/tadbirgaran.png"
+  },
+  "/bourse/saderat/": {
+    "file": "saderat.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/Saderat.png"
+  },
+  "/bourse/tejaratbankbrk/": {
+    "file": "tejaratbankbrk.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/tejarat.png"
+  },
+  "/bourse/bank-meli-kargozari/": {
+    "file": "bank-meli-kargozari.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/meli.png"
+  },
+  "/bourse/mehr-eqtesad/": {
+    "file": "mehr-eqtesad.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/bourse/mehr-eqtesad.png"
+  },
+  "/prop/sarmayegozarebartar/": {
+    "file": "sarmayegozarebartar.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/SarmayeGozareBartar.png"
+  },
+  "/prop/funded-next/": {
+    "file": "funded-next.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/Foundednext.png"
+  },
+  "/prop/nextgen-funding/": {
+    "file": "nextgen-funding.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/nextgen-funding.png"
+  },
+  "/prop/ftmo/": {
+    "file": "ftmo.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/ftmo.png"
+  },
+  "/prop/fundingpips/": {
+    "file": "fundingpips.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/fundingpips.png"
+  },
+  "/prop/blue-guardian/": {
+    "file": "blue-guardian.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/Blue.png"
+  },
+  "/prop/moneta-funded/": {
+    "file": "moneta-funded.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/moneta-funded.png"
+  },
+  "/prop/e8-funding/": {
+    "file": "e8-funding.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/Eightfounding.png"
+  },
+  "/prop/zorafx/": {
+    "file": "zorafx.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/zorafx.png"
+  },
+  "/prop/traderscombat/": {
+    "file": "traderscombat.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/Traderscompat.png"
+  },
+  "/prop/robinsood/": {
+    "file": "robinsood.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/Robinsood.png"
+  },
+  "/prop/fenefx/": {
+    "file": "fenefx.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/Fenefx.png"
+  },
+  "/prop/proopco/": {
+    "file": "proopco.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/ProopCo.png"
+  },
+  "/prop/capitalchain/": {
+    "file": "capitalchain.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/capitalchain.png"
+  },
+  "/prop/paroxfx/": {
+    "file": "paroxfx.png",
+    "source": "https://paroxfx.com/en/Images/logo-small.png"
+  },
+  "/prop/voltfunded/": {
+    "file": "voltfunded.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/prop/voltfunded.png"
+  },
+  "/funds/ayar/": {
+    "file": "ayar.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/funds/Ayar.png"
+  },
+  "/funds/kahroba/": {
+    "file": "kahroba.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/funds/Kahroba.png"
+  },
+  "/funds/lotus/": {
+    "file": "lotus.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/funds/LotusGold.png"
+  },
+  "/funds/mesghal/": {
+    "file": "mesghal.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/funds/mesghal.png"
+  },
+  "/funds/ganj/": {
+    "file": "ganj.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/funds/ganj.png"
+  },
+  "/funds/yaghot/": {
+    "file": "yaghot.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/funds/YaghootAgah.png"
+  },
+  "/funds/gohar/": {
+    "file": "gohar.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/funds/gohar.png"
+  },
+  "/funds/etemadbmi/": {
+    "file": "etemadbmi.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/funds/Etemadbmelli.png"
+  },
+  "/funds/homayeagah/": {
+    "file": "homayeagah.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/funds/HomayAgah.png"
+  },
+  "/funds/avand/": {
+    "file": "avand.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/funds/Avand.png"
+  },
+  "/funds/pishran/": {
+    "file": "pishran.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/funds/pishran.png"
+  },
+  "/funds/moj/": {
+    "file": "moj.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/funds/Moj.png"
+  },
+  "/gold_platform/milli/": {
+    "file": "milli.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/gold_platform/Milli.png"
+  },
+  "/gold_platform/tlyn/": {
+    "file": "tlyn.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/gold_platform/Tlyn.png"
+  },
+  "/gold_platform/talasea/": {
+    "file": "talasea.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/gold_platform/Talasea.png"
+  },
+  "/gold_platform/melligold/": {
+    "file": "melligold.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/gold_platform/Melligold.png"
+  },
+  "/gold_platform/daric/": {
+    "file": "daric.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/gold_platform/Daric.png"
+  },
+  "/gold_platform/goldika/": {
+    "file": "goldika.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/gold_platform/Goldika.png"
+  },
+  "/gold_platform/wallgold/": {
+    "file": "wallgold.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/gold_platform/wallgold.png"
+  },
+  "/gold_platform/zarafza/": {
+    "file": "zarafza.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/gold_platform/Zarafza.png"
+  },
+  "/gold_platform/zarpay/": {
+    "file": "zarpay.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/gold_platform/Zarpay.png"
+  },
+  "/gold_platform/digikala-gold/": {
+    "file": "digikala-gold.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/gold_platform/digikala-gold.png"
+  },
+  "/gold_platform/technogold/": {
+    "file": "technogold.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/gold_platform/technogold.png"
+  },
+  "/gold_platform/invi/": {
+    "file": "invi.png",
+    "source": "https://iranbroker.net/wp-content/themes/iranbroker/assets/img/logos/gold_platform/invi.png"
+  }
+}

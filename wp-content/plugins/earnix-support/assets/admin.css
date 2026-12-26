@@ -90,6 +90,7 @@ body.toplevel_page_earnix-support #wpcontent { padding-inline-start: 0; }
 #earnix-support-admin .esa-delete:hover:not(:disabled) { border-color: var(--error); }
 #earnix-support-admin tr[data-unread] { background: color-mix(in srgb,var(--soft) 48%,var(--card)); }
 #earnix-support-admin .esa-subject { max-width: 320px; white-space: normal; overflow-wrap: anywhere; }
+#earnix-support-admin .esa-topic { display: block; color: var(--muted); }
 #earnix-support-admin .esa-chip { display: inline-block; padding: 1px 8px; border-radius: 20px; color: var(--muted); background: var(--surface); }
 #earnix-support-admin .esa-chip:is([data-status="open"],[data-status="answered"]) { background: var(--soft); color: var(--accent); }
 #earnix-support-admin .esa-chip:is([data-priority="high"],[data-priority="urgent"]) { background: var(--alert); color: var(--error); }

@@ -222,7 +222,8 @@ final class Staff {
         if (!isset(Store::STATUSES[$status], Store::PRIORITIES[$priority]) || ($assign && !Identity::staff($assign))) {
             throw new Problem('وضعیت، اولویت یا مسئول انتخاب‌شده معتبر نیست.', 422);
         }
-        $ticket = Store::transaction(static function () use ($id, $status, $priority, $assign, $data, $staff): array {
+        $status_changed = false;
+        $ticket = Store::transaction(static function () use ($id, $status, $priority, $assign, $data, $staff, &$status_changed): array {
             $current = self::public_ticket($id, true);
             if ((int) $current['revision'] !== Input::id($data, 'revision')) {
                 throw new Problem('گفتگو تغییر کرده است. اطلاعات تازه را بازبینی کنید.', 409);
@@ -230,6 +231,7 @@ final class Staff {
             $labels = [];
             if ($status !== $current['status']) {
                 $labels[] = 'وضعیت ' . Store::STATUSES[$status];
+                $status_changed = true;
             }
             if ($priority !== $current['priority']) {
                 $labels[] = 'اولویت ' . Store::PRIORITIES[$priority];
@@ -239,12 +241,13 @@ final class Staff {
                 $labels[] = 'مسئول ' . ($agent ? $agent->display_name : 'تعیین‌نشده');
             }
             if ($labels) {
-                Store::patch_ticket($id, ['status' => $status, 'priority' => $priority, 'assignee' => $assign,
+                Store::transition($current, $status, ['priority' => $priority, 'assignee' => $assign,
                     'updated_at' => Store::now(), 'revision' => (int) $current['revision'] + 1]);
                 Store::message($id, 'system', implode(' · ', $labels), ['author' => $staff, 'internal' => true]);
             }
             return self::public_ticket($id);
         });
+        if ($status_changed) do_action('earnix_support_notification', $ticket, 'status', (int) $ticket['revision']);
         return self::thread($ticket, $staff);
     }
 
@@ -272,7 +275,8 @@ final class Staff {
         if ($message === '' && !$files) {
             throw new Problem('متن پاسخ یا فایل پیوست را وارد کنید.', 422);
         }
-        $ticket = Store::transaction(static function () use ($id, $staff, $message, $files, $key, $internal): array {
+        $reply_id = 0;
+        $ticket = Store::transaction(static function () use ($id, $staff, $message, $files, $key, $internal, &$reply_id): array {
             $ticket = self::public_ticket($id, true);
             if (Store::request_exists($id, $key)) {
                 return $ticket;
@@ -280,18 +284,20 @@ final class Staff {
             if (!$internal && $ticket['status'] === 'closed') {
                 throw new Problem('پیش از پاسخ، تیکت را باز کنید.', 409);
             }
-            Store::message($id, 'agent', $message, ['author' => $staff, 'key' => $key, 'internal' => $internal]);
+            $reply_id = Store::message($id, 'agent', $message, ['author' => $staff, 'key' => $key, 'internal' => $internal]);
             foreach ($files as $file) {
                 Store::message($id, 'agent', '', ['author' => $staff, 'file' => $file, 'internal' => $internal]);
             }
             $changed = ['updated_at' => Store::now(), 'revision' => (int) $ticket['revision'] + 1];
-            if (!$internal) {
-                $changed += ['status' => 'answered', 'assignee' => (int) $ticket['assignee'] ?: $staff,
-                    'first_reply_at' => $ticket['first_reply_at'] ?: Store::now()];
+            if ($internal) {
+                Store::patch_ticket($id, $changed);
+            } else {
+                Store::transition($ticket, 'answered', $changed + ['assignee' => (int) $ticket['assignee'] ?: $staff,
+                    'first_reply_at' => $ticket['first_reply_at'] ?: Store::now()]);
             }
-            Store::patch_ticket($id, $changed);
             return self::public_ticket($id);
         });
+        if (!$internal && $reply_id) do_action('earnix_support_notification', $ticket, 'reply', $reply_id);
         return self::thread($ticket, $staff);
     }
 

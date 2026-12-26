@@ -1,0 +1,513 @@
+.earnix-plan {
+    --plan-radius: 22px;
+    --plan-green: #177d69;
+    display: grid;
+    gap: 16px;
+    color: var(--account-text);
+}
+
+.earnix-plan [hidden] { display: none !important; }
+.earnix-plan :is(h1, h2, h3, p, dl, dd) { margin: 0; color: inherit; }
+.earnix-plan :is(p, li, dd) { line-height: 1.8; }
+.earnix-plan :is(h1, h2, h3) { line-height: 1.45; }
+.earnix-plan h1 { font-size: clamp(1.7rem, 3.4vw, 2.85rem); font-weight: 850; }
+.earnix-plan h2 { font-size: clamp(1.28rem, 2.4vw, 1.7rem); font-weight: 800; }
+.earnix-plan h3 { font-size: 1.02rem; font-weight: 750; }
+.earnix-plan :is(button, input, summary, a):focus-visible { outline: 2px solid var(--account-accent); outline-offset: 3px; }
+.earnix-plan button { font: inherit; }
+
+.earnix-plan-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(160px, .75fr);
+    align-items: center;
+    min-height: 330px;
+    padding: clamp(24px, 5vw, 54px);
+    gap: 24px;
+    overflow: hidden;
+    border-radius: var(--plan-radius);
+    background: radial-gradient(ellipse at 2% 102%, #145d61 0, transparent 56%), linear-gradient(125deg, #123746, #101e38 76%);
+    color: #fff;
+    box-shadow: 0 16px 38px #0f304923;
+}
+
+.earnix-plan-hero-copy { display: grid; justify-items: start; gap: 14px; }
+.earnix-plan-hero-copy > p { max-width: 41ch; color: #d3e2ec; }
+.earnix-plan-hero-copy .earnix-plan-private { display: flex; align-items: center; gap: 7px; color: #c0d8dd; font-size: .82rem; }
+.earnix-plan-art { display: grid; place-items: center; min-width: 0; }
+.earnix-plan-orbit {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(100%, 210px);
+    aspect-ratio: 1;
+    border: 1px solid #9de3d94b;
+    border-radius: 50%;
+    background: radial-gradient(circle, #164d57 0, #1c66736b 44%, #042b3f09 69%);
+}
+.earnix-plan-orbit::before,
+.earnix-plan-orbit::after { position: absolute; inset: 12%; border: 1px solid #9de3d940; border-radius: 50%; content: ''; }
+.earnix-plan-orbit::after { inset: 26%; border-style: dashed; }
+.earnix-plan-orbit .dashicons { width: auto; height: auto; font-size: clamp(45px, 6vw, 80px); color: #82e0c3; }
+.earnix-plan-orbit i { position: absolute; top: 20%; left: 9%; width: 10px; height: 10px; border-radius: 50%; background: #73d5bc; box-shadow: 0 0 18px #76dec2; }
+.earnix-plan-orbit i:nth-of-type(2) { top: 72%; left: 86%; width: 8px; height: 8px; }
+.earnix-plan-orbit i:nth-of-type(3) { top: 83%; left: 36%; width: 6px; height: 6px; background: #f0b968; }
+
+.earnix-plan-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.earnix-plan :is(.earnix-plan-primary, .earnix-plan-secondary, .earnix-plan-text-button) {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 8px 17px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-weight: 740;
+    cursor: pointer;
+}
+.earnix-plan .earnix-plan-primary { background: var(--plan-green); color: #fff; }
+.earnix-plan .earnix-plan-primary:hover { background: #125f51; color: #fff; }
+.earnix-plan .earnix-plan-secondary { background: var(--account-field); border-color: var(--account-border); color: var(--account-text); }
+.earnix-plan .earnix-plan-text-button { background: transparent; color: var(--account-accent); }
+.earnix-plan :is(.earnix-plan-secondary, .earnix-plan-text-button):hover { background: var(--account-hover); }
+.earnix-plan button:disabled { opacity: .58; cursor: wait; }
+.earnix-plan-hero .earnix-plan-primary { background: #91e8cf; color: #092f2b; }
+.earnix-plan-hero .earnix-plan-primary:hover { background: #bcf2e3; color: #092f2b; }
+.earnix-plan-hero .earnix-plan-secondary { background: #19394b; border-color: #476879; color: #fff; }
+.earnix-plan-hero .earnix-plan-secondary:hover { background: #254e64; }
+.earnix-plan-hero button:focus-visible { outline-color: #91e8cf; }
+.earnix-plan-hero .earnix-plan-actions button { padding-inline: 14px; }
+.earnix-plan [data-plan-new] .dashicons { width: 18px; height: 18px; font-size: 18px; }
+
+.earnix-plan-card { min-width: 0; padding: clamp(17px, 3vw, 34px); border: 1px solid var(--account-border); border-radius: var(--plan-radius); background: var(--account-background); box-shadow: 0 12px 28px #102b3c09; }
+.earnix-plan-history-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(12px, 2.4vw, 20px);
+    background: linear-gradient(115deg, var(--account-background) 35%, var(--account-tile));
+}
+.earnix-plan-history-header h1 { font-size: clamp(1.48rem, 3.2vw, 2.25rem); }
+.earnix-plan-history-header p,
+.earnix-plan-history-empty p,
+.earnix-plan-history-dialog p { color: var(--account-muted); }
+.earnix-plan-history .earnix-plan-history-emblem {
+    display: grid;
+    place-items: center;
+    width: clamp(42px, 6vw, 60px);
+    height: clamp(42px, 6vw, 60px);
+    border: 1px solid var(--account-border);
+    border-radius: 17px;
+    background: var(--account-tile);
+    color: var(--account-accent);
+    font-size: clamp(23px, 3vw, 30px);
+}
+.earnix-plan-history a { text-decoration: none; }
+.earnix-plan-history-header .earnix-plan-secondary { background: var(--account-background); }
+.earnix-plan-history-list { padding: clamp(9px, 2vw, 19px); background: linear-gradient(160deg, var(--account-background), var(--account-field)); }
+.earnix-plan-history-table { overflow-x: auto; }
+.earnix-plan-history-table table {
+    width: 100%;
+    min-width: 700px;
+    margin: 0;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    table-layout: fixed;
+}
+.earnix-plan-history-table :is(th, td) { padding: 12px 9px; border: 0; text-align: start; vertical-align: middle; overflow-wrap: anywhere; }
+.earnix-plan-history-table thead { background: linear-gradient(110deg, #132940 8%, #14414e 72%, #176355); }
+.earnix-plan-history-table th { background: transparent; color: #f0fbf9; font-weight: 750; }
+.earnix-plan-history-table thead,
+.earnix-plan-history-table :is(th, td):first-child { border-start-start-radius: 11px; border-end-start-radius: 11px; }
+.earnix-plan-history-table thead,
+.earnix-plan-history-table :is(th, td):last-child { border-start-end-radius: 11px; border-end-end-radius: 11px; }
+.earnix-plan-history-table th:first-child { width: 22%; }
+.earnix-plan-history-table th:last-child { width: 148px; text-align: center; }
+.earnix-plan-history-table tbody tr {
+    --history-hue: #73889a;
+    --history-line: color-mix(in srgb, var(--history-hue) 31%, var(--account-border));
+    --history-ink: color-mix(in srgb, var(--history-hue) 42%, var(--account-text));
+}
+.earnix-plan-history-table [data-history-tone="fixed_income"] { --history-hue: #22a88d; }
+.earnix-plan-history-table [data-history-tone="stocks"] { --history-hue: #578bcc; }
+.earnix-plan-history-table [data-history-tone="gold"] { --history-hue: #c49335; }
+.earnix-plan-history-table [data-history-tone="currency"] { --history-hue: #3698a3; }
+.earnix-plan-history-table [data-history-tone="deposit"] { --history-hue: #629a6c; }
+.earnix-plan-history-table [data-history-tone="property"] { --history-hue: #a5779c; }
+.earnix-plan-history-table [data-history-tone="crypto"] { --history-hue: #9577cc; }
+.earnix-plan-history-table [data-history-tone="pause"] { --history-hue: #b77849; }
+.earnix-plan-history-table td {
+    border-block: 1px solid var(--history-line);
+    background: color-mix(in srgb, var(--history-hue) 5%, var(--account-background));
+    color: var(--account-text);
+}
+.earnix-plan-history-table td:first-child { border-inline-start: 3px solid var(--history-hue); }
+.earnix-plan-history-table td:last-child { border-inline-end: 1px solid var(--history-line); }
+.earnix-plan-history-table tbody tr:is(:hover, :focus-within) td { background: color-mix(in srgb, var(--history-hue) 10%, var(--account-background)); }
+.earnix-plan-history-offer { display: flex; align-items: center; gap: 7px; }
+.earnix-plan-history-table time { font-variant-numeric: tabular-nums; }
+.earnix-plan-history-detail { display: block; color: var(--account-muted); margin-block-start: 2px; }
+.earnix-plan-history-offer .earnix-plan-history-market-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--history-line);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--history-hue) 15%, var(--account-background));
+    color: var(--history-ink);
+}
+.earnix-plan-history-recommendation { color: var(--history-ink); font-weight: 800; }
+.earnix-plan-history-recommendation:hover { color: var(--history-ink); text-decoration: underline; }
+.earnix-plan-history-status { display: inline-block; padding: 2px 7px; border-radius: 6px; background: var(--account-tile); color: var(--account-text); font-size: .78rem; }
+.earnix-plan-history-status[data-status="pending"] { background: color-mix(in srgb, #c49335 15%, var(--account-background)); }
+.earnix-plan-history-status[data-status="ready"] { background: color-mix(in srgb, var(--account-accent) 15%, var(--account-background)); }
+.earnix-plan-history-actions { display: flex; align-items: center; justify-content: center; gap: 5px; }
+.earnix-plan-history-actions form { margin: 0; }
+.earnix-plan-history .earnix-plan-history-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--account-border);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--account-accent) 8%, var(--account-background));
+    color: var(--account-accent);
+    cursor: pointer;
+}
+.earnix-plan-history .earnix-plan-history-icon:hover { background: var(--account-tile); border-color: currentColor; }
+.earnix-plan-history [data-plan-open][aria-busy="true"] { position: relative; }
+.earnix-plan-history [data-plan-open][aria-busy="true"] .dashicons { visibility: hidden; }
+.earnix-plan-history [data-plan-open][aria-busy="true"]::after {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    margin: auto;
+    inset: 0;
+    border: 2px solid color-mix(in srgb, currentColor 26%, transparent);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    content: '';
+    animation: earnix-plan-spin .75s linear infinite;
+}
+.earnix-plan-history .earnix-plan-history-delete { background: color-mix(in srgb, var(--account-danger) 6%, var(--account-background)); color: var(--account-danger); }
+.earnix-plan-history .earnix-plan-history-delete:hover { background: color-mix(in srgb, var(--account-danger) 9%, var(--account-background)); }
+.earnix-plan-history-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-block-start: 15px; color: var(--account-muted); }
+.earnix-plan-history-empty { display: grid; justify-items: center; gap: 10px; padding-block: clamp(34px, 5vw, 62px); text-align: center; }
+.earnix-plan-history-dialog { width: min(440px, calc(100% - 32px)); max-width: none; color: var(--account-text); }
+.earnix-plan-history-dialog::backdrop { background: #07172799; }
+.earnix-plan-history-dialog > form { display: grid; gap: 12px; margin: 0; }
+.earnix-plan-history-dialog .earnix-plan-actions { margin-block-start: 6px; }
+.earnix-plan-history .earnix-plan-history-confirm {
+    min-height: 44px;
+    padding: 8px 17px;
+    border: 1px solid #ac3447;
+    border-radius: 11px;
+    background: #ac3447;
+    color: #fff;
+    font-weight: 740;
+    cursor: pointer;
+}
+.earnix-plan-history .earnix-plan-history-confirm:hover { background: #8c2435; }
+
+@media (max-width: 590px) {
+    .earnix-plan-history-header { grid-template-columns: auto minmax(0, 1fr); }
+    .earnix-plan-history-header > a { grid-column: 2; justify-self: start; }
+    .earnix-plan-history-table { font-size: .83rem; }
+}
+.earnix-plan-progress {
+    display: grid;
+    gap: 15px;
+    margin-block-end: clamp(22px, 3vw, 32px);
+    padding: clamp(10px, 2vw, 18px);
+    border: 1px solid var(--account-border);
+    border-radius: 17px;
+    background: var(--account-field);
+}
+.earnix-plan .earnix-plan-stepper { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; }
+.earnix-plan-step {
+    --step-size: clamp(27px, 4vw, 39px);
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    min-width: 0;
+    gap: 7px;
+    padding-inline: 2px;
+    color: var(--account-muted);
+    text-align: center;
+}
+.earnix-plan-step:not(:first-child)::before {
+    position: absolute;
+    inset-block-start: calc(var(--step-size) / 2 - 1px);
+    inset-inline-end: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--account-border);
+    content: '';
+}
+.earnix-plan-step:is(.is-complete, [aria-current="step"])::before { background: var(--account-accent); }
+.earnix-plan-step-number {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--step-size);
+    height: var(--step-size);
+    border: 1px solid var(--account-border);
+    border-radius: 50%;
+    background: var(--account-background);
+    font-size: clamp(.85rem, 1.7vw, 1.05rem);
+    font-weight: 800;
+    line-height: 1;
+}
+.earnix-plan-step.is-complete .earnix-plan-step-number { border-color: var(--account-accent); background: var(--account-tile); color: var(--account-accent); }
+.earnix-plan-step[aria-current="step"] .earnix-plan-step-number {
+    border-color: var(--plan-green);
+    background: var(--plan-green);
+    color: #fff;
+    box-shadow: 0 0 0 3px var(--account-tile);
+}
+.earnix-plan-step-label { font-size: clamp(.68rem, 1.6vw, .89rem); font-weight: 650; line-height: 1.5; }
+.earnix-plan-step:is(.is-complete, [aria-current="step"]) .earnix-plan-step-label { color: var(--account-accent); }
+.earnix-plan-step[aria-current="step"] .earnix-plan-step-label { font-weight: 850; }
+.earnix-plan-review-head, .earnix-plan-market-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.earnix-plan-market-head strong { color: var(--account-accent); }
+.earnix-plan :is(progress, meter) { appearance: none; display: block; width: 100%; height: 8px; overflow: hidden; border: 0; border-radius: 10px; background: var(--account-tile); accent-color: var(--plan-green); }
+.earnix-plan-progress progress { height: 5px; }
+.earnix-plan progress::-webkit-progress-bar, .earnix-plan meter::-webkit-meter-bar { border: 0; background: var(--account-tile); border-radius: 10px; }
+.earnix-plan progress::-webkit-progress-value, .earnix-plan meter::-webkit-meter-optimum-value { background: var(--plan-green); border-radius: 10px; }
+.earnix-plan progress::-moz-progress-bar, .earnix-plan meter::-moz-meter-bar { background: var(--plan-green); border-radius: 10px; }
+.earnix-plan .earnix-plan-intro { margin-block: 4px 14px; color: var(--account-muted); }
+.earnix-plan [data-plan-fields] > h2 { width: fit-content; }
+.earnix-plan [data-plan-fields] > h2:focus-visible { outline: 2px solid var(--account-accent); outline-offset: 3px; border-radius: 4px; box-shadow: none; }
+.earnix-plan-fields { display: grid; gap: 18px; }
+.earnix-plan-money-grid, .earnix-plan-review { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.earnix-plan-money { display: grid; align-content: start; gap: 7px; min-width: 0; font-size: .94rem; font-weight: 720; line-height: 1.55; }
+.earnix-plan-money-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    border: 1px solid var(--account-border);
+    border-radius: 13px;
+    background: var(--account-field);
+    transition: background-color .15s, border-color .15s, box-shadow .15s;
+}
+.earnix-plan-money-control:hover { border-color: var(--account-accent); }
+.earnix-plan-money-control:focus-within { border-color: var(--account-accent); background: var(--account-background); box-shadow: 0 0 0 3px var(--account-tile); }
+.earnix-plan-money-control:has(input:invalid) { border-color: var(--account-danger); }
+.earnix-plan .earnix-plan-money-control > input[type="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 54px;
+    margin: 0;
+    padding: 9px 14px 9px 67px;
+    border: 0;
+    border-radius: inherit;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    color: var(--account-text);
+    font: inherit;
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+.earnix-plan .earnix-plan-money-control > input[type="text"]::placeholder { color: var(--account-muted); font-weight: 500; }
+.earnix-plan-money-unit { position: absolute; left: 9px; padding: 4px 8px; border-radius: 7px; background: var(--account-tile); color: var(--account-accent); font-size: .77rem; pointer-events: none; }
+.earnix-plan-field-help { display: flex; align-items: start; gap: 6px; color: var(--account-muted); font-size: .82rem; font-weight: 500; line-height: 1.7; }
+.earnix-plan-field-help .dashicons { flex: 0 0 16px; height: 16px; margin-block-start: 2px; color: var(--account-accent); font-size: 16px; }
+.earnix-plan-field { min-width: 0; padding: 0; margin: 0; border: 0; }
+.earnix-plan-field legend { padding: 0; margin-block-end: 9px; font-size: .96rem; font-weight: 750; }
+.earnix-plan-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 10px; }
+.earnix-plan-choice { display: flex; min-height: 54px; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid var(--account-border); border-radius: 13px; background: var(--account-field); line-height: 1.55; cursor: pointer; }
+.earnix-plan-choice:hover { border-color: var(--account-accent); }
+.earnix-plan-choice:has(:checked) { border-color: var(--account-accent); box-shadow: inset 0 0 0 1px var(--account-accent); background: var(--account-hover); color: var(--account-accent); font-weight: 750; }
+.earnix-plan :is(input[type="radio"], input[type="checkbox"], input[type="range"]) { accent-color: var(--plan-green); }
+.earnix-plan :is(input[type="radio"], input[type="checkbox"]) { flex: 0 0 auto; width: 1rem; height: 1rem; margin: 0; }
+.earnix-plan-range-card { padding: 12px 15px; border: 1px solid var(--account-border); border-radius: 13px; background: var(--account-field); }
+.earnix-plan .earnix-plan-range-card input[type="range"] { appearance: none; display: block; min-height: 40px; width: 100%; margin: 0; padding: 0; border: 0; box-shadow: none; background: transparent; cursor: pointer; }
+.earnix-plan-range-card input::-webkit-slider-runnable-track { height: 7px; border-radius: 9px; background: linear-gradient(to left, var(--plan-green) var(--range-progress), var(--account-border) var(--range-progress)); }
+.earnix-plan-range-card input::-webkit-slider-thumb { appearance: none; width: 19px; height: 19px; margin-block-start: -6px; border: 3px solid var(--account-background); border-radius: 50%; background: var(--plan-green); box-shadow: 0 0 0 1px var(--plan-green); }
+.earnix-plan-range-card input::-moz-range-track { height: 7px; border-radius: 9px; background: var(--account-border); }
+.earnix-plan-range-card input::-moz-range-progress { height: 7px; border-radius: 9px; background: var(--plan-green); }
+.earnix-plan-range-card input::-moz-range-thumb { width: 14px; height: 14px; border: 3px solid var(--account-background); border-radius: 50%; background: var(--plan-green); box-shadow: 0 0 0 1px var(--plan-green); }
+.earnix-plan-range-value { display: inline-flex; padding: 3px 9px; border-radius: 8px; background: var(--account-tile); color: var(--account-accent); font-weight: 800; }
+.earnix-plan-range-limits { display: flex; justify-content: space-between; gap: 8px; color: var(--account-muted); font-size: .79rem; }
+.earnix-plan-form-actions { margin-block-start: 22px; padding-block-start: 16px; border-block-start: 1px solid var(--account-border); }
+.earnix-plan-form-actions [data-plan-save] { margin-inline-start: auto; }
+.earnix-plan-review-card { padding: 12px 14px; border: 1px solid var(--account-border); border-radius: 13px; }
+.earnix-plan-review-card dl, .earnix-plan-scenarios dl { display: grid; grid-template-columns: 1fr auto; gap: 5px 9px; font-size: .84rem; }
+.earnix-plan-review-card dt { color: var(--account-muted); }
+.earnix-plan-review-card dd { text-align: end; overflow-wrap: anywhere; }
+.earnix-plan-wizard.is-review .earnix-plan-progress {
+    background: linear-gradient(110deg, var(--account-field), color-mix(in srgb, var(--account-tile) 85%, var(--account-background)));
+    border-color: color-mix(in srgb, var(--account-accent) 24%, var(--account-border));
+}
+.earnix-plan-review .earnix-plan-review-card {
+    --review-hue: #19a486;
+    --review-tint: color-mix(in srgb, var(--review-hue) 12%, var(--account-background));
+    --review-ink: color-mix(in srgb, var(--review-hue) 55%, var(--account-text));
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border-color: color-mix(in srgb, var(--review-hue) 30%, var(--account-border));
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--review-hue) 3%, var(--account-background));
+    box-shadow: 0 6px 15px #102b3c08;
+}
+.earnix-plan-review [data-plan-review-section="1"] { --review-hue: #9274cf; }
+.earnix-plan-review [data-plan-review-section="2"] { --review-hue: #cb8d39; }
+.earnix-plan-review [data-plan-review-section="3"] { --review-hue: #488ac6; }
+.earnix-plan-review [data-plan-review-section="4"] { --review-hue: #578b75; grid-column: 1 / -1; }
+.earnix-plan-review .earnix-plan-review-head {
+    padding: 8px 13px;
+    border-block-end: 1px solid color-mix(in srgb, var(--review-hue) 20%, var(--account-border));
+    border-radius: 15px 15px 0 0;
+    background: linear-gradient(115deg, color-mix(in srgb, var(--review-tint) 55%, var(--account-background)), var(--review-tint));
+}
+.earnix-plan-review-title { display: flex; align-items: center; gap: 9px; }
+.earnix-plan-review-title .dashicons,
+.earnix-plan-consent > .dashicons { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; font-size: 19px; }
+.earnix-plan-review-title .dashicons { background: color-mix(in srgb, var(--review-hue) 17%, var(--account-background)); color: var(--review-ink); }
+.earnix-plan-review-actions { gap: 4px; }
+.earnix-plan .earnix-plan-review-actions .earnix-plan-text-button { gap: 5px; padding-inline: 7px; font-size: .84rem; }
+.earnix-plan-review-actions .dashicons { width: 16px; height: 16px; font-size: 16px; }
+.earnix-plan .earnix-plan-review-actions .earnix-plan-review-clear { color: var(--account-danger); }
+.earnix-plan .earnix-plan-review-actions .earnix-plan-review-clear:hover { background: color-mix(in srgb, var(--account-danger) 9%, var(--account-background)); }
+.earnix-plan .earnix-plan-review-actions .earnix-plan-review-clear:disabled { cursor: default; }
+.earnix-plan-review .earnix-plan-review-card dl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+    column-gap: 12px;
+    row-gap: 0;
+    padding: 4px 14px;
+}
+.earnix-plan-review .earnix-plan-review-card :is(dt, dd) { padding-block: 7px; line-height: 1.65; }
+.earnix-plan-review .earnix-plan-review-card :is(dt, dd):nth-child(n + 3) { border-block-start: 1px solid var(--account-border); }
+.earnix-plan-review .earnix-plan-review-card dd { max-inline-size: 30ch; font-weight: 650; }
+.earnix-plan-review [data-plan-review-section="2"] dl { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.earnix-plan-consent {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border: 1px solid color-mix(in srgb, var(--account-accent) 30%, var(--account-border));
+    border-radius: 15px;
+    background: var(--account-hover);
+    line-height: 1.7;
+    cursor: pointer;
+}
+.earnix-plan-consent > .dashicons { background: var(--account-background); color: var(--account-accent); }
+.earnix-plan-consent-copy { display: grid; gap: 2px; }
+.earnix-plan-consent-copy > span { color: var(--account-muted); font-size: .9rem; }
+.earnix-plan-consent input { width: 19px; height: 19px; margin: 0 !important; accent-color: var(--account-accent); }
+
+.earnix-plan-loading { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 300px; text-align: center; }
+.earnix-plan-loading p { color: var(--account-muted); }
+.earnix-plan-loader { position: relative; display: grid; place-items: center; width: 78px; height: 78px; color: var(--account-accent); }
+.earnix-plan-loader::before { position: absolute; inset: 0; border: 3px solid var(--account-tile); border-block-start-color: var(--account-accent); border-radius: 50%; content: ''; animation: earnix-plan-spin 1.15s linear infinite; }
+.earnix-plan-loader .dashicons { width: 34px; height: 34px; font-size: 34px; }
+@keyframes earnix-plan-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+    .earnix-plan-loader::before { animation: none; }
+    .earnix-plan-money-control { transition: none; }
+}
+.earnix-plan-saved-loading {
+    min-height: clamp(280px, 42vh, 390px);
+    gap: 20px;
+    background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--account-accent) 15%, var(--account-background)), var(--account-background) 72%);
+}
+.earnix-plan-saved-loading p { margin-block-start: 5px; }
+.earnix-plan-saved-orbit {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 104px;
+    aspect-ratio: 1;
+    color: var(--account-accent);
+    background: radial-gradient(circle, color-mix(in srgb, currentColor 18%, transparent), transparent 68%);
+}
+.earnix-plan-saved-orbit::before,
+.earnix-plan-saved-orbit::after {
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, currentColor 24%, transparent);
+    border-top-color: currentColor;
+    border-inline-end-color: currentColor;
+    content: '';
+    animation: earnix-plan-spin 2.2s linear infinite;
+}
+.earnix-plan-saved-orbit::after {
+    inset: 12px;
+    border-width: 1px;
+    border-inline-end-color: transparent;
+    border-top-color: #dfab56;
+    animation-duration: 3.1s;
+    animation-direction: reverse;
+}
+.earnix-plan-saved-bars { display: flex; direction: ltr; align-items: end; gap: 5px; }
+.earnix-plan-saved-bars i {
+    width: 7px;
+    height: 16px;
+    border-radius: 5px;
+    background: currentColor;
+    box-shadow: 0 0 12px color-mix(in srgb, currentColor 35%, transparent);
+    transform-origin: bottom;
+    animation: earnix-plan-saved-bars 1.4s ease-in-out infinite alternate;
+}
+.earnix-plan-saved-bars i:nth-child(2) { height: 24px; animation-delay: -.42s; }
+.earnix-plan-saved-bars i:nth-child(3) { height: 32px; animation-delay: -.82s; }
+@keyframes earnix-plan-saved-bars { 0%, 20% { transform: scaleY(.5); } 80%, 100% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+    .earnix-plan-history [data-plan-open][aria-busy="true"]::after,
+    .earnix-plan-saved-orbit::before, .earnix-plan-saved-orbit::after,
+    .earnix-plan-saved-bars i { animation: none; }
+}
+
+.earnix-plan-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 9px 14px; border: 1px solid var(--account-border); border-radius: 12px; background: var(--account-background); color: var(--account-accent); }
+.earnix-plan-feedback.is-error { border-color: var(--account-danger); color: var(--account-danger); }
+
+.earnix-plan-result, .earnix-plan-result > [data-plan-result] { display: grid; gap: 14px; }
+.earnix-plan-lead { display: grid; gap: 6px; background: linear-gradient(140deg, var(--account-tile), var(--account-background) 72%); }
+.earnix-plan .earnix-plan-kicker { color: var(--account-accent); font-weight: 780; }
+.earnix-plan-result-card { display: grid; align-content: start; gap: 8px; }
+.earnix-plan-market-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.earnix-plan-market { display: grid; align-content: start; gap: 8px; min-width: 0; padding: 13px; border: 1px solid var(--account-border); border-radius: 14px; background: var(--account-field); font-size: .89rem; }
+.earnix-plan-market h3 { display: flex; align-items: center; gap: 6px; }
+.earnix-plan-market h3 .dashicons { color: var(--account-accent); }
+.earnix-plan :is(.earnix-plan-market-risk, .earnix-plan-attribution, .earnix-plan-market-status, .earnix-plan-disclaimer) { color: var(--account-muted); }
+.earnix-plan-attribution a { color: var(--account-accent); text-decoration: underline; }
+.earnix-plan-scenarios { padding-block-start: 8px; border-block-start: 1px solid var(--account-border); }
+.earnix-plan-scenarios summary { padding-block: 3px; cursor: pointer; font-weight: 700; }
+.earnix-plan-insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.earnix-plan-allocation { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+.earnix-plan-donut { display: grid; place-items: center; flex: 0 0 92px; width: 92px; aspect-ratio: 1; border-radius: 50%; }
+.earnix-plan-donut::after { width: 63%; aspect-ratio: 1; border-radius: 50%; background: var(--account-background); content: ''; }
+.earnix-plan-legend { flex: 1 1 115px; padding: 0; margin: 0; list-style: none; }
+.earnix-plan-legend li { display: grid; grid-template-columns: 8px 1fr auto; align-items: center; gap: 7px; }
+.earnix-plan-legend i { width: 8px; height: 8px; border-radius: 50%; }
+.earnix-plan-gauge { position: relative; width: 106px; height: 53px; overflow: hidden; border-radius: 106px 106px 0 0; background: linear-gradient(90deg, #74baa9, #d5ab56 52%, #cb706c); }
+.earnix-plan-gauge::before { position: absolute; inset: 11px 11px 0; border-radius: 106px 106px 0 0; background: var(--account-background); content: ''; }
+.earnix-plan-gauge::after { position: absolute; inset: auto auto 0 50%; width: 39px; height: 3px; transform-origin: left center; transform: rotate(calc(180deg + var(--score) * 1.8deg)); border-radius: 6px; background: var(--account-text); content: ''; }
+.earnix-plan-list { margin: 0; padding-inline-start: 19px; }
+.earnix-plan-disclaimer { font-size: .88rem; }
+
+@media (max-width: 590px) {
+    .earnix-plan-hero { grid-template-columns: 1fr; min-height: auto; }
+    .earnix-plan-art { display: none; }
+    .earnix-plan :is(.earnix-plan-money-grid, .earnix-plan-review, .earnix-plan-market-grid, .earnix-plan-insights) { grid-template-columns: 1fr; }
+    .earnix-plan-form-actions [data-plan-save] { margin-inline-start: 0; }
+}
+
+@media (max-width: 400px) {
+    .earnix-plan-progress { padding-inline: 5px; }
+    .earnix-plan-step { padding-inline: 2px; }
+    .earnix-plan-step-label { font-size: .64rem; }
+}

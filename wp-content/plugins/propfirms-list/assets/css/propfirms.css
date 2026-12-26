@@ -1,0 +1,552 @@
+.pf-directory {
+  --pf-blue: #2355c5;
+  --pf-ink: #152844;
+  --pf-muted: #586c85;
+  --pf-border: #e1e8f0;
+  --pf-surface: #f4f7fb;
+  --pf-radius: 14px;
+  --pf-gap: 16px;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding: clamp(14px, 3vw, 32px);
+  color: var(--pf-ink);
+  background: var(--pf-surface);
+  border-radius: 20px;
+  font-family: Vazirmatn, IRANSans, Tahoma, sans-serif;
+  text-align: start;
+}
+.pf-directory [hidden] { display: none !important; }
+.pf-directory a { color: inherit; text-decoration: none; }
+.pf-directory button { font: inherit; cursor: pointer; }
+.pf-directory :is(a, button, summary, input):focus-visible { outline: 2px solid var(--pf-blue); outline-offset: 3px; }
+.pf-intro { border-bottom: 1px solid var(--pf-border); padding-block-end: 20px; margin-block-end: 24px; }
+.pf-intro h1 { color: var(--pf-ink); font-size: clamp(1.35rem, 2.7vw, 2.1rem); line-height: 1.5; margin: 0 0 8px; }
+.pf-intro p { color: var(--pf-muted); margin: 0; }
+.pf-featured { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-block-end: 26px; }
+.pf-featured a, .pf-filter, .pf-toolbar, .pf-card, .pf-filter-title, .pf-empty, .pf-comparison {
+  background: #fff; border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+}
+.pf-featured a { display: grid; place-items: center; padding: 14px; height: 104px; }
+.pf-featured img, .pf-logo img { display: block; max-width: 100%; max-height: 72px; object-fit: contain; }
+.pf-directory img[data-pf-logo][hidden] { display: none; }
+.pf-broker-links a { height: clamp(90px, 10vw, 136px); padding: 10px; border-radius: 8px; background: #f7f9fc; }
+.pf-broker-links img { width: min(100%, 195px); height: clamp(60px, 7vw, 88px); max-height: none; }
+.pf-layout { display: grid; grid-template-columns: minmax(218px, 23%) minmax(0, 1fr); gap: var(--pf-gap); align-items: start; }
+.pf-filter-title { font-size: 1rem; padding: 17px; margin: 0 0 var(--pf-gap); }
+.pf-filters, .pf-cards { display: grid; gap: var(--pf-gap); }
+.pf-filter { padding: 16px; }
+.pf-filter summary { font-weight: 700; cursor: pointer; }
+.pf-filter[open] summary { margin-block-end: 13px; }
+.pf-filter label { display: flex; align-items: center; gap: 8px; font-size: .84rem; margin-block: 6px; color: var(--pf-muted); }
+.pf-filter input { accent-color: var(--pf-blue); }
+.pf-years { max-height: 170px; overflow: auto; }
+.pf-chips, .pf-sort, .pf-views { display: flex; flex-wrap: wrap; gap: 4px; }
+.pf-directory :is(.pf-chips, .pf-sort, .pf-views) button, .pf-compare {
+  padding: 5px 8px; background: transparent; color: var(--pf-muted); border: 0; border-radius: 7px; font-size: .82rem;
+}
+.pf-directory button[aria-pressed="true"], .pf-directory :is(.pf-chips, .pf-sort, .pf-views, .pf-side) button:hover { color: var(--pf-blue); background: #eaf1ff; }
+.pf-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 13px; margin-block-end: var(--pf-gap); }
+.pf-count { font-size: .84rem; color: var(--pf-muted); }
+.pf-card { padding: 18px; display: flex; gap: var(--pf-gap); align-items: stretch; transition: border-color .2s, box-shadow .2s; }
+.pf-card:hover, .pf-featured a:hover { border-color: #b6c9ec; box-shadow: 0 5px 18px #1528440b; }
+.pf-logo { flex: 0 0 clamp(88px, 10vw, 142px); min-height: 108px; display: grid; place-items: center; padding: 12px; background: var(--pf-surface); border-radius: 11px; }
+.pf-info { min-width: 0; flex: 1; display: flex; justify-content: space-between; flex-direction: column; gap: 14px; }
+.pf-name { color: var(--pf-ink); font-size: 1.07rem; margin: 0; overflow-wrap: anywhere; }
+.pf-badge { display: inline-block; font-size: .72rem; color: #116649; background: #e5f7ee; border-radius: 6px; padding: 3px 6px; }
+.pf-en { text-align: right; color: var(--pf-muted); font-size: .82rem; margin: 7px 0 0; overflow-wrap: anywhere; }
+.pf-meta { display: flex; flex-wrap: wrap; gap: 5px 8px; color: var(--pf-muted); font-size: .76rem; }
+.pf-meta span + span { border-inline-start: 1px solid var(--pf-border); padding-inline-start: 8px; }
+.pf-side { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+.pf-score { text-align: left; }
+.pf-rating span { color: var(--pf-blue); }
+.pf-reviews { color: var(--pf-muted); font-size: .8rem; }
+.pf-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-block-start: auto; }
+.pf-actions a { padding: 8px 11px; border: 1px solid var(--pf-border); border-radius: 9px; font-size: .8rem; text-align: center; white-space: nowrap; flex: 1; }
+.pf-actions a.pf-external { border-color: var(--pf-blue); color: var(--pf-blue); }
+.pf-actions a:hover { background: #eaf1ff; }
+.pf-cards.pf-grid { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.pf-grid .pf-card { flex-direction: column; }
+.pf-grid .pf-logo { flex-basis: auto; }
+.pf-grid .pf-side { align-items: stretch; }
+.pf-grid .pf-score { text-align: start; }
+.pf-empty, .pf-comparison { padding: 16px; margin: 0 0 var(--pf-gap); }
+.pf-comparison { overflow-x: auto; }
+.pf-comparison table { width: 100%; }
+.pf-filter-toggle { display: none; }
+@media (min-width: 851px) {
+  .pf-directory .pf-filter-toggle { margin-block-end: 12px; }
+}
+.pf-directory .pf-chat {
+  position: fixed; inset-inline-end: 20px; bottom: 20px; z-index: 20;
+  width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%;
+  color: var(--pf-blue); background: #fff; border: 1px solid var(--pf-border); box-shadow: 0 4px 18px #1528441f;
+}
+@media (max-width: 850px) {
+  .pf-layout { grid-template-columns: minmax(0, 1fr); }
+  .pf-directory.pf-enhanced .pf-filter-title { display: none; }
+  .pf-directory.pf-enhanced .pf-filter-toggle { display: flex; }
+  .pf-directory .pf-filter-toggle {
+    justify-content: space-between; width: 100%; padding: 12px;
+    background: #fff; color: var(--pf-ink); border: 1px solid var(--pf-border); border-radius: var(--pf-radius);
+  }
+  .pf-enhanced .pf-filter-toggle[aria-expanded="false"] + .pf-filters { display: none; }
+  .pf-enhanced .pf-filters { margin-block-start: var(--pf-gap); }
+  .pf-featured { grid-auto-columns: minmax(105px, 1fr); grid-auto-flow: column; grid-template-columns: none; overflow-x: auto; }
+  .pf-broker-links { grid-auto-columns: minmax(140px, 1fr); padding: 4px; }
+  .pf-broker-links img { height: 60px; }
+}
+@media (max-width: 620px) {
+  .pf-cards:not(.pf-grid) .pf-card { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .pf-cards:not(.pf-grid) .pf-side { grid-column: 1 / -1; align-items: stretch; }
+  .pf-cards:not(.pf-grid) .pf-info:only-of-type { grid-column: 1 / -1; }
+  .pf-logo { min-width: 65px; min-height: 80px; max-width: 96px; }
+  .pf-grid .pf-logo { max-width: none; }
+  .pf-info:first-child { grid-column: 1 / -1; }
+  .pf-sort { order: 1; flex-basis: 100%; }
+}
+.pf-directory .pf-intro {
+  padding: clamp(18px, 3vw, 34px);
+  background: linear-gradient(120deg, #173865, #132849 65%);
+  color: #e4edf9;
+  border: 0;
+  border-radius: var(--pf-radius);
+}
+.pf-directory .pf-intro h1 { color: #fff; }
+.pf-directory .pf-intro p { color: inherit; }
+.pf-directory .pf-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-block-start: 22px;
+}
+.pf-pagination button {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 4px 8px;
+  background: #fff;
+  color: var(--pf-ink);
+  border: 1px solid var(--pf-border);
+  border-radius: 8px;
+}
+.pf-pagination button[aria-current="page"], .pf-pagination button:hover:not(:disabled) {
+  background: var(--pf-blue);
+  border-color: var(--pf-blue);
+  color: #fff;
+}
+.pf-pagination button:disabled { opacity: .55; cursor: default; }
+.pf-directory .pf-source { margin: 0 0 20px; font-size: .84rem; color: var(--pf-muted); }
+.pf-source a { text-decoration: underline; text-underline-offset: 3px; }
+.pf-wordmark { background: #e9eff8; color: #234677; font-size: .9rem; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.pf-badge-status { background: #fff2e1; color: #7f490b; }
+
+/* Keep the wider layout local to the prop directory page. */
+.elementor-128 .elementor-element.elementor-element-9bfda7c,
+.elementor-41 .elementor-element.elementor-element-earnbr1,
+.elementor-44 .elementor-element.elementor-element-aec4401 { --content-width: min(1560px, 100%); }
+:is(.elementor-128 .pf-directory, .pf-brokers, .pf-exchanges) { max-width: 1560px; }
+.pf-directory .pf-filter { padding: clamp(16px, 1.6vw, 22px); }
+.pf-filter summary {
+  display: flex; align-items: center; justify-content: space-between; list-style: none;
+}
+.pf-filter summary::-webkit-details-marker { display: none; }
+.pf-filter summary::after {
+  content: ''; inline-size: 8px; block-size: 8px; margin-inline-end: 4px;
+  border: solid var(--pf-muted); border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.pf-filter[open] summary::after { transform: rotate(225deg); }
+.pf-filter[open] summary { margin-block-end: 18px; }
+.pf-filter label { justify-content: space-between; gap: 12px; margin-block: 10px; }
+.pf-filter label input { order: 1; flex: none; }
+.pf-filter label:has(input:disabled) { opacity: .55; }
+.pf-chips { justify-content: space-between; border: 1px solid var(--pf-border); border-radius: 8px; padding: 4px; }
+.pf-range-values { display: flex; direction: ltr; justify-content: space-between; margin-block: 10px; }
+.pf-range-values span { direction: rtl; }
+.pf-range-values, .pf-range-empty { color: var(--pf-muted); font-size: .8rem; }
+.pf-range-track {
+  direction: ltr; position: relative; height: 28px; isolation: isolate;
+}
+.pf-range-track::before {
+  content: ''; position: absolute; inset: 11px 8px; border-radius: 999px;
+  background: linear-gradient(to right, var(--pf-border) 0 var(--pf-range-start, 0%), var(--pf-blue) var(--pf-range-start, 0%) var(--pf-range-end, 100%), var(--pf-border) var(--pf-range-end, 100%));
+}
+.pf-directory .pf-range-track input[type="range"] {
+  appearance: none; position: absolute; inset: 0; width: 100%; height: 28px; margin: 0;
+  background: transparent; border: 0; padding: 0; pointer-events: none;
+}
+.pf-range-track input:focus { z-index: 1; }
+.pf-range-track input::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #fff; border: 2px solid var(--pf-blue);
+  border-radius: 50%; cursor: grab; pointer-events: auto;
+}
+.pf-range-track input::-moz-range-thumb {
+  width: 15px; height: 15px; background: #fff; border: 2px solid var(--pf-blue);
+  border-radius: 50%; cursor: grab; pointer-events: auto;
+}
+.pf-directory .pf-reset {
+  justify-self: start; color: var(--pf-blue); background: transparent; border: 1px solid var(--pf-border);
+  border-radius: 8px; padding: 7px 12px;
+}
+.pf-directory .pf-reset:hover { background: #eaf1ff; }
+
+.pf-resources {
+  margin-block-start: clamp(30px, 5vw, 60px);
+  display: grid;
+  gap: clamp(18px, 3vw, 32px);
+}
+.pf-resources [id], .pf-directory .pf-results[id] { scroll-margin-block-start: 120px; }
+.pf-resources h2 { margin: 0 0 8px; font-size: clamp(1.12rem, 2vw, 1.4rem); line-height: 1.5; color: var(--pf-ink); }
+.pf-resources p { margin: 0; color: var(--pf-muted); line-height: 1.9; }
+.pf-promo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pf-gap); }
+.pf-directory a.pf-promo {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  min-height: 212px; padding: clamp(18px, 3vw, 34px);
+  border-radius: var(--pf-radius); color: #fff;
+  background-color: var(--pf-banner-color);
+  background-image: linear-gradient(270deg, var(--pf-banner-color) 6%, var(--pf-banner-shade) 48%, #09142238 100%), var(--pf-banner-photo);
+  background-size: cover;
+  background-position: center, var(--pf-banner-position);
+  transition: box-shadow .2s;
+}
+.pf-promo--compare {
+  --pf-banner-color: #112a4c;
+  --pf-banner-shade: #112a4ce8;
+  --pf-banner-photo: url("../images/compare-trading.jpg");
+  --pf-banner-position: 32% 49%;
+}
+.pf-promo--guide {
+  --pf-banner-color: #123b3f;
+  --pf-banner-shade: #123b3feb;
+  --pf-banner-photo: url("../images/challenge-guide.jpg");
+  --pf-banner-position: 24% 52%;
+}
+.pf-directory .pf-promo h2, .pf-directory .pf-promo p { color: inherit; }
+.pf-promo p { max-inline-size: 32ch; }
+.pf-promo span {
+  margin-block-start: 16px; border: 1px solid #ffffffa0; border-radius: 8px; padding: 6px 12px;
+  background: #fff; color: var(--pf-banner-color); font-size: .91rem; font-weight: 700;
+}
+.pf-directory a.pf-promo:hover { color: #fff; box-shadow: 0 5px 16px #15284426; }
+.pf-promo:hover span { background: #e9f2ff; }
+.pf-resource-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-block-end: 14px; }
+.pf-resource-header a, .pf-resource-note a { color: var(--pf-blue); text-decoration: underline; text-underline-offset: 4px; }
+.pf-pair-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
+.pf-pair, .pf-resource-panel { border: 1px solid var(--pf-border); border-radius: var(--pf-radius); background: #fff; }
+.pf-pair > summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
+  list-style: none; cursor: pointer; min-height: 100px; gap: 8px; padding: 12px;
+  border-radius: inherit;
+}
+.pf-pair > summary::-webkit-details-marker { display: none; }
+.pf-pair:hover, .pf-pair[open] { border-color: #adc1e5; }
+.pf-pair-firm { display: grid; justify-items: center; gap: 6px; text-align: center; font-size: .85rem; font-weight: 700; overflow-wrap: anywhere; }
+.pf-pair-logo { min-height: 28px; display: grid; place-items: center; }
+.pf-pair-logo img { width: 72px; height: 32px; object-fit: contain; }
+.pf-pair-logo strong { font-size: .75rem; direction: ltr; }
+.pf-pair-mark {
+  display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%;
+  background: #edf3ff; color: var(--pf-blue);
+}
+.pf-pair-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; border-top: 1px solid var(--pf-border); }
+.pf-pair-values h3 { color: var(--pf-blue); font-size: .86rem; margin: 0 0 10px; }
+.pf-pair-values dl { font-size: .8rem; margin: 0; }
+.pf-pair-values dt { color: var(--pf-muted); }
+.pf-pair-values dd { margin: 0 0 8px; overflow-wrap: anywhere; }
+.pf-pair-values dd:last-child { margin: 0; }
+.pf-resource-panel { padding: clamp(16px, 3vw, 28px); }
+.pf-guide-more { margin-block-start: 16px; }
+.pf-guide-more summary, .pf-faq summary { cursor: pointer; font-weight: 700; line-height: 1.7; }
+.pf-guide-more summary { color: var(--pf-blue); }
+.pf-guide-more ol { color: var(--pf-muted); line-height: 1.9; padding-inline-start: 24px; }
+.pf-guide-more li + li { margin-block-start: 6px; }
+.pf-resource-note { font-size: .85rem; }
+.pf-faq details { border-block-start: 1px solid var(--pf-border); padding-block: 12px; }
+.pf-faq details:last-child { padding-block-end: 0; }
+.pf-faq details p { margin-block-start: 8px; }
+@media (max-width: 900px) {
+  .pf-pair-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .pf-promo-grid, .pf-pair-grid { grid-template-columns: minmax(0, 1fr); }
+  .pf-directory a.pf-promo {
+    min-height: 175px;
+    background-image: linear-gradient(270deg, var(--pf-banner-color), var(--pf-banner-shade) 60%, #091422af), var(--pf-banner-photo);
+  }
+}
+
+.pf-filter.pf-tools label {
+  min-block-size: 32px;
+  margin-block: 4px;
+  cursor: pointer;
+}
+.pf-tools label:has(input:disabled) { cursor: default; }
+.pf-tools label input { inline-size: 16px; block-size: 16px; margin: 0; }
+.pf-tools-hint { font-size: .72em; color: var(--pf-muted); margin-inline-start: 3px; }
+.pf-tools .pf-tools-more > summary {
+  display: inline-flex; margin-block: 10px 2px; font-size: .82rem;
+  color: var(--pf-blue); font-weight: 500;
+}
+.pf-tools-more > summary::after, .pf-tools-more .pf-tools-hide, .pf-tools-more[open] .pf-tools-show { display: none; }
+.pf-tools-more[open] .pf-tools-hide { display: inline; }
+.pf-tools-more > summary:hover { text-decoration: underline; }
+
+/* A small type increase on the directory page, with the existing font family. */
+:is(.elementor-128 .pf-directory, .pf-brokers, .pf-exchanges) .pf-intro {
+  --pf-hero-photo: url("../images/prop-firms-hero.jpg");
+  display: grid;
+  align-content: center;
+  min-block-size: clamp(178px, 17vw, 244px);
+  padding: clamp(22px, 4vw, 56px);
+  background-color: #132849;
+  background-image: linear-gradient(270deg, #102440 6%, #102440ed 42%, #10244050 78%, #10244024), var(--pf-hero-photo);
+  background-size: cover;
+  background-position: center, 36% 49%;
+}
+:is(.elementor-128 .pf-directory, .pf-brokers, .pf-exchanges) .pf-intro p { max-inline-size: 43ch; }
+@media (max-width: 620px) {
+  :is(.elementor-128 .pf-directory, .pf-brokers, .pf-exchanges) .pf-intro {
+    background-image: linear-gradient(270deg, #102440f5, #102440c9 65%, #1024408f), var(--pf-hero-photo);
+  }
+}
+:is(.elementor-128 .pf-directory, .pf-brokers) .pf-intro h1 { font-size: clamp(1.45rem, 2.7vw, 2.2rem); }
+:is(.elementor-128 .pf-directory, .pf-brokers) .pf-name { font-size: 1.13rem; }
+:is(.elementor-128 .pf-directory, .pf-brokers) :is(.pf-count, .pf-en, .pf-filter label, .pf-reviews, .pf-actions a, .pf-source, .pf-pair-firm, .pf-pair-values dl) { font-size: .9rem; }
+:is(.elementor-128 .pf-directory, .pf-brokers) :is(.pf-meta, .pf-range-values, .pf-range-empty) { font-size: .85rem; }
+:is(.elementor-128 .pf-directory, .pf-brokers) .pf-resources h2 { font-size: clamp(1.18rem, 2vw, 1.48rem); }
+:is(.elementor-128 .pf-directory, .pf-brokers) :is(.pf-intro p, .pf-resources p, .pf-guide-more li) { font-size: 1.04rem; }
+
+.pf-directory .pf-name-search {
+  width: auto; min-width: 9rem; flex: 1 1 10rem; max-width: 17rem;
+  border: 1px solid var(--pf-border); border-radius: 8px; padding: 6px 10px;
+  font: inherit; font-size: .86rem; background: var(--pf-surface);
+}
+@media (max-width: 620px) {
+  .pf-directory .pf-name-search { max-width: none; }
+}
+
+/* Broker artwork and type are independent of the prop directory. */
+.pf-directory.pf-brokers .pf-intro {
+  --pf-hero-photo: url("../images/brokers-skyline.jpg");
+  background-position: center, 32% 55%;
+}
+.pf-brokers .pf-promo--compare {
+  --pf-banner-photo: url("../images/brokers-currency.jpg");
+  --pf-banner-position: 24% 48%;
+}
+.pf-brokers .pf-promo--guide {
+  --pf-banner-photo: url("../images/brokers-contract.jpg");
+  --pf-banner-position: 24% 49%;
+}
+.pf-directory.pf-brokers .pf-intro h1 { font-size: clamp(1.5rem, 2.75vw, 2.26rem); }
+.pf-directory.pf-brokers .pf-name { font-size: 1.19rem; }
+.pf-directory.pf-brokers :is(.pf-count, .pf-en, .pf-filter label, .pf-reviews, .pf-actions a, .pf-source, .pf-pair-firm, .pf-pair-values dl) { font-size: .95rem; }
+.pf-directory.pf-brokers :is(.pf-meta, .pf-range-values, .pf-range-empty, .pf-name-search, .pf-sort button, .pf-chips button) { font-size: .9rem; }
+.pf-directory.pf-brokers .pf-resources h2 { font-size: clamp(1.23rem, 2.05vw, 1.54rem); }
+.pf-directory.pf-brokers :is(.pf-intro p, .pf-resources p, .pf-guide-more li) { font-size: 1.09rem; }
+
+.pf-directory.pf-exchanges .pf-intro {
+  --pf-hero-photo: url("../images/exchanges-hero.jpg");
+  background-repeat: no-repeat;
+  background-size: cover, clamp(300px, 48vw, 630px) auto;
+  background-position: center, left 4% top 57%;
+}
+.pf-exchanges .pf-promo--compare {
+  --pf-banner-color: #25234f;
+  --pf-banner-shade: #25234feb;
+  --pf-banner-photo: url("../images/exchanges-compare.jpg");
+  --pf-banner-position: 24% 48%;
+}
+.pf-exchanges .pf-promo--guide {
+  --pf-banner-color: #10404a;
+  --pf-banner-shade: #10404aeb;
+  --pf-banner-photo: url("../images/exchanges-guide.jpg");
+  --pf-banner-position: 22% 55%;
+}
+.pf-directory.pf-exchanges .pf-intro h1 { font-size: clamp(1.5rem, 2.75vw, 2.26rem); }
+.pf-directory.pf-exchanges .pf-name { font-size: 1.19rem; }
+.pf-directory.pf-exchanges :is(.pf-count, .pf-en, .pf-filter label, .pf-reviews, .pf-actions a, .pf-source, .pf-pair-firm, .pf-pair-values dl) { font-size: .95rem; }
+.pf-directory.pf-exchanges :is(.pf-meta, .pf-range-values, .pf-range-empty, .pf-name-search, .pf-sort button, .pf-chips button) { font-size: .9rem; }
+.pf-directory.pf-exchanges .pf-resources h2 { font-size: clamp(1.23rem, 2.05vw, 1.54rem); }
+.pf-directory.pf-exchanges :is(.pf-intro p, .pf-resources p, .pf-guide-more li) { font-size: 1.09rem; }
+
+.pf-directory.pf-stocks { --pf-stock-hero: url("../images/stocks-tehran.jpg"); max-width: 1560px; }
+.pf-directory.pf-stocks .pf-intro {
+  display: grid; align-content: center;
+  min-block-size: clamp(180px, 19vw, 260px);
+  padding: clamp(22px, 4vw, 56px);
+  background: linear-gradient(270deg, #102b44 5%, #102b44ee 43%, #102b4460 79%, #102b4422), var(--pf-stock-hero) center 56% / cover;
+}
+.pf-directory.pf-stocks .pf-intro h1 { font-size: clamp(1.5rem, 2.8vw, 2.26rem); }
+.pf-directory.pf-stocks .pf-intro p { max-inline-size: 47ch; line-height: 1.85; }
+.pf-directory.pf-stocks .pf-name { font-size: 1.19rem; }
+.pf-directory.pf-stocks :is(.pf-count, .pf-en, .pf-filter label, .pf-reviews, .pf-actions a, .pf-pair-firm) { font-size: .95rem; }
+.pf-directory.pf-stocks .pf-meta { font-size: .86rem; }
+.pf-stocks .pf-promo--compare {
+  --pf-banner-color: #163a56;
+  --pf-banner-shade: #163a56eb;
+  --pf-banner-photo: url("../images/stocks-compare.jpg");
+  --pf-banner-position: 24% 52%;
+}
+.pf-stocks .pf-promo--guide {
+  --pf-banner-color: #3d3023;
+  --pf-banner-shade: #3d3023eb;
+  --pf-banner-photo: url("../images/stocks-guide.jpg");
+  --pf-banner-position: 29% 49%;
+}
+.pf-stocks .pf-option-search {
+  width: 100%; padding: 7px 9px; margin-block-end: 8px;
+  border: 1px solid var(--pf-border); border-radius: 8px; font: inherit; font-size: .85rem;
+}
+.pf-stocks .pf-option-list { max-block-size: 235px; overflow: auto; }
+
+.pf-directory:is(.pf-funds, .pf-gold-platforms) { max-width: 1560px; }
+.pf-directory:is(.pf-funds, .pf-gold-platforms) .pf-filter-toggle { display: none; }
+.pf-directory.pf-funds { --pf-intro-photo: url("../images/investment-funds-hero.jpg"); }
+.pf-directory.pf-gold-platforms { --pf-intro-photo: url("../../../../mu-plugins/earnix-peak-chart/news/gold-bullion.jpg"); }
+.pf-directory:is(.pf-funds, .pf-gold-platforms) .pf-intro {
+  padding: clamp(30px, 6vw, 75px) clamp(22px, 5vw, 64px);
+  background: linear-gradient(270deg, #102b44 5%, #102b44f5 36%, #102b44b8 63%, #102b4429),
+    var(--pf-intro-photo) center 54% / cover;
+}
+:is(.pf-funds, .pf-gold-platforms) .pf-intro p { max-inline-size: 48ch; }
+.pf-directory-links, .pf-directory-sources { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 20px; }
+.pf-directory-links a { padding: 7px 13px; border: 1px solid #ffffff66; border-radius: 8px; }
+.pf-directory-links a:first-child { background: #fff; color: #102b44; }
+.pf-directory-links a:hover { text-decoration: underline; }
+:is(.pf-funds, .pf-gold-platforms) .pf-option-list { max-block-size: 260px; overflow: auto; }
+:is(.pf-funds, .pf-gold-platforms) .pf-option-list small { margin-inline-start: 4px; }
+.pf-card-symbol {
+  min-height: 88px;
+  flex-basis: clamp(65px, 9vw, 105px);
+  color: var(--pf-blue);
+  background: var(--pf-surface);
+  font-size: 2rem;
+  font-weight: 750;
+}
+.pf-card-details { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.pf-card-details span { display: grid; min-width: 0; gap: 2px; }
+.pf-card-details small { color: var(--pf-muted); font-size: .82rem; }
+.pf-card-details bdi { font-size: .92rem; overflow-wrap: anywhere; }
+:is(.pf-funds, .pf-gold-platforms) .pf-comparison { scroll-margin-block-start: 120px; }
+:is(.pf-funds, .pf-gold-platforms) .pf-comparison :is(caption, th, td) { padding: 8px; text-align: start; }
+:is(.pf-funds, .pf-gold-platforms) .pf-comparison caption { font-weight: 700; }
+.pf-directory:is(.pf-funds, .pf-gold-platforms) .pf-compare {
+  border: 1px solid var(--pf-border);
+  border-radius: 8px;
+  padding: 6px 11px;
+  background: var(--pf-surface);
+  color: var(--pf-blue);
+}
+.pf-directory:is(.pf-funds, .pf-gold-platforms) .pf-compare:is(:hover, [aria-pressed="true"]) { background: #eaf1ff; }
+.pf-compare-clear { margin-block-start: 12px; }
+:is(.pf-funds, .pf-gold-platforms) .pf-promo--compare { --pf-banner-photo: url("../images/stocks-compare.jpg"); }
+:is(.pf-funds, .pf-gold-platforms) .pf-promo--guide { --pf-banner-photo: url("../images/stocks-guide.jpg"); }
+.pf-quick-pairs, .pf-directory-guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 12px; }
+.pf-quick-pairs button { padding: 12px; color: var(--pf-blue); background: var(--pf-surface); }
+.pf-directory-guide > div { border-inline-start: 2px solid var(--pf-border); padding-inline-start: 13px; }
+.pf-directory-guide h3 { margin: 0 0 5px; font-size: 1rem; }
+.pf-directory-guide p { font-size: .94rem; }
+.pf-directory .pf-directory-sources a { color: var(--pf-blue); text-decoration: underline; text-underline-offset: 3px; }
+.pf-gold-platforms .pf-card-symbol { background: #fbf3df; color: #765415; }
+.pf-gold-platforms .pf-directory-links a:first-child { background: #f8e7bd; color: #382a12; }
+.pf-gold-platforms .pf-promo--compare { --pf-banner-photo: url("../images/stocks-compare.jpg"); }
+.pf-gold-platforms .pf-promo--guide {
+  --pf-banner-color: #382a16;
+  --pf-banner-shade: #382a16dd;
+  --pf-banner-photo: url("../images/brokers-currency.jpg");
+}
+@media (max-width: 850px) {
+  .pf-directory:is(.pf-funds, .pf-gold-platforms).pf-enhanced .pf-filter-toggle { display: flex; }
+}
+@media (max-width: 850px) and (scripting: enabled) {
+  /* Match the enhanced mobile layout before the filter script finishes loading. */
+  .pf-directory .pf-filter-title { display: none; }
+  .pf-directory .pf-filter-toggle,
+  .pf-directory:is(.pf-funds, .pf-gold-platforms) .pf-filter-toggle { display: flex; }
+  .pf-directory .pf-filter-toggle[aria-expanded="false"] + .pf-filters { display: none; }
+  .pf-directory .pf-filters { margin-block-start: var(--pf-gap); }
+}
+@media (max-width: 680px) {
+  .pf-directory:is(.pf-funds, .pf-gold-platforms) .pf-intro {
+    background-image: linear-gradient(270deg, #102b44fa, #102b44d9 66%, #102b4499),
+      var(--pf-intro-photo);
+  }
+  .pf-directory.pf-funds .pf-intro {
+    background-position: center, left center;
+  }
+}
+@media (max-width: 620px) {
+  .pf-directory.pf-stocks .pf-intro {
+    background-image: linear-gradient(270deg, #102b44f5, #102b44cf 66%, #102b4490), var(--pf-stock-hero);
+  }
+}
+
+@supports (background-image: image-set(url("../images/prop-firms-hero.webp") type("image/webp"))) {
+  .elementor-128 .pf-directory .pf-intro {
+    --pf-hero-photo: image-set(url("../images/prop-firms-hero.webp") type("image/webp"), url("../images/prop-firms-hero.jpg") type("image/jpeg"));
+  }
+  .pf-directory.pf-brokers .pf-intro {
+    --pf-hero-photo: image-set(url("../images/brokers-skyline.webp") type("image/webp"), url("../images/brokers-skyline.jpg") type("image/jpeg"));
+  }
+  .pf-directory.pf-exchanges .pf-intro {
+    --pf-hero-photo: image-set(url("../images/exchanges-hero.webp") type("image/webp"), url("../images/exchanges-hero.jpg") type("image/jpeg"));
+  }
+  .pf-directory.pf-stocks {
+    --pf-stock-hero: image-set(url("../images/stocks-tehran.webp") type("image/webp"), url("../images/stocks-tehran.jpg") type("image/jpeg"));
+  }
+  .pf-directory.pf-funds {
+    --pf-intro-photo: image-set(url("../images/investment-funds-hero.webp") type("image/webp"), url("../images/investment-funds-hero.jpg") type("image/jpeg"));
+  }
+  .pf-directory.pf-gold-platforms {
+    --pf-intro-photo: image-set(url("../images/gold-platforms-hero.webp") type("image/webp"), url("../../../../mu-plugins/earnix-peak-chart/news/gold-bullion.jpg") type("image/jpeg"));
+  }
+}
+
+[data-earnix-theme="dark"] .pf-directory {
+  --pf-blue: #9ac8ff;
+  --pf-ink: #e8f2fa;
+  --pf-muted: #b1c6d8;
+  --pf-border: #30465a;
+  --pf-surface: #111e2f;
+  --pf-panel: #17283a;
+  --pf-active: #243d57;
+  color-scheme: dark;
+
+  & :is(.pf-featured a, .pf-filter, .pf-toolbar, .pf-card, .pf-filter-title, .pf-empty,
+    .pf-comparison, .pf-pair, .pf-resource-panel, .pf-filter-toggle, .pf-pagination button, .pf-chat) {
+    background: var(--pf-panel);
+    color: var(--pf-ink);
+    border-color: var(--pf-border);
+  }
+  & :is(.pf-name-search, .pf-option-search) {
+    background: var(--pf-surface);
+    color: var(--pf-ink);
+  }
+  & :is(.pf-name-search, .pf-option-search)::placeholder { color: var(--pf-muted); }
+  & :is(.pf-card:hover, .pf-featured a:hover, .pf-pair:hover, .pf-pair[open]) { border-color: #527394; }
+  & :is(.pf-actions a:hover, .pf-reset:hover, .pf-pair-mark, .pf-pagination button[aria-current="page"],
+    .pf-pagination button:hover:not(:disabled), .pf-compare:is(:hover, [aria-pressed="true"]),
+    button[aria-pressed="true"], :is(.pf-chips, .pf-sort, .pf-views, .pf-side) button:hover) {
+    background: var(--pf-active);
+    color: var(--pf-blue);
+  }
+  & .pf-featured img, & .pf-logo img, & .pf-pair-logo img {
+    background: #dbe5ed;
+    border-radius: 6px;
+    padding: 4px;
+  }
+  & .pf-wordmark { background: var(--pf-active); color: var(--pf-ink); }
+  & .pf-badge { background: #1c3e37; color: #a4dfc8; }
+  & .pf-badge-status { background: #443222; color: #ffd59d; }
+  & .pf-compare { border-color: var(--pf-border); color: var(--pf-blue); }
+  & .pf-range-track input::-webkit-slider-thumb { background: var(--pf-active); }
+  & .pf-range-track input::-moz-range-thumb { background: var(--pf-active); }
+  & :is(.pf-promo span, .pf-directory-links a:first-child) {
+    background: var(--pf-active);
+    color: var(--pf-ink);
+    border-color: #527394;
+  }
+  &.pf-gold-platforms .pf-card-symbol { background: #3a3023; color: #ffdaa1; }
+}

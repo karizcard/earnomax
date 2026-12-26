@@ -1,0 +1,178 @@
+.earnix-live.earnix-live--market-map .live-shell { width: 100%; padding-inline: clamp(8px, 1.3vw, 24px); }
+.live-map-heading {
+    --hero-accent: #a6ddff;
+    --hero-surface: #163151;
+    --hero-light: #5170bd;
+    --hero-base: #0c192c;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 430px);
+    align-items: center;
+    gap: clamp(16px, 3vw, 58px);
+    margin-block: 14px 22px;
+    padding: clamp(16px, 2.8vw, 42px);
+    border: 1px solid color-mix(in srgb, var(--hero-accent) 32%, var(--hero-surface));
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at 15% 28%, color-mix(in srgb, var(--hero-light) 45%, transparent), transparent 44%),
+        radial-gradient(ellipse at 43% 0%, var(--hero-surface), transparent 62%),
+        linear-gradient(120deg, var(--hero-surface), var(--hero-base) 72%);
+    box-shadow: inset 0 1px 0 #edf7ff13;
+    color: #eef7ff;
+}
+.live-map-heading--stocks { --hero-accent: #9cebd1; --hero-surface: #153a39; --hero-light: #40978a; --hero-base: #0c2229; }
+.live-map-heading::before,
+.live-map-heading::after {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    content: '';
+}
+.live-map-heading::before {
+    inset: 0;
+    background:
+        linear-gradient(to right, #d7ecff17 1px, transparent 1px),
+        linear-gradient(to bottom, #d7ecff17 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: radial-gradient(ellipse at 20% 46%, #000 4%, #0009 40%, transparent 76%);
+}
+.live-map-heading::after {
+    inset-block: -40% -36%;
+    inset-inline-end: -4%;
+    inline-size: min(64%, 860px);
+    background: radial-gradient(ellipse at 32% 46%,
+        transparent 35%, #e0f0ff24 35.25%, transparent 35.7%,
+        transparent 48%, #e0f0ff1e 48.25%, transparent 48.7%,
+        transparent 61%, #e0f0ff12 61.25%, transparent 61.7%);
+    mask-image: linear-gradient(115deg, #000 15%, #0009 62%, transparent 92%);
+}
+.earnix-live .live-map-heading h1 { font-size: clamp(1.7rem, 3.25vw, 3.45rem); line-height: 1.35; }
+.earnix-live .live-map-heading p { max-width: 62ch; margin-block-start: 7px; color: #cfdeed; }
+.live-map-market-nav { display: flex; flex-wrap: wrap; gap: 7px; margin-block-start: 14px; }
+.earnix-live .live-map-market-nav a {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 11px;
+    border: 1px solid #ffffff36;
+    border-radius: 8px;
+    color: #e2edf8;
+    font-size: .82rem;
+    font-weight: 720;
+    text-decoration: none;
+}
+.live-map-market-nav .dashicons { width: 16px; height: 16px; font-size: 16px; }
+.earnix-live .live-map-market-nav a:is(:hover, [aria-current="page"]) {
+    border-color: color-mix(in srgb, var(--hero-accent) 65%, transparent);
+    background: color-mix(in srgb, var(--hero-accent) 15%, transparent);
+    color: var(--hero-accent);
+}
+.live-map-heading-rail { display: grid; align-content: center; gap: 4px; min-inline-size: 0; }
+.live-map-heading-art {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 420px;
+    block-size: clamp(94px, 12vw, 128px);
+    margin-inline: auto;
+    object-fit: contain;
+}
+.earnix-live .live-map-heading-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 4px; }
+.live-map-heading-stats > div {
+    padding: 7px 5px;
+    border: 1px solid color-mix(in srgb, var(--hero-accent) 24%, transparent);
+    border-radius: 10px;
+    background: linear-gradient(155deg, color-mix(in srgb, var(--hero-surface) 64%, var(--hero-base)), var(--hero-base) 90%);
+    box-shadow: inset 0 1px 0 #edf7ff13;
+    text-align: center;
+}
+.live-map-heading-stats dt { color: #d3e2f2; font-size: .72rem; }
+.live-map-heading-stats dd { color: var(--hero-accent); font-size: clamp(1.08rem, 1.6vw, 1.38rem); font-variant-numeric: tabular-nums; font-weight: 800; line-height: 1.3; }
+.live-map-heading-stats [data-map-hero-count="gain"] { color: #a3edc6; }
+.live-map-heading-stats [data-map-hero-count="loss"] { color: #ffc0cf; }
+.live-map-heading-index { grid-column: 1 / -1; }
+.live-map-stock-art { display: grid; place-items: center; }
+.live-map-stock-art > div {
+    position: relative;
+    inline-size: min(100%, calc(clamp(94px, 12vw, 128px) * 720 / 260));
+}
+.live-map-stock-art img { display: block; inline-size: 100%; block-size: auto; }
+.live-map-stock-art .live-map-stock-art-pulse {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+.live-map-stock-art[data-tone="gain"] .live-map-stock-art-pulse {
+    clip-path: polygon(46% 0, 100% 0, 100% 100%, 46% 100%, 49% 44%, 45.5% 23%);
+    filter: brightness(1.48) saturate(1.7);
+    animation: live-map-stock-pulse 2.4s ease-in-out infinite;
+}
+.live-map-stock-art[data-tone="loss"] .live-map-stock-art-pulse {
+    clip-path: polygon(0 0, 46% 0, 45.5% 23%, 49% 44%, 46% 100%, 0 100%);
+    filter: brightness(1.4) saturate(1.85);
+    animation: live-map-stock-pulse 2.4s ease-in-out infinite;
+}
+@keyframes live-map-stock-pulse {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .live-map-stock-art:is([data-tone="gain"], [data-tone="loss"]) .live-map-stock-art-pulse {
+        animation: none;
+        opacity: .7;
+    }
+}
+@media (max-width: 720px) {
+    .live-map-heading { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .live-map-heading::before { mask-image: radial-gradient(ellipse at 50% 77%, #000 4%, #0008 46%, transparent 78%); }
+    .live-map-heading::after { inset-block: auto -17%; inset-inline: -22%; inline-size: auto; block-size: 78%; background-position: 45px center; }
+}
+.live-map-panel { padding: clamp(12px, 2.7vw, 27px); border: 1px solid var(--live-border); border-radius: 17px; background: var(--live-paper); }
+.live-map-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-block-start: 14px; }
+.live-map-guide { margin-block-start: 22px; }
+.earnix-live .live-map-guide :is(h3, p) { margin-block-start: 10px; }
+.earnix-live .live-map-guide p { max-inline-size: 80ch; }
+
+.live-market-analysis-icon {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    flex: none;
+    inline-size: 31px;
+    block-size: 31px;
+    border: 1px solid #a6edff4d;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #237fbc, #174c8b);
+    color: #eefbff;
+}
+
+@property --live-market-analysis-light-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.live-market-analysis-icon::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    padding: 2px;
+    border-radius: 11px;
+    pointer-events: none;
+    background: conic-gradient(from var(--live-market-analysis-light-angle), #35bfff30 0% 61%, #35bfff 79%, #b8f5ff 91%, #35bfff30 100%);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    animation: live-market-analysis-light-orbit 2.8s linear infinite;
+}
+
+@keyframes live-market-analysis-light-orbit {
+    to { --live-market-analysis-light-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-market-analysis-icon::after { animation: none; }
+}

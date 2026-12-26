@@ -1,0 +1,257 @@
+.earnix-portfolio {
+    container: earnix-portfolio / inline-size;
+    min-width: 0;
+}
+
+.earnix-portfolio :is(#portfolio-form, #portfolio-holdings, #portfolio-delete) {
+    scroll-margin-block-start: 125px;
+}
+
+.earnix-portfolio :is(#portfolio-form, #portfolio-holdings):focus-visible {
+    outline: 2px solid var(--account-accent);
+    outline-offset: 2px;
+}
+
+.earnix-portfolio-header {
+    background: linear-gradient(120deg, var(--account-background) 35%, var(--account-tile));
+}
+
+.earnix-portfolio-register,
+.earnix-portfolio-holdings {
+    display: grid;
+    gap: 12px;
+}
+
+.earnix-portfolio-register > h2 {
+    font-size: 1.08rem;
+}
+
+.earnix-portfolio-markets {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.earnix-portfolio-market {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 9px;
+    row-gap: 2px;
+    min-height: 72px;
+    padding: 10px;
+    border: 1px solid var(--account-border);
+    border-radius: 14px;
+    background: var(--account-background);
+    color: var(--account-text);
+}
+
+.earnix-portfolio-market[data-market="gold"] { --market-color: #c49335; }
+.earnix-portfolio-market[data-market="stocks"] { --market-color: #578bcc; }
+.earnix-portfolio-market[data-market="crypto"] { --market-color: #9577cc; }
+.earnix-portfolio-market[data-market="forex"] { --market-color: #3698a3; }
+
+.earnix-portfolio-market:is(:hover, [aria-current="true"]) {
+    border-color: color-mix(in srgb, var(--market-color) 66%, var(--account-border));
+    background: color-mix(in srgb, var(--market-color) 10%, var(--account-background));
+    color: var(--account-text);
+}
+
+.earnix-portfolio-market[aria-current="true"] {
+    box-shadow: inset 0 -3px var(--market-color);
+}
+
+.earnix-portfolio-market .earnix-portfolio-market-icon {
+    display: grid;
+    grid-row: span 2;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--market-color) 20%, var(--account-background));
+    color: color-mix(in srgb, var(--market-color) 42%, var(--account-text));
+    font-size: 19px;
+}
+
+.earnix-portfolio-market-name {
+    align-self: end;
+    font-size: .9rem;
+    font-weight: 800;
+}
+
+.earnix-portfolio-market small {
+    align-self: start;
+    color: var(--account-muted);
+    font-size: .75rem;
+}
+
+.earnix-portfolio-form {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: clamp(14px, 2.8vw, 25px);
+}
+
+.earnix-portfolio-form-heading,
+.earnix-portfolio-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.earnix-portfolio-list-heading h2 {
+    font-size: 1.15rem;
+}
+
+.earnix-portfolio :is(.earnix-portfolio-manual, .earnix-portfolio-list-heading > span, .earnix-portfolio-scroll-hint) {
+    color: var(--account-muted);
+    font-size: .8rem;
+}
+
+.earnix-portfolio-fields {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.earnix-portfolio-form[data-lot] .earnix-portfolio-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.earnix-portfolio-form[data-lot] .earnix-portfolio-fields > .earnix-portfolio-name {
+    grid-column: 1 / -1;
+}
+
+.earnix-portfolio-fields > label {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    min-width: 0;
+    font-size: .86rem;
+    font-weight: 650;
+}
+
+.earnix-portfolio-fields[data-has-unit] > .earnix-portfolio-name {
+    grid-column: span 4;
+}
+
+.earnix-portfolio-fields :is(input:not([type="hidden"]), select) {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid var(--account-border);
+    border-radius: 10px;
+    background: var(--account-field);
+    color: var(--account-text);
+    font: inherit;
+}
+
+.earnix-portfolio-fields :is(input[readonly], select:disabled) {
+    opacity: 1;
+    background: var(--account-hover);
+}
+
+.earnix-portfolio-fields input[data-portfolio-number] {
+    text-align: right;
+}
+
+.earnix-portfolio-fields input::placeholder {
+    color: var(--account-muted);
+    opacity: .8;
+    direction: rtl;
+    text-align: right;
+}
+
+.earnix-portfolio-fields select:focus-visible {
+    outline: 2px solid var(--account-accent);
+    outline-offset: 3px;
+}
+
+.earnix-portfolio-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.earnix-portfolio-filters a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 4px 11px;
+    border: 1px solid var(--account-border);
+    border-radius: 9px;
+    color: var(--account-text);
+    font-size: .83rem;
+}
+
+.earnix-portfolio-filters a:is(:hover, [aria-current="true"]) {
+    border-color: var(--account-accent);
+    background: var(--account-hover);
+    color: var(--account-accent);
+}
+
+.earnix-portfolio-table table {
+    min-width: 515px;
+    font-size: .9rem;
+}
+
+.earnix-portfolio-table th:last-child {
+    width: 105px;
+}
+
+.earnix-portfolio-table .earnix-plan-history-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.earnix-portfolio-scroll-hint {
+    display: none;
+}
+
+.earnix-portfolio-empty {
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    padding: 24px 12px;
+    border: 1px dashed var(--account-border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.earnix-portfolio-empty :is(a, .dashicons) {
+    color: var(--account-accent);
+}
+
+.earnix-portfolio-empty a {
+    padding: 6px 10px;
+    font-weight: 750;
+}
+
+.earnix-portfolio-delete {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid color-mix(in srgb, var(--account-danger) 33%, var(--account-border));
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--account-danger) 6%, var(--account-background));
+}
+
+@container earnix-portfolio (max-width: 640px) {
+    .earnix-portfolio-markets,
+    .earnix-portfolio-fields,
+    .earnix-portfolio-form[data-lot] .earnix-portfolio-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .earnix-portfolio-fields[data-has-unit] > .earnix-portfolio-name {
+        grid-column: span 2;
+    }
+}
+
+@container earnix-portfolio (max-width: 550px) {
+    .earnix-portfolio-scroll-hint {
+        display: block;
+    }
+}

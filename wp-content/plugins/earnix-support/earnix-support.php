@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Earnix Support
- * Description: گفت‌وگوی انسانی و تیکت در ارنیکس
- * Version: 1.0.1
+ * Description: گفت‌وگوی انسانی و تیکت در ارنومکس
+ * Version: 1.2.1
  * Requires at least: 6.4
  * Requires PHP: 8.3
  */

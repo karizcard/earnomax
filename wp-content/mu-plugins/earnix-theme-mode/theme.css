@@ -1,0 +1,737 @@
+.elementor-location-header .e-con.ex-header {
+    --earnix-header-solid: #f3fafb;
+    --earnix-header-glass: #f4fbfbd4;
+    --earnix-header-reflection: #ffffff91;
+    --earnix-header-tint: #5fcbb531;
+    --earnix-header-edge: #71acb957;
+    --earnix-header-shadow: #0e294322;
+    background: transparent;
+    border-block-end-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.elementor-location-header .ex-header .ex-header-logo .ex-logo {
+    display: flex;
+    width: fit-content;
+}
+
+.elementor-location-header .ex-header .elementor-element-6c33cb19 .elementor-button:not(:focus-visible) {
+    border-color: transparent;
+}
+
+.elementor-location-header .ex-header-actions {
+    --earnix-header-tab-blue: linear-gradient(145deg, #2864b5, #17427f);
+    --earnix-header-tab-shadow: inset 0 1px 1px #ffffff42, 0 2px 4px #163f7660;
+}
+
+.elementor-location-header .ex-header-actions .earnix-auth-switch,
+.elementor-location-header .ex-header-actions .earnix-header-search-tools:has(> .earnix-theme-toggle) {
+    flex: none;
+    min-block-size: 43px;
+    box-sizing: border-box;
+    padding: 3px;
+    border: 1px solid #e4ecf7;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: inset 2px 3px 6px #173a6620, inset -2px -2px 6px #fff, 0 2px 8px #0f2d6b20;
+}
+
+.elementor-location-header .ex-header-actions .earnix-auth-switch {
+    --earnix-auth-shift: 0%;
+    --earnix-auth-login-ink: #fff;
+    --earnix-auth-register-ink: #244268;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: 142px;
+}
+
+.elementor-location-header .ex-header-actions .earnix-auth-switch::before {
+    position: absolute;
+    z-index: -1;
+    inset-block: 4px;
+    inset-inline-start: 4px;
+    inline-size: calc(50% - 4px);
+    border-radius: inherit;
+    background: var(--earnix-header-tab-blue);
+    box-shadow: var(--earnix-header-tab-shadow);
+    transform: translateX(var(--earnix-auth-shift));
+    transition: transform .18s ease-out;
+    pointer-events: none;
+    content: "";
+}
+
+.elementor-location-header .ex-header-actions .earnix-auth-switch > .elementor-button {
+    display: grid;
+    place-items: center;
+    min-inline-size: 0;
+    padding: 0 4px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    box-shadow: none;
+    font: inherit;
+    font-size: .86rem;
+    font-weight: 750;
+    white-space: nowrap;
+    transition: color .12s ease-out;
+}
+
+.elementor-location-header .ex-header-actions .earnix-auth-switch > .elementor-button:first-child { color: var(--earnix-auth-login-ink); }
+.elementor-location-header .ex-header-actions .earnix-auth-switch > .elementor-button:last-child { color: var(--earnix-auth-register-ink); }
+
+.elementor-location-header .ex-header-actions .earnix-auth-switch:has(> a:last-child:is(:hover, :focus-visible, :active)),
+.elementor-location-header .ex-header-actions .earnix-auth-switch:has(> a:last-child[aria-current="page"]):not(:has(> a:first-child:is(:hover, :focus-visible, :active))) {
+    --earnix-auth-shift: -100%;
+    --earnix-auth-login-ink: #244268;
+    --earnix-auth-register-ink: #fff;
+}
+
+.elementor-location-header .ex-header-actions .earnix-auth-switch > .elementor-button:focus-visible {
+    outline: 2px solid #87b9f4;
+    outline-offset: -2px;
+}
+
+@media (width < 768px) {
+    .elementor-location-header .ex-header-actions .earnix-auth-switch {
+        inline-size: clamp(82px, calc(39vw - 43px), 110px);
+        min-block-size: 38px;
+    }
+
+    .elementor-location-header .ex-header-actions .earnix-auth-switch > .elementor-button {
+        font-size: .82rem;
+    }
+}
+
+@media (width <= 350px) {
+    .elementor-location-header .ex-header-actions .earnix-auth-switch > .elementor-button {
+        padding-inline: 2px;
+        font-size: .75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .elementor-location-header .ex-header-actions .earnix-auth-switch::before,
+    .elementor-location-header .ex-header-actions .earnix-auth-switch > .elementor-button {
+        transition: none;
+    }
+}
+
+@media (min-width: 1025px) {
+    .elementor-location-header .e-con.ex-header {
+        --content-width: 1560px;
+        --column-gap: clamp(8px, calc(5vw - 64px), 20px);
+    }
+}
+
+@media (width < 1320px) {
+    .elementor-location-header .ex-header > .e-con-inner {
+        justify-content: flex-start;
+        column-gap: clamp(7px, 1vw, 12px);
+    }
+
+    .elementor-location-header .ex-header .ex-nav {
+        flex: 0 0 auto;
+        width: auto;
+        order: 0;
+    }
+
+    .elementor-location-header .e-con.ex-header-actions { margin-inline-start: auto; }
+
+    .elementor-location-header .e-con.ex-header .ex-nav .elementor-menu-toggle {
+        background: #223b52;
+        color: #fff;
+    }
+
+    .elementor-location-header .e-con.ex-header .ex-nav .elementor-menu-toggle:is(:hover, :focus-visible) {
+        background: #2c4b65;
+        color: #fff;
+    }
+
+    .elementor-location-header .ex-header .elementor-menu-toggle :is(.elementor-menu-toggle__icon--open, .elementor-menu-toggle__icon--close) {
+        fill: currentColor;
+    }
+}
+
+@media (1024px < width < 1320px) {
+    .elementor-location-header .ex-header .ex-nav .elementor-nav-menu--main {
+        display: none;
+    }
+
+    .elementor-location-header .ex-header .ex-nav .elementor-menu-toggle {
+        display: flex;
+    }
+
+    .elementor-location-header .ex-header .ex-nav .elementor-nav-menu--dropdown {
+        display: block;
+    }
+}
+
+.elementor-location-header .e-con.ex-header:not(.elementor-sticky__spacer)::after {
+    position: absolute;
+    inset-block: 4px;
+    inset-inline: max(clamp(8px, 1.5vw, 24px), calc((100% - 1640px) / 2));
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(110deg, var(--earnix-header-reflection), transparent 52%, var(--earnix-header-tint)), var(--earnix-header-glass);
+    border: 1px solid var(--earnix-header-edge);
+    border-radius: 26px;
+    box-shadow: 0 6px 16px -9px var(--earnix-header-shadow);
+    opacity: 0;
+    transition: opacity .22s ease;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .elementor-location-header .e-con.ex-header:not(.elementor-sticky__spacer)::after {
+        background-color: var(--earnix-header-solid);
+    }
+}
+
+nav:is(.rank-math-breadcrumb, .ep-breadcrumb) {
+    --breadcrumb-text: #29455c;
+    --breadcrumb-accent: #086c62;
+    --breadcrumb-edge: #d3e2e8;
+    --breadcrumb-surface: #f9fcfd;
+    --breadcrumb-current: #e2f2ef;
+    --breadcrumb-chevron: #688397;
+    box-sizing: border-box;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding: 4px;
+    border: 1px solid var(--breadcrumb-edge);
+    border-radius: 12px;
+    background: linear-gradient(115deg, var(--breadcrumb-surface), color-mix(in srgb, var(--breadcrumb-current) 58%, var(--breadcrumb-surface)));
+    color: var(--breadcrumb-text);
+    font-size: .86rem;
+    line-height: 1.65;
+}
+
+nav.rank-math-breadcrumb > p,
+nav.ep-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 4px;
+}
+
+nav.rank-math-breadcrumb > p { margin: 0; }
+
+nav:is(.rank-math-breadcrumb, .ep-breadcrumb) :is(a, .last, [aria-current="page"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 31px;
+    padding: 3px 9px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+nav:is(.rank-math-breadcrumb, .ep-breadcrumb) a {
+    color: var(--breadcrumb-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+nav:is(.rank-math-breadcrumb, .ep-breadcrumb) a:is(:hover, :focus-visible) {
+    background: var(--breadcrumb-current);
+    color: var(--breadcrumb-accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+nav:is(.rank-math-breadcrumb, .ep-breadcrumb) a:focus-visible {
+    outline: 2px solid var(--breadcrumb-accent);
+    outline-offset: 1px;
+}
+
+nav.rank-math-breadcrumb > p > a:first-child::before,
+nav.ep-breadcrumb > a:first-child::before {
+    flex: none;
+    color: var(--breadcrumb-accent);
+    font: 15px/1 dashicons;
+    content: "\f102";
+    content: "\f102" / "";
+}
+
+nav:is(.rank-math-breadcrumb, .ep-breadcrumb) :is(.last, [aria-current="page"]) {
+    background: var(--breadcrumb-current);
+    color: var(--breadcrumb-accent);
+    font-weight: 750;
+}
+
+nav.rank-math-breadcrumb .separator,
+nav.ep-breadcrumb > span[aria-hidden="true"] {
+    display: inline-grid;
+    flex: 0 0 10px;
+    place-items: center;
+    inline-size: 10px;
+    font-size: 0;
+}
+
+nav.rank-math-breadcrumb .separator::after,
+nav.ep-breadcrumb > span[aria-hidden="true"]::after {
+    inline-size: 6px;
+    block-size: 6px;
+    border-block-start: 1.5px solid var(--breadcrumb-chevron);
+    border-inline-end: 1.5px solid var(--breadcrumb-chevron);
+    transform: rotate(45deg);
+    content: "";
+}
+
+nav:is(.rank-math-breadcrumb, .ep-breadcrumb):dir(rtl) :is(.separator, span[aria-hidden="true"])::after {
+    transform: rotate(-45deg);
+}
+
+[data-earnix-theme="dark"] nav:is(.rank-math-breadcrumb, .ep-breadcrumb) {
+    --breadcrumb-text: var(--ex-text-2);
+    --breadcrumb-accent: var(--ex-secondary-text);
+    --breadcrumb-edge: var(--ex-border);
+    --breadcrumb-surface: var(--ex-surface);
+    --breadcrumb-current: #223b47;
+    --breadcrumb-chevron: var(--ex-text-muted);
+}
+
+@media (pointer: coarse) {
+    nav:is(.rank-math-breadcrumb, .ep-breadcrumb) :is(a, .last, [aria-current="page"]) { min-block-size: 41px; }
+}
+
+.ex-header .earnix-theme-toggle {
+    display: grid;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    padding: 0;
+    cursor: pointer;
+}
+
+.ex-header-actions .earnix-theme-toggle {
+    --earnix-header-tab-accent: #e7bc6c;
+}
+
+.ex-header-actions .earnix-notifications-trigger {
+    --earnix-header-tab-accent: #7bdac3;
+}
+
+.elementor-location-header .ex-header .ex-header-actions .ex-header-search .elementor-search-form__toggle {
+    --earnix-header-tab-accent: #9ac5fc;
+    --e-search-form-toggle-color: #fff;
+    border-radius: 999px;
+}
+
+.elementor-location-header .ex-header-actions :is(.earnix-theme-toggle, .earnix-notifications .earnix-notifications-trigger),
+.elementor-location-header .ex-header .ex-header-actions .ex-header-search .elementor-search-form__toggle > :is(.e-font-icon-svg-container, i) {
+    border: 1px solid var(--earnix-header-tab-accent);
+    border-radius: 999px;
+    background: var(--earnix-header-tab-blue);
+    box-shadow: inset 0 0 0 2px #f4f8ff, inset 0 3px 4px #ffffff42, 0 2px 4px #163f7660;
+    color: #fff;
+}
+
+.elementor-location-header .ex-header-actions :is(.earnix-theme-toggle, .earnix-notifications .earnix-notifications-trigger):is(:hover, :focus-visible),
+.elementor-location-header .ex-header .ex-header-actions .ex-header-search .elementor-search-form__toggle:is(:hover, :focus-visible) > :is(.e-font-icon-svg-container, i) {
+    border-color: var(--earnix-header-tab-accent);
+    box-shadow: inset 0 0 0 2px #fff, inset 0 3px 4px #ffffff42, 0 0 6px var(--earnix-header-tab-accent);
+}
+
+.elementor-location-header .ex-header-actions :is(.earnix-theme-toggle, .earnix-notifications .earnix-notifications-trigger, .ex-header-search .elementor-search-form__toggle):focus-visible {
+    outline: 2px solid var(--earnix-header-tab-accent);
+    outline-offset: 3px;
+}
+
+.ex-header-actions .earnix-header-search-tools:has(> .earnix-theme-toggle) {
+    --earnix-tool-width: 39px;
+    --earnix-tool-height: 33px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.ex-header-actions .earnix-header-search-tools > .earnix-theme-toggle {
+    --earnix-tool-fill: linear-gradient(145deg, #ac6d28, #774419);
+    flex: 0 0 var(--earnix-tool-width);
+}
+
+.earnix-header-search-tools .earnix-notifications-trigger {
+    --earnix-tool-fill: linear-gradient(145deg, #1a7d71, #0c584e);
+}
+
+.elementor-location-header .ex-header .ex-header-actions .earnix-header-search-tools:has(> .earnix-theme-toggle) .elementor-search-form__toggle {
+    --earnix-tool-fill: var(--earnix-header-tab-blue);
+    display: block;
+}
+
+.elementor-location-header .ex-header .ex-header-actions .earnix-header-search-tools:has(> .earnix-theme-toggle) :is(
+    .earnix-theme-toggle,
+    .earnix-notifications-trigger,
+    .elementor-search-form__toggle > :is(.e-font-icon-svg-container, i)
+) {
+    inline-size: var(--earnix-tool-width);
+    block-size: var(--earnix-tool-height);
+    border: 0;
+    background: var(--earnix-tool-fill);
+    box-shadow: var(--earnix-header-tab-shadow);
+}
+
+.elementor-location-header .ex-header .ex-header-actions .earnix-header-search-tools :is(
+    .earnix-theme-toggle, .earnix-notifications-trigger, .elementor-search-form__toggle
+):focus-visible {
+    outline: 2px solid #d5e7ff;
+    outline-offset: -2px;
+}
+
+@media (width < 768px) {
+    .elementor-location-header .ex-header-actions .earnix-header-search-tools:has(> .earnix-theme-toggle) {
+        --earnix-tool-width: 34px;
+        --earnix-tool-height: 28px;
+        min-block-size: 38px;
+    }
+}
+
+.elementor-location-header .ex-header-actions .earnix-header-search-tools:has(> .earnix-notifications) {
+    --earnix-tool-width: 41px;
+    --earnix-tool-height: 35px;
+    padding: 4px;
+}
+
+@media (width < 768px) {
+    .elementor-location-header .ex-header-actions .earnix-header-search-tools:has(> .earnix-notifications) {
+        --earnix-tool-width: 35px;
+        --earnix-tool-height: 29px;
+    }
+}
+
+.elementor-location-header .ex-header-actions .earnix-header-search-tools .earnix-notifications-badge {
+    box-shadow: none;
+}
+
+.earnix-theme-toggle svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.earnix-theme-toggle .earnix-theme-toggle__sun,
+.earnix-theme-toggle[aria-pressed="true"] .earnix-theme-toggle__moon { display: none; }
+.earnix-theme-toggle[aria-pressed="true"] .earnix-theme-toggle__sun { display: block; }
+.elementor-sticky__spacer .earnix-theme-toggle { visibility: hidden; }
+
+@media (max-width: 767px) {
+    .elementor-location-header .e-con.ex-header { padding-inline: 12px; }
+    .elementor-location-header .ex-header > .e-con-inner { flex-wrap: nowrap; align-items: center; gap: 7px; }
+    .elementor-location-header .ex-header .ex-logo svg { width: clamp(86px, 27vw, 122px); height: auto; }
+    .elementor-location-header .ex-header .ex-nav .elementor-menu-toggle { width: 36px; height: 36px; }
+    .elementor-location-header .e-con.ex-header-actions { gap: 6px; }
+    .elementor-location-header .ex-header .elementor-element.ex-header-search.elementor-widget-search-form .elementor-search-form__toggle {
+        --e-search-form-toggle-size: 36px;
+    }
+    .elementor-location-header .ex-header-actions .ex-btn-sm .elementor-button { padding-inline: 10px; }
+    .ex-header .earnix-theme-toggle { flex-basis: 36px; width: 36px; height: 36px; }
+}
+
+:root[data-earnix-theme="dark"] {
+    color-scheme: dark;
+    --ex-primary: #235096;
+    --ex-primary-700: #3564ad;
+    --ex-primary-50: #203653;
+    --ex-secondary-text: #7bdac3;
+    --ex-secondary-50: #1c3b3d;
+    --ex-bg: #0e1829;
+    --ex-surface: #152337;
+    --ex-surface-2: #1b2c44;
+    --ex-text: #edf4ff;
+    --ex-text-2: #c5d3e8;
+    --ex-text-muted: #a9bbd3;
+    --ex-border: #2b405d;
+    --ex-border-strong: #526988;
+    --ex-accent-50: #3c3122;
+    --ex-success: #8bdab1;
+    --ex-success-50: #1d3a32;
+    --ex-warning: #f2c277;
+    --ex-warning-50: #3f2e1c;
+    --ex-error: #f4a0a5;
+    --ex-error-50: #422734;
+    --ex-info: #9dc7ff;
+    --ex-info-50: #203656;
+    --ex-shadow: 0 8px 26px -10px #030913a8;
+    --ex-shadow-lg: 0 22px 54px -16px #020711cc;
+    --ex-night-link: #a9ccff;
+}
+
+[data-earnix-theme="dark"] body {
+    --e-global-color-primary: var(--ex-night-link);
+    --e-global-color-secondary: var(--ex-text-2);
+    --e-global-color-text: var(--ex-text-muted);
+    --e-global-color-accent: var(--ex-secondary-text);
+    background: var(--ex-bg);
+    color: var(--ex-text);
+}
+
+[data-earnix-header-scrolled] .elementor-location-header .e-con.ex-header,
+[data-earnix-theme="dark"] .elementor-location-header .e-con.ex-header {
+    --earnix-header-solid: #122335;
+    --earnix-header-glass: #101c30db;
+    --earnix-header-reflection: #759ecb1f;
+    --earnix-header-tint: #3cc5a62b;
+    --earnix-header-edge: #6886a75c;
+    --earnix-header-shadow: #0207118c;
+}
+
+:root:not([data-earnix-theme="dark"])[data-earnix-header-scrolled] .elementor-location-header .ex-header {
+    .ex-logo { color: #edf4ff; }
+    .ex-logo svg tspan { fill: #7bdac3; }
+    .earnix-account-menu > summary > .earnix-account-chevron { color: #edf4ff; }
+
+    .elementor-nav-menu--main > .elementor-nav-menu > li > :is(a.elementor-item, .em-trigger):not(:hover):not(:focus-visible),
+    .elementor-nav-menu--main .em-compact-extra summary:not(:hover):not(:focus-visible) {
+        color: #c5d3e8;
+        fill: currentColor;
+    }
+
+    .elementor-nav-menu--main.em-glass-visible > .elementor-nav-menu > li:is(:hover, :focus-within, .em-panel-open) > :is(a.elementor-item, .em-trigger),
+    .elementor-nav-menu--main.em-glass-visible > .elementor-nav-menu > li.em-compact-extra:is(:hover, :focus-within) summary {
+        color: #153a60;
+        fill: currentColor;
+    }
+
+    .elementor-nav-menu--main > .elementor-nav-menu > li > a .sub-arrow svg {
+        fill: currentColor;
+    }
+}
+
+[data-earnix-theme="dark"] .elementor-location-header .ex-logo { color: var(--ex-text); }
+[data-earnix-theme="dark"] .elementor-location-header .ex-logo svg tspan { fill: var(--ex-secondary-text); }
+
+[data-earnix-theme="dark"] .elementor-location-header .ex-nav :is(.elementor-item, .elementor-sub-item, .elementor-menu-toggle, .em-compact-extra summary) {
+    color: var(--ex-text-2);
+}
+
+[data-earnix-theme="dark"] .elementor-location-header .ex-nav :is(.elementor-item-active, .elementor-item:hover, .elementor-sub-item:hover, .elementor-menu-toggle:hover) {
+    color: var(--ex-secondary-text);
+}
+
+[data-earnix-theme="dark"] .elementor-location-header .ex-nav .sub-arrow svg {
+    fill: #fff;
+}
+
+[data-earnix-theme="dark"] .elementor-location-header .ex-nav :is(.em-trigger .dashicons, .em-compact-extra summary > [aria-hidden="true"]) { color: #fff; }
+
+[data-earnix-theme="dark"] .elementor-location-header .ex-nav .elementor-nav-menu--main li:hover > a > .sub-arrow svg {
+    fill: var(--ex-secondary-text);
+}
+
+[data-earnix-theme="dark"] .elementor-location-header .ex-nav .elementor-nav-menu--main li:hover > .em-trigger .dashicons,
+[data-earnix-theme="dark"] .elementor-location-header .ex-nav .elementor-nav-menu--main .em-compact-extra summary:hover > [aria-hidden="true"] {
+    color: var(--ex-secondary-text);
+}
+
+[data-earnix-theme="dark"] .elementor-location-header .ex-nav :is(.em-trigger, .earnix-mega-added .dashicons) { color: var(--ex-secondary-text); }
+
+/* On the homepage the header starts as part of the hero and then gets its own surface. */
+.home .elementor-location-header .e-con.ex-header:not(.elementor-sticky__spacer) {
+    background: linear-gradient(90deg, #0d1d39, #0c1c37 12%, #102747 37%, #0b2338 50%, #0b2d3a 75%, #0a2735);
+    border-block-end-color: transparent;
+}
+
+.home:has(.ex-hero > .earnix-hero-effects) .elementor-location-header .e-con.ex-header:not(.elementor-sticky__spacer) {
+    background: transparent;
+}
+
+.home .ex-hero:has(> .earnix-hero-effects) {
+    overflow: visible;
+}
+
+.home .ex-hero > .earnix-hero-effects {
+    --earnix-hero-header-overlap: 100px;
+    inset-block-start: calc(-1 * var(--earnix-hero-header-overlap));
+    /* Paint behind the header while keeping the effects' padding box in place. */
+    border-block-start: var(--earnix-hero-header-overlap) solid transparent;
+    background-origin: border-box;
+}
+
+[data-earnix-header-scrolled] .elementor-location-header .e-con.ex-header:not(.elementor-sticky__spacer) {
+    background: transparent;
+}
+
+[data-earnix-header-scrolled] .elementor-location-header .e-con.ex-header:not(.elementor-sticky__spacer)::after {
+    opacity: 1;
+}
+
+.home .elementor-location-header .ex-header .ex-logo {
+    transition: color .22s ease;
+}
+
+.home .elementor-location-header .ex-header .ex-logo svg {
+    transform-origin: right center;
+    transition: transform .22s ease;
+}
+
+.home .elementor-location-header .ex-header .ex-logo .earnix-home-wordmark {
+    --earnix-wordmark-height: clamp(26px, 8.5vw, 36px);
+    --earnix-wordmark-compact-scale: .86;
+    width: auto;
+    height: var(--earnix-wordmark-height);
+    font-family: Vazirmatn, Tahoma, sans-serif;
+}
+
+@media (min-width: 768px) {
+    .home .elementor-location-header .ex-header .ex-logo .earnix-home-wordmark {
+        --earnix-wordmark-height: 41px;
+        --earnix-wordmark-compact-scale: .76;
+    }
+}
+
+@media (min-width: 1700px) {
+    .home .elementor-location-header .ex-header .ex-logo .earnix-home-wordmark {
+        --earnix-wordmark-height: clamp(48px, calc(11vw - 142px), 70px);
+        --earnix-wordmark-compact-scale: .68;
+    }
+
+    .home .ex-hero > .earnix-hero-effects {
+        --earnix-hero-header-overlap: 132px;
+    }
+}
+
+.home .earnix-home-wordmark :is(.earnix-wordmark-tile, .earnix-wordmark-glyph, .earnix-wordmark-dot) {
+    transition: fill .22s ease;
+}
+
+:root:not([data-earnix-header-scrolled]) .home .earnix-home-wordmark .earnix-wordmark-tile {
+    fill: #fff;
+}
+
+:root:not([data-earnix-header-scrolled]) .home .earnix-home-wordmark :is(.earnix-wordmark-glyph, .earnix-wordmark-dot) {
+    fill: #11263d;
+}
+
+.home .elementor-location-header .ex-header .ex-logo tspan {
+    transition: fill .22s ease;
+}
+
+[data-earnix-header-scrolled] .home .elementor-location-header .ex-header .ex-logo svg {
+    transform: scale(var(--earnix-wordmark-compact-scale, .86));
+}
+
+:root:not([data-earnix-header-scrolled]) .home .elementor-location-header .ex-header .ex-logo {
+    color: #fff;
+}
+
+:root:not([data-earnix-header-scrolled]) .home .elementor-location-header .ex-header .ex-logo tspan {
+    fill: #8debd3;
+}
+
+:root:not([data-earnix-header-scrolled]) .home .elementor-location-header .ex-header
+    .elementor-nav-menu--main > .elementor-nav-menu > li > :is(a.elementor-item, .em-trigger):not(:hover):not(:focus-visible),
+:root:not([data-earnix-header-scrolled]) .home .elementor-location-header .ex-header
+    .elementor-nav-menu--main .em-compact-extra summary {
+    color: #f0f7ff;
+    fill: currentColor;
+}
+
+:root:not([data-earnix-header-scrolled]) .home .elementor-location-header .ex-header
+    .elementor-nav-menu--main > .elementor-nav-menu > li > a .sub-arrow svg {
+    fill: currentColor;
+}
+
+/* The glass highlight stays on the parent while the pointer is inside its panel. */
+:root:not([data-earnix-theme="dark"]):not([data-earnix-header-scrolled]) .home .elementor-location-header .ex-header
+    .elementor-nav-menu--main > .elementor-nav-menu > li.em-enhanced.em-panel-open > :is(a.elementor-item, .em-trigger),
+:root:not([data-earnix-theme="dark"]):not([data-earnix-header-scrolled]) .home .elementor-location-header .ex-header
+    .elementor-nav-menu--main.em-glass-visible > .elementor-nav-menu > li.em-about-menu:is(:hover, :focus-within) > a.elementor-item {
+    color: #153a60;
+    fill: currentColor;
+}
+
+:root:not([data-earnix-theme="dark"]):not([data-earnix-header-scrolled]) .home .elementor-location-header .ex-header
+    .earnix-account-menu > summary > .earnix-account-chevron {
+    color: #f0f7ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .elementor-location-header .e-con.ex-header:not(.elementor-sticky__spacer)::after,
+    .home .elementor-location-header .ex-header .ex-logo,
+    .home .elementor-location-header .ex-header .ex-logo :is(svg, tspan),
+    .home .earnix-home-wordmark :is(.earnix-wordmark-tile, .earnix-wordmark-glyph, .earnix-wordmark-dot) {
+        transition: none;
+    }
+}
+
+[data-earnix-theme="dark"] :is(.ex-link, .ex-tile__go, .ex-card__icon--navy, .ex-badge--brand),
+[data-earnix-theme="dark"] body .ex-btn-outline .elementor-button,
+[data-earnix-theme="dark"] .ex-btn--outline {
+    color: var(--ex-night-link);
+}
+
+[data-earnix-theme="dark"] :is(.ex-demo-note, .ex-badge--demo, .ex-badge--warning, .ex-card__icon--gold) { color: var(--ex-warning); }
+[data-earnix-theme="dark"] .ex-table tbody tr:hover td { background: var(--ex-surface-2); }
+[data-earnix-theme="dark"] .ex-principles > li > div > span { color: var(--ex-text-muted); }
+
+[data-earnix-theme="dark"] .ex-search-widget .elementor-search-form__input {
+    background-color: var(--ex-surface-2);
+    color: var(--ex-text);
+}
+
+[data-earnix-theme="dark"] .ex-search-widget .elementor-search-form__input::placeholder { color: var(--ex-text-muted); }
+
+[data-earnix-theme="dark"] .em-panel {
+    --em-ink: var(--ex-text);
+    --em-muted: var(--ex-text-muted);
+    --em-tint: var(--ex-secondary-text);
+    --em-line: var(--ex-border);
+}
+
+[data-earnix-theme="dark"] :is(.em-panel, .em-panel .em-close, .em-compact-links) {
+    background: var(--ex-surface);
+    border-color: var(--ex-border);
+}
+
+[data-earnix-theme="dark"] :is(.em-head, .em-rail, .em-featured .em-link, .em-panel .em-tab:is([aria-pressed="true"], :hover, :focus), .em-panel .em-link:hover) {
+    background: var(--ex-surface-2);
+    border-color: var(--ex-border);
+}
+
+[data-earnix-theme="dark"] .em-icon { background: var(--ex-secondary-50); }
+
+[data-earnix-theme="dark"] .earnix-support .earnix-support__panel {
+    background: var(--ex-bg);
+    border-color: var(--ex-border-strong);
+    color: var(--ex-text);
+}
+
+[data-earnix-theme="dark"] .earnix-support :is(.earnix-support__message, .earnix-support__form, .earnix-support__compose input) {
+    background: var(--ex-surface);
+    border-color: var(--ex-border);
+    color: var(--ex-text);
+}
+
+[data-earnix-theme="dark"] .earnix-support :is(.earnix-support__message--visitor, .earnix-support__contact) {
+    background: var(--ex-secondary-50);
+    border-color: #427c75;
+    color: var(--ex-text);
+}
+
+[data-earnix-theme="dark"] .earnix-support .earnix-support__status { color: var(--ex-text-muted); }
+
+[data-earnix-theme="dark"] .earnix-support .earnix-support__emoji {
+    background: var(--ex-bg);
+    border-color: var(--ex-border);
+}
+
+[data-earnix-theme="dark"] .earnix-support .earnix-support__emoji-label { color: var(--ex-text-2); }
+
+[data-earnix-theme="dark"] .earnix-support .earnix-support__emoji button:is(:hover, :focus-visible) {
+    background: var(--ex-surface-2);
+}
+
+body a:any-link {
+    text-decoration: none !important;
+}

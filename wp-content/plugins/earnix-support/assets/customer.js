@@ -32,7 +32,7 @@
     const labels = ui.config.statuses;
     const type = ticket => ticket.channel === 'live' ? 'گفتگوی زنده' : 'تیکت';
     function tracking(ticket) {
-        return ticket.number + ' · ' + type(ticket) + ' · ' + labels[ticket.status];
+        return [ticket.number, type(ticket), ticket.topic, labels[ticket.status]].filter(Boolean).join(' · ');
     }
 
     function field(form, name) {
@@ -76,12 +76,15 @@
         const profile = template.cloneNode(true);
         profile.classList.add('es-bridge');
         form.after(profile);
+        const login = document.querySelector('[data-es-widget] [data-login]').cloneNode(true);
+        login.classList.add('es-bridge');
+        toolbar.after(login);
         const feedback = ui.button('مشکلم حل نشد', {class: 'es-feedback', hidden: ''});
         form.before(feedback);
         const hosted = form.querySelector('[data-chatics-hosted]');
         if (hosted) hosted.hidden = true;
         return {host: content.closest('#chatics-frame-wrapper'), start, listButton, fresh, older, number, feedback,
-            listPanel, list, pagination, previous, next, pageLabel, profile, form,
+            listPanel, list, pagination, previous, next, pageLabel, profile, form, login,
             messages: content.querySelector('[data-chatics-messages]'), status: form.querySelector('[data-chatics-status]'),
             native: true, live: () => !content.hidden && !content.closest('#chatics-frame-wrapper')?.inert};
     }
@@ -91,7 +94,7 @@
         const fresh = ui.button('گفتگوی تازه', {hidden: ''});
         get('[data-start]').after(fresh);
         return {host: panel, start: get('[data-start]'), listButton: get('[data-list-button]'), fresh,
-            number: get('[data-number]'), older: get('[data-older]'), profile: get('[data-profile]'),
+            number: get('[data-number]'), older: get('[data-older]'), profile: get('[data-profile]'), login: get('[data-login]'),
             messages: get('[data-messages]'), form: get('[data-compose]'), thread: get('[data-thread]'),
             list: get('[data-list]'), listPanel: get('[data-list-panel]'), status: get('[data-status]'),
             pagination: get('[data-list-pages]'), previous: get('[data-prev]'), next: get('[data-next]'), pageLabel: get('[data-page]'),
@@ -99,17 +102,44 @@
     }
 
     function attach(parts) {
-        const {native, messages, form, profile, status, start, list, listPanel} = parts;
+        const {native, messages, form, profile, login, status, start, list, listPanel} = parts;
         const input = field(form, 'message');
         const upload = field(form, 'files') || form.querySelector('[data-chatics-files]');
+        const existing = ui.button('مشاهدهٔ تیکت موجود');
+        const conflictActions = ui.node('div', undefined, 'es-conflict-actions' + (native ? ' es-bridge' : ''));
+        conflictActions.hidden = true;
+        conflictActions.append(existing);
+        profile.before(conflictActions);
         let ticket, entries = [], before, revision = -1, lastAnswer, page = 1, busy = false, opened = false, turn = 0;
-        let latestPoll = 0;
+        let latestPoll = 0, member = false;
+        form.hidden = start.hidden = true;
+        if (parts.listButton) parts.listButton.hidden = true;
 
-        const visibleStatus = (message, error) => {
+        const visibleStatus = (message, error, loading = false) => {
+            conflictActions.hidden = true;
+            status.toggleAttribute('data-loading', loading);
             ui.status(status, message, error);
-            if (native && form.hidden && message) ui.status(parts.externalStatus, message, error);
-            else ui.status(parts.externalStatus);
+            if (parts.externalStatus) {
+                const showOutsideForm = form.hidden && !!message;
+                parts.externalStatus.toggleAttribute('data-loading', showOutsideForm && loading);
+                ui.status(parts.externalStatus, showOutsideForm ? message : '', error);
+            }
         };
+
+        function applyProfileAvatar(current) {
+            if (!native) return;
+            messages.removeAttribute('data-es-profile-avatar');
+            messages.style.removeProperty('--es-profile-avatar');
+            if (!current?.avatarUrl) return;
+
+            const image = new Image();
+            image.addEventListener('load', () => {
+                if (session !== current) return;
+                messages.style.setProperty('--es-profile-avatar', `url(${JSON.stringify(image.src)})`);
+                messages.setAttribute('data-es-profile-avatar', '');
+            }, {once: true});
+            image.src = current.avatarUrl;
+        }
 
         function download(entry) {
             boot().then(current => ui.download('customer', {
@@ -128,15 +158,15 @@
             if (parts.thread) parts.thread.hidden = false;
             parts.number.textContent = ticket.number ? tracking(ticket) : '';
             parts.number.dir = 'auto';
-            start.hidden = ticket.status !== 'ai' || ticket.waitingForHandoff;
-            parts.fresh.hidden = ticket.status === 'ai';
+            start.hidden = !member || ticket.status !== 'ai' || ticket.waitingForHandoff;
+            parts.fresh.hidden = !member || ticket.status === 'ai';
             parts.older.hidden = !before;
-            profile.hidden = !ticket.needsProfile;
-            form.hidden = ticket.waitingForHandoff || ticket.status === 'closed' || (!native && ticket.status === 'ai');
+            profile.hidden = !member || !ticket.waitingForHandoff;
+            form.hidden = !member || ticket.waitingForHandoff || ticket.status === 'closed' || (!native && ticket.status === 'ai');
             if (parts.feedback) {
                 lastAnswer = [...entries].reverse().find(entry => entry.sender === 'ai' && !entry.unsuccessful);
                 const lastAi = [...entries].reverse().find(entry => entry.sender === 'ai');
-                parts.feedback.hidden = ticket.status !== 'ai' || ticket.waitingForHandoff || lastAnswer?.id !== lastAi?.id || !lastAnswer;
+                parts.feedback.hidden = !member || ticket.status !== 'ai' || ticket.waitingForHandoff || lastAnswer?.id !== lastAi?.id || !lastAnswer;
             }
         }
 
@@ -178,34 +208,58 @@
         async function select(id) {
             const run = ++turn;
             busy = false;
+            visibleStatus('در حال دریافت گفتگو…', false, true);
             try {
                 const data = await call('thread', {ticket: id});
                 if (run !== turn) return;
                 if (native) listPanel.hidden = true;
                 accept(data, {force: true});
+                visibleStatus('');
             } catch (error) { if (run === turn) visibleStatus(error.message, true); }
         }
 
         async function ensureOpen() {
             if (opened) return;
             opened = true;
+            visibleStatus('در حال بررسی حساب…', false, true);
             try {
                 const current = await boot();
-                if (!ticket && !busy && current.active && (native || current.active.ticket.status !== 'ai')) {
+                member = current.member === true;
+                applyProfileAvatar(current);
+                login.hidden = member;
+                start.hidden = !member;
+                form.hidden = !member || !native;
+                if (parts.listButton) parts.listButton.hidden = !current.history;
+                visibleStatus('');
+                if (!ticket && !busy && current.active
+                        && (native || current.active.ticket.status !== 'ai' || current.active.ticket.waitingForHandoff)) {
                     accept(current.active, {force: true});
                 }
-                if (!native && parts.host.closest('[data-es-account]')) await listPage();
-            } catch (error) { visibleStatus(error.message, true); }
+                if (current.history && !native && parts.host.closest('[data-es-account]')) {
+                    const requested = Number(new URLSearchParams(location.search).get('ticket'));
+                    if (Number.isSafeInteger(requested) && requested > 0) await select(requested);
+                    else await listPage();
+                }
+            } catch (error) {
+                opened = false;
+                login.hidden = false;
+                visibleStatus(error.message, true);
+            }
         }
 
         async function write(op, fields = {}, files = [], interrupt = false) {
-            if (busy && !interrupt) return false;
+            if (!member || (busy && !interrupt)) return false;
             const run = ++turn;
             busy = true;
             const origin = ticket?.id || 0;
             if (!opened) opened = true;
             const withHistory = native && !origin && original.length ? {history: original} : {};
-            visibleStatus(op === 'send' ? 'در حال ارسال پیام…' : 'در حال ثبت درخواست…');
+            let message = 'در حال ثبت درخواست…';
+            if (op === 'send') {
+                const waitingForReply = native && (!ticket || ticket.status === 'ai');
+                message = waitingForReply ? 'در حال ارسال پیام و دریافت پاسخ…' : 'در حال ارسال پیام…';
+            }
+            visibleStatus(message, false, true);
             try {
                 const data = await call(op, {ticket: origin, ...withHistory, ...fields}, files);
                 if (run !== turn) return false;
@@ -216,7 +270,14 @@
             } catch (error) {
                 if (run === turn) {
                     if (error.status === 404 && origin) unavailable(origin);
-                    else visibleStatus(error.message, true);
+                    else if (error.status === 401) await refreshAccess();
+                    else {
+                        visibleStatus(error.message, true);
+                        if (error.existingTicket) {
+                            existing.dataset.ticket = error.existingTicket;
+                            conflictActions.hidden = false;
+                        }
+                    }
                 }
                 return false;
             } finally {
@@ -227,7 +288,7 @@
         async function submit(event) {
             event.preventDefault();
             if (native) event.stopImmediatePropagation();
-            if (busy) return;
+            if (!member || busy) return;
             const text = input.value.trim();
             const files = Array.from(upload?.files || []);
             if (!text && !files.length) return;
@@ -246,10 +307,11 @@
         }, true);
         else form.addEventListener('submit', submit);
         start.addEventListener('click', () => write('handoff', {}, [], true));
+        existing.addEventListener('click', () => select(Number(existing.dataset.ticket)));
         profile.addEventListener('submit', async event => {
             event.preventDefault();
             const formData = Object.fromEntries(new FormData(profile));
-            if (await write('handoff', {...formData, complete: true}, [], true)) {
+            if (await write('handoff', {...formData, complete: true})) {
                 profile.reset();
                 if (!native) listPage(page);
             }
@@ -264,14 +326,26 @@
             entries = [];
             messages.replaceChildren();
             parts.number.textContent = '';
-            form.hidden = !native;
+            form.hidden = !member || !native;
             if (parts.thread) parts.thread.hidden = true;
             profile.hidden = true;
-            start.hidden = false;
+            profile.reset();
+            start.hidden = !member;
             parts.fresh.hidden = true;
             parts.older.hidden = true;
             if (parts.feedback) parts.feedback.hidden = true;
             visibleStatus('');
+        }
+
+        async function refreshAccess() {
+            member = false;
+            session = null;
+            applyProfileAvatar(null);
+            opened = false;
+            listPanel.hidden = true;
+            if (parts.listButton) parts.listButton.hidden = true;
+            resetThread();
+            await ensureOpen();
         }
 
         function unavailable(id) {
@@ -313,6 +387,7 @@
                 if (run === turn && ticket?.id === id) accept(result);
             } catch (error) {
                 if (run === turn && error.status === 404) unavailable(id);
+                if (run === turn && (error.status === 401 || error.status === 403)) await refreshAccess();
             }
         }, 4000);
         window.addEventListener('pagehide', event => { if (!event.persisted) clearInterval(timer); }, {once: true});
@@ -330,9 +405,13 @@
         parts.externalStatus.hidden = true;
         parts.profile.before(parts.externalStatus);
         const open = attach(parts);
-        document.querySelector('#chatics-toggle')?.addEventListener('click', open);
-        document.querySelector('[data-chatics-welcome-open]')?.addEventListener('click', open);
-        if (parts.live()) open();
+        const syncPanel = () => {
+            if (parts.live()) open();
+        };
+        // Chatics also restores the open panel from session storage without a click.
+        const observer = new MutationObserver(syncPanel);
+        observer.observe(parts.host, {attributes: true, attributeFilter: ['inert']});
+        syncPanel();
     } else if (widget && launcher) {
         const open = attach(standalone(widget));
         launcher.hidden = false;

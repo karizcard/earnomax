@@ -1,0 +1,356 @@
+.ex-auth.e-con {
+    --auth-main: #eff5f7;
+    --auth-glow: #d7ece9;
+    --auth-card: #fff;
+    --auth-text: #102538;
+    --auth-muted: #4f6679;
+    --auth-line: #d8e4eb;
+    --auth-field: #f7fafb;
+    --auth-switch: #edf4f6;
+    --auth-link: #086756;
+    --auth-ring: #268976;
+    --auth-shadow: 0 20px 55px #15344914, 0 3px 10px #15344908;
+    --gap: 0px;
+    gap: 0;
+    background: var(--auth-main);
+}
+
+[data-earnix-theme="dark"] .ex-auth.e-con {
+    --auth-main: #101c2b;
+    --auth-glow: #153b40;
+    --auth-card: #172739;
+    --auth-text: #edf5fa;
+    --auth-muted: #b4c7d7;
+    --auth-line: #375064;
+    --auth-field: #1b3045;
+    --auth-switch: #122235;
+    --auth-link: #86e4cf;
+    --auth-ring: #61c9b4;
+    --auth-shadow: 0 20px 55px #060d1680;
+    color-scheme: dark;
+}
+
+.ex-auth .e-con.ex-auth__main {
+    background: radial-gradient(ellipse at 15% 8%, var(--auth-glow), transparent 52%), var(--auth-main);
+}
+
+.ex-auth .e-con.ex-auth__aside {
+    background-color: #0b1b35;
+    background-image:
+        radial-gradient(ellipse at 86% 12%, #135657bb, transparent 60%),
+        radial-gradient(ellipse at 10% 100%, #244770aa, transparent 58%),
+        linear-gradient(#c0d8ff0a 1px, transparent 1px),
+        linear-gradient(90deg, #c0d8ff0a 1px, transparent 1px);
+    background-size: auto, auto, 36px 36px, 36px 36px;
+}
+
+.ex-auth .ex-auth-brand .ex-auth-back { justify-self: end; }
+
+.ex-auth .elementor-widget.ex-auth-card-w,
+.ex-auth .elementor-widget.ex-auth-mobilebar-w {
+    --container-widget-width: min(100%, 480px);
+    width: min(100%, 480px);
+    max-width: 100%;
+}
+
+.ex-auth .elementor-widget.ex-auth-card-w:has(.ex-auth-card--wide) {
+    --container-widget-width: min(100%, 640px);
+    width: min(100%, 640px);
+}
+
+.ex-auth .ex-auth-card {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid var(--auth-line);
+    border-radius: 26px;
+    background: var(--auth-card);
+    color: var(--auth-text);
+    box-shadow: var(--auth-shadow);
+}
+
+.ex-auth .ex-auth-card::before {
+    position: absolute;
+    inset: 0 22px auto;
+    height: 3px;
+    border-radius: 0 0 8px 8px;
+    background: linear-gradient(90deg, transparent, #239784 25%, #48c1a8 70%, transparent);
+    content: '';
+}
+
+.ex-auth .ex-auth-card h1 {
+    margin-block-end: 12px;
+    color: var(--auth-text);
+}
+
+.ex-auth .ex-auth-card :is(.ex-auth-sub, .ex-auth-alt, .ex-help, .ex-auth-secure) {
+    color: var(--auth-muted);
+}
+
+.ex-auth .ex-auth-card .ex-auth-sub { margin-block-end: 18px; }
+.ex-auth .ex-auth-card .ex-label { color: var(--auth-text); }
+.ex-auth .ex-auth-card .ex-link { color: var(--auth-link); }
+.ex-auth .ex-auth-card .ex-link:hover { text-decoration: underline; }
+
+.earnix-login-methods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin-block: 16px 22px;
+    padding: 4px;
+    border: 1px solid var(--auth-line);
+    border-radius: 13px;
+    background: var(--auth-switch);
+}
+
+.earnix-login-methods a {
+    display: grid;
+    place-items: center;
+    min-height: 42px;
+    padding: 5px 6px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: var(--auth-muted);
+    font-size: .875rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.earnix-login-methods a:hover { color: var(--auth-link); }
+
+.earnix-login-methods a[aria-current="page"] {
+    border-color: var(--auth-line);
+    background: var(--auth-card);
+    color: var(--auth-link);
+    box-shadow: 0 2px 5px #122c4a12;
+}
+
+.earnix-login-methods a:first-child[aria-current="page"] {
+    position: relative;
+    isolation: isolate;
+}
+
+.earnix-login-methods a:first-child[aria-current="page"]::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(270deg, #24b49a1f, #24b49a40);
+}
+
+.earnix-login-methods .earnix-otp-spray { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .earnix-login-methods a:first-child[aria-current="page"] {
+        overflow: hidden;
+    }
+
+    .earnix-login-methods a:first-child[aria-current="page"]::before {
+        animation: earnix-otp-tab-fill 3s ease-in-out infinite;
+    }
+
+    .earnix-login-methods .earnix-otp-spray {
+        display: block;
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        pointer-events: none;
+        animation:
+            earnix-otp-spray-edge 3s ease-in-out infinite,
+            earnix-otp-spray-visibility 3s linear infinite;
+    }
+
+    .earnix-otp-spray::before {
+        content: '';
+        position: absolute;
+        inset: 4% 0 4% auto;
+        width: 1px;
+        background: linear-gradient(transparent, #77e7ce, transparent);
+        box-shadow: 0 0 5px #5cdbc0a0;
+    }
+
+    .earnix-otp-spray > span {
+        --rise: -9px;
+        --drift: 25px;
+        --size: 3px;
+        position: absolute;
+        top: calc(4% + var(--i) * 92% / 33);
+        right: 0;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background: #71e1c8;
+        box-shadow: 0 0 3px #71e1c880;
+        animation: earnix-otp-bubble .8s linear infinite;
+        animation-delay: calc(var(--i) * -23ms);
+    }
+
+    .earnix-otp-spray > span:nth-child(even) { top: calc(96% - (var(--i) - 1) * 92% / 33); }
+    .earnix-otp-spray > span:nth-child(5n + 1) { --rise: -18px; --drift: 33px; --size: 2px; }
+    .earnix-otp-spray > span:nth-child(5n + 2) { --rise: 13px; --drift: 29px; }
+    .earnix-otp-spray > span:nth-child(5n + 3) { --rise: -4px; --drift: 39px; --size: 2px; }
+    .earnix-otp-spray > span:nth-child(5n + 4) { --rise: 18px; --drift: 22px; --size: 2px; }
+}
+
+@keyframes earnix-otp-tab-fill {
+    0% { clip-path: inset(0 0 0 100%); }
+    45% { clip-path: inset(0); }
+    100% { clip-path: inset(0 100% 0 0); }
+}
+
+@keyframes earnix-otp-spray-edge {
+    0%, 45% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+@keyframes earnix-otp-spray-visibility {
+    0%, 45%, 100% { opacity: 0; }
+    52.7%, 90.1% { opacity: 1; }
+}
+
+@keyframes earnix-otp-bubble {
+    0% { transform: translate(0, -50%) scale(.25); opacity: 0; }
+    16% { opacity: .9; }
+    100% { transform: translate(var(--drift), var(--rise)) scale(1.15); opacity: 0; }
+}
+
+#earnix-password-form :is(.login-username, .login-password) {
+    display: grid;
+    gap: 7px;
+    margin-block: 0 16px;
+    text-align: start;
+}
+
+#earnix-password-form label { font-weight: 650; }
+#earnix-password-form .login-submit { margin: 18px 0 0; }
+#earnix-password-form .input {
+    padding: 10px 13px;
+    font: inherit;
+}
+
+.ex-auth .ex-auth-card :is(#earnix-login-username, #earnix-login-password, #reg-username) {
+    direction: ltr;
+    text-align: left;
+    text-indent: 0;
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+
+.ex-auth .ex-auth-card :is(.ex-input, #earnix-password-form .input) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 50px;
+    border-radius: 12px;
+    background-color: var(--auth-field);
+    color: var(--auth-text);
+}
+
+.ex-auth .ex-auth-card :is(.ex-input, #earnix-password-form .input):not([aria-invalid="true"]) {
+    border: 1px solid var(--auth-line);
+}
+
+.ex-auth .ex-auth-card :is(a, button, input):focus-visible {
+    outline: 2px solid var(--auth-ring);
+    outline-offset: 2px;
+}
+
+.ex-auth .ex-auth-card .ex-pw-toggle[hidden] { display: none; }
+
+.ex-auth .ex-auth-card .ex-pw-toggle {
+    background: transparent;
+    color: var(--auth-muted);
+}
+
+.ex-auth .ex-auth-card .ex-pw-toggle:is(:hover, :focus, :active, [aria-pressed="true"]) {
+    background: var(--auth-switch);
+    color: var(--auth-link);
+}
+
+[data-earnix-theme="dark"] #earnix-registration .ex-notice--error,
+[data-earnix-theme="dark"] #earnix-registration .ex-error-msg,
+[data-earnix-theme="dark"] #earnix-password-form .ex-error-msg {
+    color: #ffbfc6;
+}
+
+.ex-auth .ex-auth-card :is(.ex-btn--primary, #earnix-login-submit) {
+    width: 100%;
+    min-height: 50px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #075c52, #0b7c66);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 750;
+    box-shadow: 0 7px 16px #0877612b;
+    cursor: pointer;
+}
+
+.ex-auth .ex-auth-card :is(.ex-btn--primary, #earnix-login-submit):hover:not(:disabled) {
+    background: linear-gradient(110deg, #064b44, #086854);
+}
+
+.ex-auth .ex-auth-card .ex-btn--primary:disabled { box-shadow: none; cursor: not-allowed; }
+
+.ex-auth .ex-auth-card .ex-auth-alt {
+    margin: 22px 0 0;
+    padding-block-start: 17px;
+    border-block-start: 1px solid var(--auth-line);
+    font-size: .875rem;
+}
+
+.ex-auth .ex-auth-card[data-recovery-seconds] .ex-auth-alt .ex-form {
+    margin-block-start: 14px;
+    text-align: start;
+}
+
+.earnix-login-recovery { margin: 14px 0 0; text-align: center; font-size: .875rem; }
+
+.ex-auth .ex-auth-card .ex-notice--warning {
+    margin-block-end: 16px;
+    padding: 9px 11px;
+    font-size: .8125rem;
+    line-height: 1.8;
+}
+
+#earnix-otp-form .ex-btn--primary { margin-block-start: 8px; }
+#earnix-otp-form #earnix-edit-phone {
+    display: block;
+    margin: 12px auto 0;
+    padding: 4px 8px;
+    border: 0;
+    background: transparent;
+}
+#earnix-otp-error:empty { display: none; }
+
+@media (max-width: 1024px) {
+    .ex-auth:has(.ex-auth-mobilebar) .ex-auth__aside { display: none; }
+
+    .ex-auth:not(:has(.ex-auth-mobilebar)) .e-con.ex-auth__aside {
+        --padding-top: 12px;
+        --padding-bottom: 12px;
+        --padding-left: 18px;
+        --padding-right: 18px;
+    }
+
+    .ex-auth:not(:has(.ex-auth-mobilebar)) .ex-auth-brand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 0;
+    }
+
+    .ex-auth:not(:has(.ex-auth-mobilebar)) .ex-auth-brand > div:not(:first-child) { display: none; }
+    .ex-auth:not(:has(.ex-auth-mobilebar)) .ex-auth-brand .ex-logo svg { height: 34px; }
+}
+
+@media (max-width: 520px) {
+    .ex-auth .ex-auth-card { border-radius: 20px; }
+    .ex-auth .ex-auth-card::before { inset-inline: 16px; }
+    .earnix-login-methods { margin-block-end: 18px; }
+}

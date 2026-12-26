@@ -1,0 +1,21 @@
+{
+  "title": "پراپ نمونه",
+  "status": "draft",
+  "categories": [24],
+  "featured_media": 0,
+  "meta": {
+    "en_name": "Example Funding",
+    "rating": 3.9,
+    "reviews_count": 47,
+    "founded_year": 2024,
+    "max_drawdown": 12,
+    "eval_steps": "دومرحله‌ای",
+    "is_popular": true,
+    "serves_iran": true,
+    "persian_support": false,
+    "website_url": "https://example.com/",
+    "logo_url": "https://example.com/logo.png",
+    "featured_order": 1,
+    "is_sponsored": true
+  }
+}

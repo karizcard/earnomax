@@ -11,6 +11,11 @@ final class Earnix_Account {
     private const LOGIN_WIDGET = '6c33cb19';
     private const REGISTER_WIDGET = '468c5c28';
     private const ROUTE = 'earnix_account';
+    public const FINANCIAL_PLANNING = 'financial-planning';
+    public const ASSESSMENT_HISTORY = 'assessment-history';
+    public const GOALS = 'goal-tracker';
+    public const PORTFOLIO = 'portfolio';
+    public const DAILY_SIGNAL = 'daily-signal';
 
     public static function url(string $screen = 'panel'): string {
         return add_query_arg(self::ROUTE, $screen, home_url('/'));
@@ -18,11 +23,39 @@ final class Earnix_Account {
 
     private static function screen(): string {
         $screen = $_GET[self::ROUTE] ?? '';
-        $screens = ['panel', 'settings'];
+        $screens = ['panel', 'settings', self::FINANCIAL_PLANNING, self::ASSESSMENT_HISTORY, self::GOALS, self::PORTFOLIO, self::DAILY_SIGNAL];
         if (class_exists(\Earnix\Support\Ui::class)) {
             $screens[] = 'support';
         }
         return in_array($screen, $screens, true) ? $screen : '';
+    }
+
+    public static function add_planning_button(string $content): string {
+        if (!is_front_page() || isset($_GET['elementor-preview'])
+            || !str_contains($content, 'data-id="5952c67a"')
+            || str_contains($content, 'earnix-hero-planning')) {
+            return $content;
+        }
+
+        ob_start();
+        ?>
+        <div class="elementor-element elementor-widget elementor-widget-button ex-btn-ghost-light earnix-hero-planning">
+            <a class="elementor-button elementor-button-link elementor-size-md" href="<?php echo esc_url(self::url(self::FINANCIAL_PLANNING)); ?>">
+                <span class="elementor-button-content-wrapper">
+                    <span class="elementor-button-text">برنامه‌ریزی مالی</span>
+                </span>
+            </a>
+        </div>
+        <?php
+        $button = ob_get_clean();
+
+        // Insert beside the other hero buttons even when Elementor reuses cached widget markup.
+        return preg_replace_callback(
+            '~<div\b[^>]*\sdata-id="6bb68339"[^>]*>~',
+            static fn(array $widget): string => $button . $widget[0],
+            $content,
+            1
+        ) ?? $content;
     }
 
     public static function before_header(): void {
@@ -68,6 +101,10 @@ final class Earnix_Account {
                     <span class="dashicons dashicons-dashboard" aria-hidden="true"></span>
                     پنل کاربری
                 </a>
+                <a href="<?php echo esc_url(self::url(self::FINANCIAL_PLANNING)); ?>">
+                    <span class="dashicons dashicons-chart-pie" aria-hidden="true"></span>
+                    برنامه‌ریزی مالی من
+                </a>
                 <a href="<?php echo esc_url(self::url('settings')); ?>">
                     <span class="dashicons dashicons-admin-generic" aria-hidden="true"></span>
                     تنظیمات
@@ -88,13 +125,28 @@ final class Earnix_Account {
     }
 
     public static function enqueue(): void {
-        if (!is_user_logged_in() && !is_page('login')) {
+        $auth_page = is_page(['login', 'register']);
+        if (!is_user_logged_in() && !$auth_page) {
             return;
         }
 
         $assets = 'earnix-account/';
         $url = plugin_dir_url(__FILE__) . $assets;
         wp_enqueue_style('earnix-account', $url . 'account.css', ['dashicons'], (string) filemtime(__DIR__ . '/' . $assets . 'account.css'));
+        if (self::screen() === self::PORTFOLIO) {
+            Earnix_Portfolio::enqueue($url);
+        }
+        if (self::screen() === self::DAILY_SIGNAL) {
+            $signal = __DIR__ . '/earnix-account/daily-signal/';
+            wp_enqueue_style('earnix-daily-signal', $url . 'daily-signal/signal.css', ['earnix-account'], (string) filemtime($signal . 'signal.css'));
+            wp_enqueue_script('earnix-daily-signal', $url . 'daily-signal/signal.js', [], (string) filemtime($signal . 'signal.js'), true);
+        }
+        if ($auth_page) {
+            wp_enqueue_style('earnix-auth', $url . 'auth.css', ['earnix-account'], (string) filemtime(__DIR__ . '/' . $assets . 'auth.css'));
+        }
+        if (is_page('login') && ($_GET['login_method'] ?? '') === 'recovery') {
+            wp_enqueue_script('earnix-recovery-timer', $url . 'recovery-timer.js', [], (string) filemtime(__DIR__ . '/' . $assets . 'recovery-timer.js'), true);
+        }
         if (is_user_logged_in()) {
             wp_enqueue_script('earnix-account', $url . 'account.js', [], (string) filemtime(__DIR__ . '/' . $assets . 'account.js'), true);
         }
@@ -117,6 +169,14 @@ final class Earnix_Account {
             exit;
         }
 
+        if ($screen === self::PORTFOLIO && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+            Earnix_Portfolio::handle();
+        }
+
+        if ($screen === self::GOALS && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+            Earnix_Goals::handle();
+        }
+
         if ($screen === 'settings' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             if (isset($_POST['earnix_photo_action'])) {
                 Earnix_Account_Avatar::handle_request();
@@ -125,6 +185,12 @@ final class Earnix_Account {
                 Earnix_Account_Settings::save_calendar();
             }
             if (Earnix_Account_Settings::section() === 'security') {
+                if (isset($_POST['earnix_recovery_phone'])) {
+                    Earnix_Recovery_SMS::save_phone();
+                }
+                if (isset($_POST['earnix_change_password'])) {
+                    Earnix_Passwords::change();
+                }
                 Earnix_Account_Settings::close_other_sessions();
             }
             self::save_settings();
@@ -161,6 +227,11 @@ final class Earnix_Account {
             $parts['title'] = match ($screen) {
                 'settings' => 'تنظیمات حساب',
                 'support' => 'پشتیبانی حساب',
+                self::FINANCIAL_PLANNING => 'برنامه‌ریزی مالی من',
+                self::ASSESSMENT_HISTORY => 'تاریخچهٔ ارزیابی من',
+                self::GOALS => 'همراه مالی من',
+                self::PORTFOLIO => 'پرتفوی من',
+                self::DAILY_SIGNAL => 'سیگنال روز',
                 default => 'پنل کاربری',
             };
         }
@@ -169,6 +240,7 @@ final class Earnix_Account {
 }
 
 add_action('elementor/theme/before_do_header', [Earnix_Account::class, 'before_header']);
+add_filter('elementor/frontend/the_content', [Earnix_Account::class, 'add_planning_button']);
 add_action('elementor/theme/after_do_header', [Earnix_Account::class, 'after_header']);
 add_action('wp_enqueue_scripts', [Earnix_Account::class, 'enqueue']);
 add_action('template_redirect', [Earnix_Account::class, 'prepare'], 1);
@@ -176,5 +248,11 @@ add_filter('template_include', [Earnix_Account::class, 'template']);
 add_filter('document_title_parts', [Earnix_Account::class, 'title']);
 
 require_once __DIR__ . '/earnix-account/local-otp.php';
+require_once __DIR__ . '/earnix-account/recovery-sms.php';
+require_once __DIR__ . '/earnix-account/passwords.php';
+require_once __DIR__ . '/earnix-account/login.php';
 require_once __DIR__ . '/earnix-account/avatar.php';
 require_once __DIR__ . '/earnix-account/settings.php';
+require_once __DIR__ . '/earnix-account/planning/service.php';
+require_once __DIR__ . '/earnix-account/portfolio/service.php';
+require_once __DIR__ . '/earnix-account/daily-signal/service.php';

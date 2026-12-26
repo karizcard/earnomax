@@ -98,7 +98,6 @@ final class Earnix_PF_Render {
         }
         $id = wp_unique_id('pf-filters-');
         $list_id = wp_unique_id('pf-list-');
-        $chat = get_option('earnix_pf_chat', '');
         ob_start();
         ?>
         <section class="pf-directory<?php echo $stock ? ' pf-stocks' : ($exchange ? ' pf-exchanges' : ($broker ? ' pf-brokers' : '')); ?>" dir="rtl" lang="fa">
@@ -108,13 +107,13 @@ final class Earnix_PF_Render {
                     <p>سامانه‌های معاملاتی، تعداد شعب و خدمات کارگزاری‌ها را پیش از انتخاب کنار هم ببینید.</p>
                 <?php elseif ($exchange) : ?>
                     <h1>فهرست صرافی‌های ارز دیجیتال</h1>
-                    <p>بازارهای معاملاتی، کارمزد میکر و امتیاز کاربران صرافی‌های ایرانی و خارجی را در Earnix مقایسه کنید.</p>
+                    <p>بازارهای معاملاتی، کارمزد میکر و امتیاز کاربران صرافی‌های ایرانی و خارجی را در Earnomax مقایسه کنید.</p>
                 <?php elseif ($broker) : ?>
                     <h1>فهرست بروکرهای فارکس</h1>
-                    <p>امتیاز کاربران، حداقل واریز و روش‌های پرداخت بروکرها را در Earnix کنار هم ببینید.</p>
+                    <p>امتیاز کاربران، حداقل واریز و روش‌های پرداخت بروکرها را در Earnomax کنار هم ببینید.</p>
                 <?php else : ?>
                     <h1>فهرست پراپ‌فرم‌های ایرانی و خارجی</h1>
-                    <p>امتیاز کاربران، شرایط ارزیابی و خدمات پراپ‌فرم‌ها را در Earnix مقایسه کنید.</p>
+                    <p>امتیاز کاربران، شرایط ارزیابی و خدمات پراپ‌فرم‌ها را در Earnomax مقایسه کنید.</p>
                 <?php endif; ?>
             </header>
             <?php if ($stock && $attributes['source']) : ?>
@@ -221,7 +220,7 @@ final class Earnix_PF_Render {
                             <input class="pf-name-search" type="search" aria-label="<?php echo esc_attr('جست‌وجوی نام ' . $noun); ?>" placeholder="<?php echo esc_attr('جست‌وجوی نام ' . $noun); ?>">
                         <?php endif; ?>
                         <div class="pf-sort" role="group" aria-label="مرتب‌سازی">
-                            <button type="button" data-pf-sort="featured" aria-pressed="true"><?php echo $attributes['source'] ? 'ترتیب منبع' : 'پیشنهاد Earnix'; ?></button>
+                            <button type="button" data-pf-sort="featured" aria-pressed="true"><?php echo $attributes['source'] ? 'ترتیب منبع' : 'پیشنهاد Earnomax'; ?></button>
                             <button type="button" data-pf-sort="popular" aria-pressed="false">پرطرفدارترین</button>
                             <button type="button" data-pf-sort="reviews" aria-pressed="false">بیشترین نظر</button>
                         </div>
@@ -239,10 +238,13 @@ final class Earnix_PF_Render {
                 </div>
             </div>
             <?php if ($broker || $exchange || $stock || is_page('prop-firms')) Earnix_PF_Resources::render($firms, $list_id, $broker, $exchange, $stock); ?>
-            <?php if ($chat) : ?>
-                <a class="pf-chat" href="<?php echo esc_url($chat); ?>" aria-label="گفت‌وگو">💬</a>
-            <?php else : ?>
-                <span class="pf-chat" aria-hidden="true">💬</span>
+            <?php if (!Earnix_PF_Resources::is_institution_directory()) : ?>
+                <?php $chat = get_option('earnix_pf_chat', ''); ?>
+                <?php if ($chat) : ?>
+                    <a class="pf-chat" href="<?php echo esc_url($chat); ?>" aria-label="گفت‌وگو">💬</a>
+                <?php else : ?>
+                    <span class="pf-chat" aria-hidden="true">💬</span>
+                <?php endif; ?>
             <?php endif; ?>
             <?php echo Earnix_PF_Schema::html($firms); // JSON is encoded with HTML-safe flags. ?>
         </section>
@@ -307,13 +309,13 @@ final class Earnix_PF_Render {
         ?>
         <article class="pf-card" data-order="<?php echo esc_attr($index); ?>" data-rating="<?php echo esc_attr((string) $firm['rating']); ?>"
             data-reviews="<?php echo esc_attr((string) $firm['reviews_count']); ?>" data-popular="<?php echo (int) $firm['is_popular']; ?>"
-            data-iran="<?php echo (int) $firm['serves_iran']; ?>" data-persian="<?php echo (int) $firm['persian_support']; ?>" data-year="<?php echo esc_attr((string) $firm['founded_year']); ?>"
+            data-iran="<?php echo (int) $firm['serves_iran']; ?>" data-persian="<?php echo (int) $firm['persian_support']; ?>" data-year="<?php echo esc_attr((string) $firm['founded_year']); ?>" data-year-label="<?php echo esc_attr(earnix_solar_stored_label((string) $firm['founded_year'])); ?>"
             <?php foreach ($ranges as $key => $definition) : ?>
                 data-pf-<?php echo esc_attr($key); ?>="<?php echo esc_attr((string) $firm[$key]); ?>"
             <?php endforeach; ?>
             data-pf-tools="<?php echo esc_attr(implode('|', $firm['tools'])); ?>"
             <?php if ($stock) : ?>
-                data-pf-stock-date="<?php echo esc_attr((string) $firm['stock_founded_date']); ?>"
+                data-pf-stock-date="<?php echo esc_attr((string) $firm['stock_founded_date']); ?>" data-pf-stock-date-label="<?php echo esc_attr(earnix_solar_stored_label((string) $firm['stock_founded_date'])); ?>"
                 data-pf-stock-platform="<?php echo esc_attr((string) $firm['stock_platform']); ?>"
                 <?php foreach (self::STOCK_GROUPS as $field => $label) : ?>
                     data-pf-<?php echo esc_attr($field); ?>="<?php echo esc_attr(implode('|', self::payments($firm[$field]))); ?>"
@@ -344,8 +346,8 @@ final class Earnix_PF_Render {
                 </div>
                 <div class="pf-meta">
                     <?php if ($stock && $firm['stock_founded_date']) : ?>
-                        <span>تأسیس: <bdi><?php echo esc_html(self::fa($firm['stock_founded_date'])); ?></bdi></span>
-                    <?php elseif ($firm['founded_year']) : ?><span>سال تأسیس: <?php echo esc_html(self::fa($firm['founded_year'])); ?></span><?php endif; ?>
+                        <span>تأسیس: <bdi><?php echo esc_html(earnix_solar_stored_label($firm['stock_founded_date'])); ?></bdi></span>
+                    <?php elseif ($firm['founded_year']) : ?><span>سال تأسیس: <?php echo esc_html(earnix_solar_stored_label((string) $firm['founded_year'])); ?></span><?php endif; ?>
                     <?php if ($stock) : ?>
                         <?php if ($firm['stock_branches'] !== null) : ?><span>شعب فیزیکی: <?php echo esc_html(self::fa($firm['stock_branches'])); ?></span><?php endif; ?>
                         <?php if ($firm['stock_platform']) : ?><span>سامانه اختصاصی: <?php echo esc_html($firm['stock_platform']); ?></span><?php endif; ?>

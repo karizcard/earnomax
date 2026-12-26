@@ -1,0 +1,969 @@
+{
+  "top": [
+    {
+      "label": "انجمن معامله‌گران",
+      "url": "https://forum.iranbroker.net/",
+      "page_slug": "trader-community"
+    },
+    {
+      "label": "رادار بازار",
+      "url": "https://radar.iranbroker.net/",
+      "page_slug": "market-radar"
+    },
+    {
+      "label": "ترایا",
+      "url": "https://traia.ir/",
+      "page_slug": "traia"
+    }
+  ],
+  "menus": [
+    {
+      "id": 157,
+      "title": "مؤسسات مالی",
+      "subtitle": "میان‌بر فهرست‌ها و پروفایل نهادهای مالی",
+      "groups": [
+        {
+          "title": "بروکرهای فارکس",
+          "tone": "forex",
+          "icon": "chart-line",
+          "items": [
+            {
+              "label": "لایت فایننس",
+              "url": "https://iranbroker.net/broker/liteforex/"
+            },
+            {
+              "label": "آمارکتس",
+              "url": "https://iranbroker.net/broker/amarkets/"
+            },
+            {
+              "label": "آلپاری",
+              "url": "https://iranbroker.net/broker/alpari/"
+            },
+            {
+              "label": "ارانته",
+              "url": "https://iranbroker.net/broker/errante/"
+            },
+            {
+              "label": "ایکس چیف",
+              "url": "https://iranbroker.net/broker/xchief/"
+            },
+            {
+              "label": "دبلیو ام مارکتس",
+              "url": "https://iranbroker.net/broker/wmmarkets/"
+            },
+            {
+              "label": "ای پلنت",
+              "url": "https://iranbroker.net/broker/eplanet/"
+            },
+            {
+              "label": "اچ وای سی ام",
+              "url": "https://iranbroker.net/broker/hycm/"
+            },
+            {
+              "label": "ایکس اس",
+              "url": "https://iranbroker.net/broker/xs/"
+            },
+            {
+              "label": "آی اف سی مارکتس",
+              "url": "https://iranbroker.net/broker/ifcmarkets/"
+            },
+            {
+              "label": "فیبوگروپ",
+              "url": "https://iranbroker.net/broker/fibo/"
+            },
+            {
+              "label": "اوپو فایننس",
+              "url": "https://iranbroker.net/broker/opofinance/"
+            },
+            {
+              "label": "اف ایکس پرو",
+              "url": "https://iranbroker.net/broker/fxpro/"
+            },
+            {
+              "label": "اوربکس",
+              "url": "https://iranbroker.net/broker/orbex/"
+            },
+            {
+              "label": "دلتا اف ایکس",
+              "url": "https://iranbroker.net/broker/deltafx/"
+            },
+            {
+              "label": "اس تی بی پرووایدر",
+              "url": "https://iranbroker.net/broker/stbprovider/"
+            }
+          ],
+          "page": 41,
+          "directory": "broker-directory",
+          "featured": [
+            {
+              "label": "وینگو مارکتس",
+              "url": "https://iranbroker.net/broker/wingo/"
+            },
+            {
+              "label": "آر کی ایکس",
+              "url": "https://iranbroker.net/broker/rkx/"
+            },
+            {
+              "label": "وان رویال",
+              "url": "https://iranbroker.net/broker/oneroyal/"
+            }
+          ]
+        },
+        {
+          "title": "صرافی‌های ارز دیجیتال",
+          "tone": "crypto",
+          "icon": "money-alt",
+          "items": [
+            {
+              "label": "ال بانک",
+              "url": "https://iranbroker.net/exchange/lbank/"
+            },
+            {
+              "label": "نوبیتکس",
+              "url": "https://iranbroker.net/exchange/nobitex/"
+            },
+            {
+              "label": "بیت پین",
+              "url": "https://iranbroker.net/exchange/bitpin/"
+            },
+            {
+              "label": "والکس",
+              "url": "https://iranbroker.net/exchange/wallex/"
+            },
+            {
+              "label": "رمزینکس",
+              "url": "https://iranbroker.net/exchange/ramzinex/"
+            },
+            {
+              "label": "آبان تتر",
+              "url": "https://iranbroker.net/exchange/abantether/"
+            },
+            {
+              "label": "تبدیل",
+              "url": "https://iranbroker.net/exchange/tabdil/"
+            },
+            {
+              "label": "کیف پول من",
+              "url": "https://iranbroker.net/exchange/kifpoolme/"
+            },
+            {
+              "label": "اوکی اکسچنج",
+              "url": "https://iranbroker.net/exchange/ok-ex/"
+            },
+            {
+              "label": "او ام پی فینکس",
+              "url": "https://iranbroker.net/exchange/ompfinex/"
+            },
+            {
+              "label": "تترلند",
+              "url": "https://iranbroker.net/exchange/tetherland/"
+            },
+            {
+              "label": "کی سی ایکس",
+              "url": "https://iranbroker.net/exchange/kcex/"
+            },
+            {
+              "label": "توبیت",
+              "url": "https://iranbroker.net/exchange/toobit/"
+            },
+            {
+              "label": "بیت ۲۴",
+              "url": "https://iranbroker.net/exchange/bit24/"
+            },
+            {
+              "label": "سرمایکس",
+              "url": "https://iranbroker.net/exchange/sarmayex/"
+            },
+            {
+              "label": "کوینکس",
+              "url": "https://iranbroker.net/exchange/coinex/"
+            }
+          ],
+          "page": 44,
+          "directory": "crypto-exchange-directory"
+        },
+        {
+          "title": "کارگزاری‌های بورس",
+          "tone": "stock",
+          "icon": "building",
+          "items": [
+            {
+              "label": "مفید",
+              "url": "https://iranbroker.net/bourse/mofid/"
+            },
+            {
+              "label": "آگاه",
+              "url": "https://iranbroker.net/bourse/agah/"
+            },
+            {
+              "label": "مبین سرمایه",
+              "url": "https://iranbroker.net/bourse/mobin-sarmaye/"
+            },
+            {
+              "label": "فارابی",
+              "url": "https://iranbroker.net/bourse/farabi/"
+            },
+            {
+              "label": "نهایت نگر",
+              "url": "https://iranbroker.net/bourse/nahayat-negar/"
+            },
+            {
+              "label": "بورس بیمه ایران",
+              "url": "https://iranbroker.net/bourse/bourse-bime-iran/"
+            },
+            {
+              "label": "پاسارگاد",
+              "url": "https://iranbroker.net/bourse/pasargad/"
+            },
+            {
+              "label": "کاریزما",
+              "url": "https://iranbroker.net/bourse/charisma/"
+            },
+            {
+              "label": "حافظ",
+              "url": "https://iranbroker.net/bourse/hafez/"
+            },
+            {
+              "label": "بانک سامان",
+              "url": "https://iranbroker.net/bourse/samanbourse/"
+            },
+            {
+              "label": "اقتصاد بیدار",
+              "url": "https://iranbroker.net/bourse/ebidar/"
+            },
+            {
+              "label": "تدبیرگران فردا",
+              "url": "https://iranbroker.net/bourse/tadbir-garan-farda/"
+            },
+            {
+              "label": "بانک صادرات",
+              "url": "https://iranbroker.net/bourse/saderat/"
+            },
+            {
+              "label": "بانک تجارت",
+              "url": "https://iranbroker.net/bourse/tejaratbankbrk/"
+            },
+            {
+              "label": "بانک ملی",
+              "url": "https://iranbroker.net/bourse/bank-meli-kargozari/"
+            },
+            {
+              "label": "مهر اقتصاد ایرانیان",
+              "url": "https://iranbroker.net/bourse/mehr-eqtesad/"
+            }
+          ],
+          "page": 131
+        },
+        {
+          "title": "پراپ‌فرم‌ها",
+          "tone": "prop",
+          "icon": "chart-bar",
+          "items": [
+            {
+              "label": "سرمایه گذار برتر",
+              "url": "https://iranbroker.net/prop/sarmayegozarebartar/"
+            },
+            {
+              "label": "فاندد نکست",
+              "url": "https://iranbroker.net/prop/funded-next/"
+            },
+            {
+              "label": "نکست جن فاندینگ",
+              "url": "https://iranbroker.net/prop/nextgen-funding/"
+            },
+            {
+              "label": "اف تی ام او",
+              "url": "https://iranbroker.net/prop/ftmo/"
+            },
+            {
+              "label": "فاندینگ پیپس",
+              "url": "https://iranbroker.net/prop/fundingpips/"
+            },
+            {
+              "label": "بلو گاردین",
+              "url": "https://iranbroker.net/prop/blue-guardian/"
+            },
+            {
+              "label": "مونتا فاندد",
+              "url": "https://iranbroker.net/prop/moneta-funded/"
+            },
+            {
+              "label": "ایت فاندینگ",
+              "url": "https://iranbroker.net/prop/e8-funding/"
+            },
+            {
+              "label": "زورا اف ایکس",
+              "url": "https://iranbroker.net/prop/zorafx/"
+            },
+            {
+              "label": "تریدرز کامبت",
+              "url": "https://iranbroker.net/prop/traderscombat/"
+            },
+            {
+              "label": "رابین سود",
+              "url": "https://iranbroker.net/prop/robinsood/"
+            },
+            {
+              "label": "فنفیکس",
+              "url": "https://iranbroker.net/prop/fenefx/"
+            },
+            {
+              "label": "پراپکو",
+              "url": "https://iranbroker.net/prop/proopco/"
+            },
+            {
+              "label": "کپیتال چین",
+              "url": "https://iranbroker.net/prop/capitalchain/"
+            },
+            {
+              "label": "پروکس اف ایکس",
+              "url": "https://iranbroker.net/prop/paroxfx/"
+            },
+            {
+              "label": "ولت فاندد",
+              "url": "https://iranbroker.net/prop/voltfunded/"
+            }
+          ],
+          "page": 128,
+          "directory": "prop-forms"
+        },
+        {
+          "title": "صندوق‌های سرمایه‌گذاری",
+          "tone": "funds",
+          "icon": "portfolio",
+          "items": [
+            {
+              "label": "عیار",
+              "url": "https://iranbroker.net/funds/ayar/"
+            },
+            {
+              "label": "کهربا",
+              "url": "https://iranbroker.net/funds/kahroba/"
+            },
+            {
+              "label": "لوتوس",
+              "url": "https://iranbroker.net/funds/lotus/"
+            },
+            {
+              "label": "مثقال",
+              "url": "https://iranbroker.net/funds/mesghal/"
+            },
+            {
+              "label": "گنج",
+              "url": "https://iranbroker.net/funds/ganj/"
+            },
+            {
+              "label": "یاقوت آگاه",
+              "url": "https://iranbroker.net/funds/yaghot/"
+            },
+            {
+              "label": "گوهر",
+              "url": "https://iranbroker.net/funds/gohar/"
+            },
+            {
+              "label": "اعتماد بانک ملی ایران",
+              "url": "https://iranbroker.net/funds/etemadbmi/"
+            },
+            {
+              "label": "همای آگاه",
+              "url": "https://iranbroker.net/funds/homayeagah/"
+            },
+            {
+              "label": "آوند مفید",
+              "url": "https://iranbroker.net/funds/avand/"
+            },
+            {
+              "label": "پیشران پارسیان",
+              "url": "https://iranbroker.net/funds/pishran/"
+            },
+            {
+              "label": "موج فیروزه",
+              "url": "https://iranbroker.net/funds/moj/"
+            }
+          ],
+          "page": 135
+        },
+        {
+          "title": "پلتفرم‌های طلا",
+          "tone": "gold",
+          "icon": "star-filled",
+          "items": [
+            {
+              "label": "میلی",
+              "url": "https://iranbroker.net/gold_platform/milli/"
+            },
+            {
+              "label": "طلاین",
+              "url": "https://iranbroker.net/gold_platform/tlyn/"
+            },
+            {
+              "label": "طلاسی",
+              "url": "https://iranbroker.net/gold_platform/talasea/"
+            },
+            {
+              "label": "ملی گلد",
+              "url": "https://iranbroker.net/gold_platform/melligold/"
+            },
+            {
+              "label": "داریک",
+              "url": "https://iranbroker.net/gold_platform/daric/"
+            },
+            {
+              "label": "گلدیکا",
+              "url": "https://iranbroker.net/gold_platform/goldika/"
+            },
+            {
+              "label": "وال گلد",
+              "url": "https://iranbroker.net/gold_platform/wallgold/"
+            },
+            {
+              "label": "زر افزا",
+              "url": "https://iranbroker.net/gold_platform/zarafza/"
+            },
+            {
+              "label": "زرپی",
+              "url": "https://iranbroker.net/gold_platform/zarpay/"
+            },
+            {
+              "label": "دیجی کالا گلد",
+              "url": "https://iranbroker.net/gold_platform/digikala-gold/"
+            },
+            {
+              "label": "تکنوگلد",
+              "url": "https://iranbroker.net/gold_platform/technogold/"
+            },
+            {
+              "label": "اینوی",
+              "url": "https://iranbroker.net/gold_platform/invi/"
+            }
+          ],
+          "page": 133
+        }
+      ]
+    },
+    {
+      "id": 209,
+      "title": "محتوای بازار",
+      "subtitle": "از خبر روز تا آموزش و تحلیل",
+      "horizontal": true,
+      "groups": [
+        {
+          "title": "پیوندهای Earnomax",
+          "icon": "admin-home",
+          "items": [],
+          "existing": true
+        },
+        {
+          "title": "موضوعات مجله",
+          "icon": "book",
+          "items": [
+            {
+              "label": "مجله",
+              "url": "https://iranbroker.net/mag/",
+              "page": 166
+            },
+            {
+              "label": "اخبار",
+              "url": "https://iranbroker.net/breaking/",
+              "page": 164
+            },
+            {
+              "label": "تحلیل",
+              "url": "https://iranbroker.net/analysis/",
+              "page": 169
+            },
+            {
+              "label": "مقالات منتخب سردبیر",
+              "url": "https://iranbroker.net/category/editors-choice/"
+            },
+            {
+              "label": "فارکس",
+              "url": "https://iranbroker.net/category/beginners-guide-to-forex/",
+              "category": "forex-brokers"
+            },
+            {
+              "label": "ارز دیجیتال",
+              "url": "https://iranbroker.net/category/cryptocurrency/",
+              "category": "cryptocurrency"
+            },
+            {
+              "label": "روانشناسی معامله گری",
+              "url": "https://iranbroker.net/category/learn/trading-psychology/"
+            },
+            {
+              "label": "پراپ تریدینگ",
+              "url": "https://iranbroker.net/category/props-expert-articles/"
+            },
+            {
+              "label": "بورس ایران",
+              "url": "https://iranbroker.net/category/investment/bourse/",
+              "category": "stocks-gold-commodities"
+            },
+            {
+              "label": "اصول معامله گری",
+              "url": "https://iranbroker.net/category/learn/principles-of-trading/"
+            },
+            {
+              "label": "تحلیل تکنیکال",
+              "url": "https://iranbroker.net/category/market-analysis/technical-analysis/"
+            },
+            {
+              "label": "نرم افزار و ابزار",
+              "url": "https://iranbroker.net/category/learn/softwares/"
+            }
+          ],
+          "page": 166
+        },
+        {
+          "title": "اخبار بازار",
+          "icon": "megaphone",
+          "items": [
+            {
+              "label": "اخبار",
+              "url": "https://iranbroker.net/breaking/",
+              "page": 164
+            },
+            {
+              "label": "هشدار کلاهبرداری",
+              "url": "https://iranbroker.net/alert/",
+              "page": 171
+            },
+            {
+              "label": "اخبار ایران",
+              "url": "https://iranbroker.net/news-category/iran/"
+            },
+            {
+              "label": "اخبار ارز دیجیتال",
+              "url": "https://iranbroker.net/news-category/cryptocurrency/"
+            },
+            {
+              "label": "اخبار صرافی ها",
+              "url": "https://iranbroker.net/news-category/exchanges/"
+            },
+            {
+              "label": "اخبار فارکس",
+              "url": "https://iranbroker.net/news-category/forex/"
+            },
+            {
+              "label": "اخبار بروکرهای فارکس",
+              "url": "https://iranbroker.net/news-category/brokers-news/"
+            },
+            {
+              "label": "اخبار اونس",
+              "url": "https://iranbroker.net/news-category/gold/"
+            }
+          ],
+          "page": 164
+        },
+        {
+          "title": "آموزش رمزارز",
+          "icon": "welcome-learn-more",
+          "items": [
+            {
+              "label": "ارز دیجیتال چیست؟ راهنمای مقدماتی",
+              "url": "https://iranbroker.net/what-is-a-cryptocurrency/"
+            },
+            {
+              "label": "آشنایی با انواع ارز دیجیتال",
+              "url": "https://iranbroker.net/types-of-cryptocurrency/"
+            },
+            {
+              "label": "بیت‌کوین چیست و چگونه کار می‌کند؟",
+              "url": "https://iranbroker.net/what-is-bitcoin/"
+            },
+            {
+              "label": "دوره کامل ارز دیجیتال",
+              "url": "https://iranbroker.net/learn-crypto/"
+            }
+          ]
+        },
+        {
+          "title": "آموزش فارکس",
+          "icon": "welcome-learn-more",
+          "items": [
+            {
+              "label": "فارکس چیست؟ تعریف بازار فارکس به زبان ساده",
+              "url": "https://iranbroker.net/whats-forex/"
+            },
+            {
+              "label": "درس | در فارکس چه چیزی معامله می شود؟ 2 دقیقه",
+              "url": "https://iranbroker.net/forex-tradable-assets/"
+            },
+            {
+              "label": "درس | آشنایی با جفت ارزها و کراس ها در بازار فارکس 5 دقیقه",
+              "url": "https://iranbroker.net/currency-pairs-in-forex/"
+            },
+            {
+              "label": "درس | آشنایی با بازار دو طرفه در فارکس و معاملات Long و Short 4 دقیقه",
+              "url": "https://iranbroker.net/bilateral-forex-market/"
+            },
+            {
+              "label": "دوره کامل فارکس",
+              "url": "https://iranbroker.net/learn-forex/"
+            }
+          ]
+        },
+        {
+          "title": "تحلیل فارکس",
+          "icon": "chart-line",
+          "items": [
+            {
+              "label": "تحلیل",
+              "url": "https://iranbroker.net/analysis/",
+              "page": 169
+            },
+            {
+              "label": "طلا",
+              "url": "https://iranbroker.net/asset/metals/gold/"
+            },
+            {
+              "label": "نفت برنت",
+              "url": "https://iranbroker.net/asset/energy/oil/"
+            },
+            {
+              "label": "نقره",
+              "url": "https://iranbroker.net/asset/metals/silver/"
+            },
+            {
+              "label": "تحلیل EURUSD",
+              "url": "https://iranbroker.net/asset/forex/eurusd/"
+            },
+            {
+              "label": "تحلیل GBPUSD",
+              "url": "https://iranbroker.net/asset/forex/gbpusd/"
+            },
+            {
+              "label": "تحلیل USDCAD",
+              "url": "https://iranbroker.net/asset/forex/usdcad/"
+            },
+            {
+              "label": "داوجونز",
+              "url": "https://iranbroker.net/asset/indices/dowjones/"
+            }
+          ],
+          "page": 169
+        },
+        {
+          "title": "تحلیل ارز دیجیتال",
+          "icon": "chart-area",
+          "items": [
+            {
+              "label": "بیت کوین",
+              "url": "https://iranbroker.net/asset/crypto/btc/"
+            },
+            {
+              "label": "اتریوم",
+              "url": "https://iranbroker.net/asset/crypto/eth/"
+            },
+            {
+              "label": "بایننس کوین",
+              "url": "https://iranbroker.net/asset/crypto/bnb/"
+            },
+            {
+              "label": "دوج کوین",
+              "url": "https://iranbroker.net/asset/crypto/doge/"
+            },
+            {
+              "label": "کاردانو",
+              "url": "https://iranbroker.net/asset/crypto/ada/"
+            },
+            {
+              "label": "سولانا",
+              "url": "https://iranbroker.net/asset/crypto/sol/"
+            },
+            {
+              "label": "ریپل",
+              "url": "https://iranbroker.net/asset/crypto/xrp/"
+            },
+            {
+              "label": "آن چین",
+              "url": "https://iranbroker.net/analysis-type/onchain/"
+            }
+          ],
+          "page": 169
+        }
+      ]
+    },
+    {
+      "id": 264,
+      "title": "داده‌های زنده",
+      "subtitle": "نرخ بازار، هزینهٔ معامله و تقویم اقتصادی",
+      "horizontal": true,
+      "groups": [
+        {
+          "title": "میزهای بازار",
+          "icon": "admin-home",
+          "items": [],
+          "existing": true
+        },
+        {
+          "title": "طلا و سکه",
+          "icon": "star-filled",
+          "items": [
+            {
+              "label": "همه قیمت‌های طلا و سکه",
+              "url": "https://iranbroker.net/symbols/?cat=gold_coins",
+              "page": 217
+            },
+            {
+              "label": "طلای ۱۸ عیار",
+              "url": "https://iranbroker.net/symbol/geram18/",
+              "symbol": "gold-18k"
+            },
+            {
+              "label": "طلای آب شده",
+              "url": "https://iranbroker.net/symbol/gold-melted/",
+              "symbol": "gold-mesghal"
+            },
+            {
+              "label": "سکه امامی",
+              "url": "https://iranbroker.net/symbol/sekke-emami/",
+              "symbol": "coin-emami"
+            },
+            {
+              "label": "نیم سکه",
+              "url": "https://iranbroker.net/symbol/nim-sekke/",
+              "symbol": "coin-half"
+            },
+            {
+              "label": "ربع سکه",
+              "url": "https://iranbroker.net/symbol/rob-sekke/",
+              "symbol": "coin-quarter"
+            }
+          ],
+          "page": 217
+        },
+        {
+          "title": "نرخ ارز",
+          "icon": "money-alt",
+          "items": [
+            {
+              "label": "همه نرخ‌های ارز",
+              "url": "https://iranbroker.net/symbols/?cat=iran_forex",
+              "page": 217
+            },
+            {
+              "label": "دلار",
+              "url": "https://iranbroker.net/symbol/usd/",
+              "symbol": "usd"
+            },
+            {
+              "label": "یورو",
+              "url": "https://iranbroker.net/symbol/eur/",
+              "symbol": "eur"
+            },
+            {
+              "label": "پوند",
+              "url": "https://iranbroker.net/symbol/gbp/",
+              "symbol": "gbp"
+            },
+            {
+              "label": "درهم امارات",
+              "url": "https://iranbroker.net/symbol/aed/",
+              "symbol": "aed"
+            },
+            {
+              "label": "لیر ترکیه",
+              "url": "https://iranbroker.net/symbol/try/",
+              "symbol": "try"
+            }
+          ],
+          "page": 217
+        },
+        {
+          "title": "قیمت جهانی و فارکس",
+          "icon": "chart-line",
+          "items": [
+            {
+              "label": "همه نمادهای فارکس",
+              "url": "https://iranbroker.net/symbols",
+              "page": 215
+            },
+            {
+              "label": "انس جهانی طلا",
+              "url": "https://iranbroker.net/symbol/gold/",
+              "symbol": "xau"
+            },
+            {
+              "label": "انس جهانی نقره",
+              "url": "https://iranbroker.net/symbol/silver/",
+              "symbol": "xag"
+            },
+            {
+              "label": "نفت برنت",
+              "url": "https://iranbroker.net/symbol/oil-brent/",
+              "symbol": "brent"
+            },
+            {
+              "label": "نفت وست تگزاس",
+              "url": "https://iranbroker.net/symbol/usoil/",
+              "symbol": "wti"
+            },
+            {
+              "label": "داو جونز",
+              "url": "https://iranbroker.net/symbol/dow-jones/",
+              "symbol": "dow"
+            },
+            {
+              "label": "اس اند پی ۵۰۰",
+              "url": "https://iranbroker.net/symbol/us500/",
+              "symbol": "sp500"
+            },
+            {
+              "label": "نزدک ۱۰۰",
+              "url": "https://iranbroker.net/symbol/nasdaq/",
+              "symbol": "ndx"
+            },
+            {
+              "label": "یورو به دلار",
+              "url": "https://iranbroker.net/symbol/eurusd/",
+              "symbol": "eurusd"
+            },
+            {
+              "label": "پوند به دلار",
+              "url": "https://iranbroker.net/symbol/gbpusd/",
+              "symbol": "gbpusd"
+            },
+            {
+              "label": "دلار به ین",
+              "url": "https://iranbroker.net/symbol/usdjpy/",
+              "symbol": "usdjpy"
+            }
+          ],
+          "page": 215
+        },
+        {
+          "title": "قیمت ارز دیجیتال",
+          "icon": "chart-area",
+          "items": [
+            {
+              "label": "همه قیمت‌های رمزارز",
+              "url": "https://iranbroker.net/coins/",
+              "page": 213
+            },
+            {
+              "label": "بیت کوین",
+              "url": "https://iranbroker.net/symbol/btc/",
+              "symbol": "btc"
+            },
+            {
+              "label": "تتر",
+              "url": "https://iranbroker.net/symbol/usdt-irt/",
+              "symbol": "usdt"
+            },
+            {
+              "label": "اتریوم",
+              "url": "https://iranbroker.net/coins/ethereum/",
+              "symbol": "eth"
+            },
+            {
+              "label": "دوج کوین",
+              "url": "https://iranbroker.net/coins/dogecoin/",
+              "symbol": "doge"
+            },
+            {
+              "label": "کاردانو",
+              "url": "https://iranbroker.net/coins/cardano/",
+              "symbol": "ada"
+            },
+            {
+              "label": "پولکادات",
+              "url": "https://iranbroker.net/coins/polkadot-new/",
+              "symbol": "dot"
+            },
+            {
+              "label": "ریپل",
+              "url": "https://iranbroker.net/coins/xrp/",
+              "symbol": "xrp"
+            },
+            {
+              "label": "بایننس کوین",
+              "url": "https://iranbroker.net/coins/bnb/",
+              "symbol": "bnb"
+            },
+            {
+              "label": "سولانا",
+              "url": "https://iranbroker.net/coins/solana/",
+              "symbol": "sol"
+            },
+            {
+              "label": "سویی",
+              "url": "https://iranbroker.net/coins/sui/",
+              "symbol": "sui"
+            }
+          ],
+          "page": 213
+        }
+      ]
+    },
+    {
+      "id": 300,
+      "title": "ابزارهای مالی",
+      "subtitle": "محاسبه، مقایسه و داده‌های کمکی",
+      "horizontal": true,
+      "groups": [
+        {
+          "title": "پیوندهای Earnomax",
+          "icon": "admin-tools",
+          "items": [],
+          "existing": true
+        },
+        {
+          "title": "مقایسه و رویدادها",
+          "icon": "analytics",
+          "items": [
+            {
+              "label": "مقایسه نهادهای مالی",
+              "url": "https://iranbroker.net/comparison-of-financial-institution/",
+              "page_slug": "compare-financial-institutions",
+              "description": "مقایسه مشخصات نهادهای مختلف"
+            },
+            {
+              "label": "قیمت و چارت ارزهای دیجیتال",
+              "url": "https://iranbroker.net/coins/",
+              "page": 213,
+              "description": "دسترسی به نمودار و قیمت رمزارزها"
+            },
+            {
+              "label": "قیمت و چارت نمادهای فارکس",
+              "url": "https://iranbroker.net/symbols/",
+              "page": 215,
+              "description": "بازارهای جهانی و جفت‌ارزها"
+            },
+            {
+              "label": "تقویم اقتصادی",
+              "url": "https://iranbroker.net/economic-calendar/",
+              "page": 227,
+              "description": "زمان‌بندی رویدادهای مهم اقتصادی"
+            },
+            {
+              "label": "مقایسه قیمت صرافی ها",
+              "url": "https://iranbroker.net/excompare/",
+              "page_slug": "exchange-price-comparison",
+              "description": "مقایسه مبلغ نهایی با احتساب کارمزد"
+            },
+            {
+              "label": "نرخ بهره بانک‌های مرکزی",
+              "url": "https://iranbroker.net/interest-rates/",
+              "page": 219,
+              "description": "نرخ‌های بهره بانک‌های مرکزی"
+            },
+            {
+              "label": "بونوس بروکرهای فارکس",
+              "url": "https://iranbroker.net/brokers-bonus/",
+              "page_slug": "forex-broker-bonuses",
+              "description": "راهنمای شرایط و بررسی پیشنهادهای بروکرها"
+            },
+            {
+              "label": "ماشین حساب های تریدر",
+              "url": "https://iranbroker.net/calculator/",
+              "page": 278,
+              "description": "محاسبه حجم، ریسک و هزینه معامله"
+            }
+          ],
+          "page": 270
+        }
+      ]
+    }
+  ]
+}

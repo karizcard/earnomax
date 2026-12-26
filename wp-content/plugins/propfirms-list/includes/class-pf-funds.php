@@ -98,7 +98,7 @@ final class Earnix_PF_Funds {
         <article class="pf-card" data-order="<?php echo esc_attr($order); ?>"
             data-rating="<?php echo esc_attr($rating); ?>" data-reviews="<?php echo esc_attr($fund['reviews'] ?? ''); ?>"
             data-popular="<?php echo (int) !empty($fund['popular']); ?>"
-            data-pf-fund-type="<?php echo esc_attr($type); ?>" data-fund-date="<?php echo esc_attr($date); ?>"
+            data-pf-fund-type="<?php echo esc_attr($type); ?>" data-fund-date="<?php echo esc_attr($date); ?>" data-fund-date-label="<?php echo esc_attr(earnix_solar_stored_label($date)); ?>"
             data-fund-manager="<?php echo esc_attr($manager); ?>" data-pf-fund-trade="<?php echo esc_attr($trade); ?>">
             <?php Earnix_PF_Logos::symbol($fund['review'], $title); ?>
             <div class="pf-info">
@@ -110,7 +110,7 @@ final class Earnix_PF_Funds {
                     <?php if (!empty($fund['latin'])) : ?><p class="pf-en" dir="ltr"><?php echo esc_html($fund['latin']); ?></p><?php endif; ?>
                 </div>
                 <div class="pf-card-details">
-                    <?php foreach (['نوع صندوق' => $type, 'آغاز فعالیت' => Earnix_PF_Render::fa($date), 'مدیر صندوق' => $manager, 'شیوه معامله' => $trade] as $label => $value) : ?>
+                    <?php foreach (['نوع صندوق' => $type, 'آغاز فعالیت' => earnix_solar_stored_label($date), 'مدیر صندوق' => $manager, 'شیوه معامله' => $trade] as $label => $value) : ?>
                         <?php if ($value !== '') : ?><span><small><?php echo esc_html($label); ?></small><bdi><?php echo esc_html($value); ?></bdi></span><?php endif; ?>
                     <?php endforeach; ?>
                 </div>

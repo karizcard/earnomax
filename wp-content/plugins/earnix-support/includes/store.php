@@ -6,7 +6,7 @@ use RuntimeException;
 defined('ABSPATH') || exit;
 
 final class Store {
-    private const VERSION = '1';
+    private const VERSION = '2';
     public const ROLE = 'earnix_support_agent';
     public const CAPABILITY = 'earnix_support_manage';
     public const STATUSES = [
@@ -36,6 +36,8 @@ final class Store {
                 ai_session char(32) NOT NULL,
                 guest_name varchar(120) NOT NULL DEFAULT '',
                 mobile varchar(11) NOT NULL DEFAULT '',
+                topic_id bigint unsigned NOT NULL DEFAULT 0,
+                active_topic_key char(64) DEFAULT NULL,
                 subject varchar(180) NOT NULL DEFAULT '',
                 summary text NOT NULL,
                 handoff_reason varchar(32) NOT NULL DEFAULT '',
@@ -54,6 +56,7 @@ final class Store {
                 PRIMARY KEY  (id),
                 UNIQUE KEY number (number),
                 UNIQUE KEY draft_key (draft_key),
+                UNIQUE KEY active_topic_key (active_topic_key),
                 KEY owner_queue (owner_key,status,updated_at),
                 KEY queue (status,updated_at,id),
                 KEY assignee (assignee,status),
@@ -107,6 +110,12 @@ final class Store {
             if ($exists !== $table) {
                 wp_die('ساخت جدول‌های پشتیبانی کامل نشد.', '', ['response' => 500]);
             }
+        }
+        $tickets = self::table('tickets');
+        $topic_column = self::row("SHOW COLUMNS FROM $tickets WHERE Field='topic_id'");
+        $topic_index = self::row("SHOW INDEX FROM $tickets WHERE Key_name='active_topic_key'");
+        if (!$topic_column || !$topic_index || (int) $topic_index['Non_unique'] !== 0) {
+            wp_die('ارتقای جدول تیکت‌های پشتیبانی کامل نشد.', '', ['response' => 500]);
         }
         add_role(self::ROLE, 'پشتیبان', ['read' => true, self::CAPABILITY => true]);
         get_role(self::ROLE)?->add_cap(self::CAPABILITY);
@@ -209,6 +218,28 @@ final class Store {
         }
     }
 
+    // The caller holds the ticket row lock in a transaction.
+    public static function transition(array $ticket, string $status, array $values): void {
+        $id = (int) $ticket['id'];
+        $topic = (int) ($values['topic_id'] ?? $ticket['topic_id']);
+        $key = $topic && in_array($status, ['open', 'pending'], true)
+            ? hash('sha256', $ticket['owner_key'] . ':' . $topic)
+            : null;
+        if ($key !== null && $key !== $ticket['active_topic_key']) {
+            $table = self::table('tickets');
+            // Claim the unique key before changing the ticket or notifying staff.
+            $claimed = self::execute("UPDATE IGNORE $table SET active_topic_key=%s WHERE id=%d", [$key, $id]);
+            if (!$claimed) {
+                $existing = self::row("SELECT id,number FROM $table WHERE active_topic_key=%s FOR UPDATE", [$key]);
+                if (!$existing) {
+                    throw new RuntimeException('Active topic claim failed.');
+                }
+                throw new TopicConflict((int) $existing['id'], $existing['number']);
+            }
+        }
+        self::patch_ticket($id, ['status' => $status, 'active_topic_key' => $key] + $values);
+    }
+
     public static function message(int $ticket, string $sender, string $body, array $args = []): int {
         global $wpdb;
         $values = [
@@ -270,9 +301,9 @@ final class Store {
     public static function format(array $ticket, bool $staff = false): array {
         $public = [
             'id' => (int) $ticket['id'], 'number' => $ticket['number'], 'subject' => $ticket['subject'],
+            'topic' => Routing::topics()[(int) $ticket['topic_id']] ?? '',
             'status' => $ticket['status'], 'channel' => $ticket['channel'], 'updated' => self::iso($ticket['updated_at']),
-            'created' => self::iso($ticket['opened_at']), 'needsProfile' => $ticket['status'] === 'ai'
-                && $ticket['handoff_reason'] !== '' && !(int) $ticket['user_id'],
+            'created' => self::iso($ticket['opened_at']),
             'waitingForHandoff' => $ticket['status'] === 'ai' && $ticket['handoff_reason'] !== '',
         ];
         if (!$staff) {
@@ -294,8 +325,14 @@ final class Store {
     }
 }
 
-final class Problem extends RuntimeException {
+class Problem extends RuntimeException {
     public function __construct(string $message, public readonly int $status) {
         parent::__construct($message);
+    }
+}
+
+final class TopicConflict extends Problem {
+    public function __construct(public readonly int $ticket, string $number) {
+        parent::__construct('تیکت ' . $number . ' در همین موضوع هنوز باز یا در انتظار پاسخ است.', 409);
     }
 }

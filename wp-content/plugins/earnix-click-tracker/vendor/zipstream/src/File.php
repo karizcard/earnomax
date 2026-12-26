@@ -238,8 +238,9 @@ final class File
         // Sets Bit 11: Language encoding flag (EFS).  If this bit is set,
         // the filename and comment fields for this file
         // MUST be encoded using UTF-8. (see APPENDIX D)
-        if (mb_check_encoding($this->fileName, 'UTF-8')
-                && mb_check_encoding($this->comment, 'UTF-8')) {
+        // The UTF-8 regex also works on PHP builds without mbstring.
+        if (preg_match('//u', $this->fileName) === 1
+                && preg_match('//u', $this->comment) === 1) {
             $this->generalPurposeBitFlag |= GeneralPurposeBitFlag::EFS;
         }
     }

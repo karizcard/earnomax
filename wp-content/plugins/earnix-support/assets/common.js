@@ -47,6 +47,7 @@
         if (!response.ok || !result?.success) {
             const error = new Error(result?.data?.message || 'ارتباط با پشتیبانی برقرار نشد.');
             error.status = response.status;
+            error.existingTicket = result?.data?.existingTicket;
             throw error;
         }
         return result.data;
@@ -66,7 +67,7 @@
     }
 
     function message(entry, onFile, native = false, staff = false) {
-        const labels = { user: staff ? 'کاربر' : 'شما', ai: 'دستیار ارنیکس', agent: entry.author || 'کارشناس ارنیکس', system: 'پشتیبانی ارنیکس' };
+        const labels = { user: staff ? 'کاربر' : 'شما', ai: 'دستیار ارنومکس', agent: entry.author || 'کارشناس ارنومکس', system: 'پشتیبانی ارنومکس' };
         const name = entry.internal ? 'یادداشت داخلی · ' + (entry.author || 'پشتیبان') : labels[entry.sender];
         const row = node('article', undefined, native ? 'chatics-message-row es-chat-row' : 'es-message');
         row.dataset.sender = entry.sender;

@@ -5,7 +5,7 @@ defined('ABSPATH') || exit;
 ?>
 <main id="earnix-support-admin" class="wrap" dir="rtl" lang="fa">
     <header class="esa-hero">
-        <div><p>ارنیکس</p><h1>پشتیبانی و تیکت‌ها</h1></div>
+        <div><p>ارنومکس</p><h1>پشتیبانی و تیکت‌ها</h1></div>
         <div class="esa-actions">
             <button type="button" data-presence aria-pressed="false">آفلاین · آنلاین شوید</button>
             <button type="button" data-theme aria-pressed="false">حالت تاریک</button>

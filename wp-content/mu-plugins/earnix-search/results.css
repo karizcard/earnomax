@@ -1,0 +1,73 @@
+.earnix-results {
+    --result-ink: var(--ex-text, #142740);
+    --result-muted: var(--ex-text-muted, #52677c);
+    --result-card: var(--ex-surface, #fff);
+    --result-line: var(--ex-border, #d6e4ef);
+    --result-accent: var(--ex-night-link, #126b70);
+    background: var(--ex-bg, #f3f6fb);
+    color: var(--result-ink);
+    min-height: 55vh;
+    padding-block: clamp(1.25rem, 4vw, 3rem) clamp(2rem, 5vw, 4.5rem);
+}
+
+.earnix-results__shell {
+    width: min(75rem, calc(100% - 2rem));
+    margin-inline: auto;
+}
+
+.earnix-results__hero {
+    position: relative;
+    z-index: 2;
+    margin-block-end: 1.5rem;
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    border-radius: 1.25rem;
+    background: radial-gradient(ellipse at 95% 0, #174f5e, transparent 62%), #0c2240;
+    color: #f1f8ff;
+}
+
+.earnix-results__hero h1 { margin: 0 0 .9rem; color: inherit; font-size: clamp(1.65rem, 3vw, 2.5rem); }
+.earnix-results__hero > p { margin: .8rem 0 0; color: #cbddeb; overflow-wrap: anywhere; }
+.earnix-results-form { max-width: 38rem; }
+.earnix-results__field { display: flex; gap: .5rem; }
+.earnix-results__field input[type="search"] {
+    width: 100%; min-width: 0; min-height: 3rem; padding: .55rem .85rem;
+    border: 1px solid var(--result-line); border-radius: .65rem;
+    background: var(--result-card); color: var(--result-ink); font: inherit;
+}
+.earnix-results__field button {
+    flex: none; padding: .5rem .85rem; border: 0; border-radius: .65rem;
+    background: #f5bb48; color: #142740; font: inherit; font-weight: 750;
+}
+.earnix-results__field button:hover { background: #ffd16c; color: #142740; }
+
+.earnix-results__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.earnix-result { min-width: 0; }
+.earnix-results .earnix-result__link {
+    display: grid; align-content: start; min-height: 100%; overflow: hidden;
+    border: 1px solid var(--result-line); border-radius: 1rem;
+    background: var(--result-card); color: var(--result-ink);
+    box-shadow: 0 6px 16px #1427400b; text-decoration: none;
+}
+.earnix-results .earnix-result__link:hover { border-color: var(--result-accent); }
+.earnix-result__link:focus-visible, .earnix-results__field :focus-visible { outline: 2px solid #1c9f97; outline-offset: 3px; }
+.earnix-result__image { display: block; overflow: hidden; background: var(--result-line); aspect-ratio: 2.35; }
+.earnix-result__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.earnix-result__copy { min-width: 0; padding: 1rem; }
+.earnix-result__type { color: var(--result-accent); font-size: .875rem; font-weight: 700; }
+.earnix-result__copy h2 { margin: .3rem 0 0; color: var(--result-ink); font-size: 1.15rem; line-height: 1.55; overflow-wrap: anywhere; }
+.earnix-result__link:hover h2 { color: var(--result-accent); }
+.earnix-result__copy p { margin: .45rem 0 0; color: var(--result-muted); line-height: 1.8; overflow-wrap: anywhere; }
+.earnix-results .earnix-result--compact .earnix-result__link {
+    grid-template-columns: 3.5rem minmax(0, 1fr); align-items: start; gap: .8rem; padding: 1rem;
+}
+.earnix-result--compact .earnix-result__image { aspect-ratio: 1; border: 1px solid var(--result-line); border-radius: .75rem; background: #fff; }
+.earnix-result--compact .earnix-result__image img { object-fit: contain; }
+.earnix-result--compact .earnix-result__copy { padding: 0; }
+.earnix-results .earnix-result__icon { display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 1; border-radius: .75rem; background: var(--result-line); color: var(--result-accent); font-size: 1.4rem; }
+
+.earnix-results__empty { padding: 1.5rem; border: 1px solid var(--result-line); border-radius: 1rem; background: var(--result-card); }
+.earnix-results__empty h2 { color: inherit; font-size: 1.25rem; }
+.earnix-results__empty p { margin: 0; color: var(--result-muted); }
+.earnix-results .nav-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: 1.5rem; }
+.earnix-results .page-numbers { display: grid; place-items: center; min-width: 2.5rem; min-height: 2.5rem; padding-inline: .55rem; border: 1px solid var(--result-line); border-radius: .6rem; background: var(--result-card); color: var(--result-ink); }
+.earnix-results .page-numbers.current { border-color: var(--result-accent); color: var(--result-accent); font-weight: 750; }

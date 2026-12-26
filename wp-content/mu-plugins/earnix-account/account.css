@@ -1,0 +1,1009 @@
+.earnix-account-menu,
+.earnix-account-page {
+    --account-background: #fff;
+    --account-text: #162d40;
+    --account-border: #dbe6ea;
+    --account-hover: #edf7f5;
+    --account-accent: #087761;
+    --account-danger: #a32535;
+    color: var(--account-text);
+}
+
+[data-earnix-theme="dark"] :is(.earnix-account-menu, .earnix-account-page) {
+    --account-background: #17273c;
+    --account-text: #eaf2f8;
+    --account-border: #344960;
+    --account-hover: #233d51;
+    --account-accent: #7bdac3;
+    --account-danger: #ffabb5;
+}
+
+.earnix-account-menu {
+    position: relative;
+}
+
+.earnix-account-menu > summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: max-content;
+    padding: 2px 4px;
+    border-radius: 10px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.earnix-account-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.earnix-account-avatar {
+    position: relative;
+    display: grid;
+    width: var(--account-avatar-size, 48px);
+    height: var(--account-avatar-size, 48px);
+    place-items: center;
+    border-radius: 50%;
+    background: #087761;
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+:is(.earnix-account-menu, .earnix-account-page) .earnix-account-avatar > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.earnix-account-avatar [hidden] {
+    display: none;
+}
+
+.earnix-account-chevron {
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg) translateY(-2px);
+}
+
+.earnix-account-links {
+    position: absolute;
+    z-index: 100;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-end: 0;
+    min-width: 12rem;
+    padding: 6px;
+    border: 1px solid var(--account-border);
+    border-radius: 12px;
+    background: var(--account-background);
+    box-shadow: 0 10px 28px #0e243326;
+}
+
+.earnix-account-links a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 7px;
+    color: var(--account-text);
+    text-decoration: none;
+}
+
+.earnix-account-links a:hover {
+    background: var(--account-hover);
+    color: var(--account-accent);
+}
+
+.earnix-account-links a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 5px 8px;
+}
+
+.earnix-account-links .dashicons {
+    display: grid;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--account-hover);
+    color: var(--account-accent);
+    font-size: 17px;
+}
+
+.earnix-account-links .earnix-account-logout {
+    border-block-start: 1px solid var(--account-border);
+    color: var(--account-danger);
+}
+
+.earnix-account-links .earnix-account-logout:hover,
+.earnix-account-links .earnix-account-logout:focus-visible,
+.earnix-account-links .earnix-account-logout .dashicons {
+    background: color-mix(in srgb, var(--account-danger) 9%, var(--account-background));
+    color: var(--account-danger);
+}
+
+.earnix-account-menu :focus-visible,
+.earnix-account-page :focus-visible {
+    outline: 2px solid var(--account-accent);
+    outline-offset: 2px;
+}
+
+.elementor-sticky__spacer .earnix-account-menu {
+    visibility: hidden;
+}
+
+.earnix-account-page {
+    --account-muted: #506779;
+    --account-canvas: #eef3f5;
+    --account-field: #f5f8f9;
+    --account-navy: #102b3c;
+    --account-tile: #e8f4ef;
+    --account-tile-alt: #e9effa;
+    min-height: 72vh;
+    padding: clamp(24px, 5vw, 64px) clamp(14px, 4vw, 48px);
+    background: radial-gradient(ellipse at 88% 0, #dcece6 0, transparent 48%), var(--account-canvas);
+    font-family: Vazirmatn, system-ui, sans-serif;
+}
+
+[data-earnix-theme="dark"] .earnix-account-page {
+    --account-muted: #adbed0;
+    --account-canvas: #0d1b2b;
+    --account-field: #101f31;
+    --account-tile: #183c37;
+    --account-tile-alt: #213551;
+    background: radial-gradient(ellipse at 88% 0, #163235 0, transparent 52%), var(--account-canvas);
+}
+
+.earnix-account-shell {
+    display: grid;
+    grid-template-columns: clamp(240px, 23vw, 268px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(18px, 2.6vw, 34px);
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+.earnix-account-sidebar,
+.earnix-account-card {
+    min-width: 0;
+    border: 1px solid var(--account-border);
+    border-radius: 22px;
+    background: var(--account-background);
+    box-shadow: 0 12px 28px #102b3c08;
+}
+
+.earnix-account-sidebar {
+    padding: 15px;
+}
+
+.earnix-account-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 5px 20px;
+    border-block-end: 1px solid var(--account-border);
+    overflow-wrap: anywhere;
+}
+
+.earnix-account-identity .earnix-account-avatar {
+    --account-avatar-size: 60px;
+    flex: 0 0 var(--account-avatar-size);
+    border-radius: 50%;
+    background: var(--account-tile);
+    color: var(--account-accent);
+}
+
+.earnix-account-identity strong,
+.earnix-account-identity small {
+    display: block;
+    line-height: 1.6;
+}
+
+.earnix-account-identity small {
+    margin-block-start: 3px;
+    color: var(--account-muted);
+}
+
+.earnix-account-tabs {
+    display: grid;
+    gap: 5px;
+    margin-block-start: 13px;
+}
+
+.earnix-account-tabs a,
+.earnix-account-finance > summary {
+    --account-icon-background: var(--account-tile-alt);
+    --account-icon-color: var(--account-text);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 6px 9px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: var(--account-text);
+    font-size: .92rem;
+    font-weight: 600;
+    line-height: 1.45;
+    text-decoration: none;
+}
+
+.earnix-account-tab-icon {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--account-icon-background);
+    color: var(--account-icon-color);
+}
+
+.earnix-account-tabs svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.earnix-account-icon-knob {
+    fill: var(--account-icon-background);
+}
+
+.earnix-account-tabs a:hover,
+.earnix-account-finance > summary:hover,
+.earnix-account-finance[open] > summary {
+    --account-icon-background: var(--account-tile);
+    --account-icon-color: var(--account-accent);
+    background: var(--account-hover);
+    color: var(--account-accent);
+}
+
+.earnix-account-tabs a[aria-current="page"] {
+    --account-icon-background: var(--account-accent);
+    --account-icon-color: var(--account-background);
+    border-color: color-mix(in srgb, var(--account-accent) 24%, var(--account-border));
+    background: var(--account-hover);
+    color: var(--account-accent);
+    font-weight: 750;
+}
+
+.earnix-account-finance > summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.earnix-account-finance > summary::-webkit-details-marker {
+    display: none;
+}
+
+.earnix-account-tabs .earnix-account-finance-arrow {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin-inline-start: auto;
+}
+
+.earnix-account-finance[open] .earnix-account-finance-arrow {
+    transform: rotate(180deg);
+}
+
+.earnix-account-finance-links {
+    display: grid;
+    gap: 3px;
+    margin-block: 6px 3px;
+    margin-inline-start: 25px;
+    padding-inline-start: 9px;
+    border-inline-start: 1px solid var(--account-border);
+}
+
+.earnix-account-finance-links a {
+    --account-icon-background: var(--account-field);
+    gap: 8px;
+    min-height: 42px;
+    padding: 4px 6px;
+    font-size: .84rem;
+}
+
+.earnix-account-finance-links .earnix-account-tab-icon {
+    flex-basis: 27px;
+    width: 27px;
+    height: 27px;
+    border-radius: 7px;
+}
+
+.earnix-account-finance-links svg {
+    width: 16px;
+    height: 16px;
+}
+
+.earnix-account-tabs .earnix-account-exit {
+    --account-icon-background: color-mix(in srgb, var(--account-danger) 9%, var(--account-background));
+    --account-icon-color: var(--account-danger);
+    margin-block-start: 3px;
+    color: var(--account-danger);
+}
+
+.earnix-account-tabs .earnix-account-exit:hover {
+    background: var(--account-icon-background);
+}
+
+@media (max-width: 850px) {
+    .earnix-account-finance[open] {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 560px) {
+    .earnix-account-tabs > a,
+    .earnix-account-finance > summary {
+        gap: 7px;
+        padding-inline: 5px;
+        font-size: .84rem;
+    }
+
+    .earnix-account-tab-icon {
+        flex-basis: 30px;
+        width: 30px;
+        height: 30px;
+    }
+}
+
+.earnix-account-content {
+    display: grid;
+    gap: clamp(18px, 2.5vw, 28px);
+    min-width: 0;
+}
+
+.earnix-account-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: 284px;
+    padding: clamp(24px, 5vw, 56px);
+    overflow: hidden;
+    border-radius: 26px;
+    background:
+        radial-gradient(ellipse at 10% 126%, #1b806b, transparent 67%),
+        linear-gradient(120deg, #153e48, var(--account-navy) 71%);
+    color: #fff;
+}
+
+.earnix-account-hero-copy {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.earnix-account-hero h1,
+.earnix-account-heading h1 {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(1.85rem, 4.3vw, 3.2rem);
+    font-weight: 850;
+    line-height: 1.25;
+}
+
+.earnix-account-hero p {
+    margin: 12px 0 22px;
+    color: #c0ebdd;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    overflow-wrap: anywhere;
+}
+
+.earnix-account-hero-action,
+.earnix-account-page .earnix-account-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: .92rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.earnix-account-hero-action {
+    background: #d6f5e7;
+    color: #113c34;
+}
+
+.earnix-account-hero-action:is(:hover, :focus) {
+    background: #fff;
+    color: #113c34;
+}
+
+.earnix-account-hero-art {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: grid;
+    width: 45%;
+    place-items: center;
+}
+
+.earnix-account-hero-art::before {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#c8f6e320 1px, transparent 1px),
+        linear-gradient(90deg, #c8f6e320 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse at center, #000, transparent 76%);
+    content: "";
+}
+
+.earnix-account-hero-portrait,
+.earnix-account-preview-portrait {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.earnix-account-hero-portrait {
+    width: min(80%, 210px);
+    border: 1px solid #b3edd85c;
+    box-shadow: 0 0 0 13px #c4eed811, 0 0 0 27px #c4eed812, 0 0 0 43px #c4eed80a;
+}
+
+.earnix-account-hero-portrait .earnix-account-avatar,
+.earnix-account-preview .earnix-account-avatar {
+    width: 80%;
+    height: auto;
+    aspect-ratio: 1;
+    background: linear-gradient(145deg, #d3f2d6, #87d5c4);
+    color: #124638;
+    font-size: clamp(1.3rem, 4vw, 3.35rem);
+    font-weight: 850;
+    box-shadow: inset 0 0 0 1px #ffffff80, 0 10px 28px #092c3350;
+}
+
+.earnix-account-grid,
+.earnix-account-settings-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+    gap: clamp(14px, 2.2vw, 24px);
+}
+
+.earnix-account-card {
+    padding: clamp(18px, 2.7vw, 28px);
+}
+
+.earnix-account-card h2,
+.earnix-account-quick h2 {
+    margin: 0 0 16px;
+    color: var(--account-text);
+    font-size: 1.13rem;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.earnix-account-profile,
+.earnix-account-shortcuts {
+    margin: 0;
+}
+
+.earnix-account-profile div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 12px 0;
+    border-block-start: 1px solid var(--account-border);
+}
+
+.earnix-account-profile div:last-child {
+    padding-block-end: 0;
+}
+
+.earnix-account-profile dt {
+    color: var(--account-muted);
+}
+
+.earnix-account-profile dd {
+    margin: 0;
+    font-weight: 670;
+    overflow-wrap: anywhere;
+}
+
+.earnix-account-quick {
+    min-width: 0;
+    padding-block: 5px;
+}
+
+.earnix-account-shortcuts {
+    display: grid;
+    gap: 9px;
+    padding: 0;
+    list-style: none;
+}
+
+.earnix-account-shortcuts a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 74px;
+    padding: 10px 13px;
+    border: 1px solid var(--account-border);
+    border-radius: 16px;
+    background: var(--account-background);
+    color: var(--account-text);
+    text-decoration: none;
+}
+
+.earnix-account-shortcuts a:hover {
+    border-color: var(--account-accent);
+    color: var(--account-text);
+}
+
+.earnix-account-shortcuts strong,
+.earnix-account-shortcuts small {
+    display: block;
+}
+
+.earnix-account-shortcuts small {
+    margin-block-start: 2px;
+    color: var(--account-muted);
+    line-height: 1.5;
+}
+
+.earnix-account-shortcut-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--account-tile);
+    color: var(--account-accent);
+}
+
+.earnix-account-shortcuts li + li .earnix-account-shortcut-icon {
+    background: var(--account-tile-alt);
+}
+
+.earnix-account-shortcut-arrow {
+    color: var(--account-muted);
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.earnix-account-heading {
+    padding-block: 5px 0;
+}
+
+.earnix-account-heading h1 {
+    font-size: clamp(1.7rem, 4vw, 2.55rem);
+}
+
+.earnix-settings-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 5px;
+    border: 1px solid var(--account-border);
+    border-radius: 15px;
+    background: var(--account-background);
+}
+
+.earnix-settings-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    color: var(--account-text);
+    text-decoration: none;
+}
+
+.earnix-settings-nav a:is(:hover, [aria-current="page"]) {
+    background: var(--account-hover);
+    color: var(--account-accent);
+}
+
+.earnix-settings-nav a[aria-current="page"] {
+    font-weight: 750;
+}
+
+.earnix-settings-stack {
+    display: grid;
+    gap: 16px;
+}
+
+.earnix-settings-card > p,
+.earnix-settings-session-form p {
+    margin: 0 0 16px;
+    color: var(--account-muted);
+}
+
+.earnix-settings-card > .earnix-account-feedback {
+    color: var(--account-accent);
+}
+
+.earnix-settings-card > .earnix-account-feedback[role="alert"] {
+    color: var(--account-danger);
+}
+
+.earnix-settings-themes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 590px;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.earnix-settings-theme-choice {
+    position: relative;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.earnix-settings-theme-choice input {
+    position: absolute;
+    inset-block-end: 12px;
+    inset-inline-end: 10px;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--account-accent);
+}
+
+.earnix-settings-theme-card {
+    display: grid;
+    gap: 8px;
+    height: 100%;
+    padding: 7px;
+    border: 1px solid var(--account-border);
+    border-radius: 12px;
+    background: var(--account-field);
+    font-size: .9rem;
+    line-height: 1.45;
+}
+
+.earnix-settings-theme-card > span:last-child {
+    padding-inline-end: 20px;
+}
+
+.earnix-settings-theme-choice input:checked + .earnix-settings-theme-card {
+    border-color: var(--account-accent);
+    box-shadow: inset 0 0 0 1px var(--account-accent);
+}
+
+.earnix-settings-theme-choice input:focus-visible + .earnix-settings-theme-card {
+    outline: 2px solid var(--account-accent);
+    outline-offset: 2px;
+}
+
+.earnix-settings-theme-swatch {
+    min-height: clamp(30px, 8vw, 68px);
+    border-radius: 7px;
+    background: linear-gradient(#b2d7cd 0 22%, transparent 22%), #f4f8f7;
+}
+
+.earnix-settings-theme-swatch--dark {
+    background: linear-gradient(#338071 0 22%, transparent 22%), #172a40;
+}
+
+.earnix-settings-theme-swatch--system {
+    background: linear-gradient(90deg, #b2d7cd 50%, #338071 50%) top / 100% 22% no-repeat,
+        linear-gradient(90deg, #f4f8f7 50%, #172a40 50%);
+}
+
+.earnix-settings-inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+}
+
+.earnix-settings-inline-form label,
+.earnix-settings-name-fields > div {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+.earnix-settings-inline-form select {
+    min-width: 145px;
+    min-height: 44px;
+    padding: 7px 12px;
+    border: 1px solid var(--account-border);
+    border-radius: 10px;
+    background: var(--account-field);
+    color: var(--account-text);
+}
+
+.earnix-settings-inline-form a {
+    align-self: center;
+    color: var(--account-accent);
+}
+
+.earnix-settings-session-form {
+    margin-block-start: 20px;
+}
+
+.earnix-settings-name-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.earnix-account-settings-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: stretch;
+}
+
+.earnix-account-editor form {
+    display: grid;
+    gap: 9px;
+}
+
+.earnix-account-editor label {
+    margin-top: 8px;
+    font-weight: 720;
+}
+
+.earnix-account-editor input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--account-border);
+    border-radius: 12px;
+    background: var(--account-field);
+    color: var(--account-text);
+}
+
+:is(#earnix-password-settings, .earnix-account-settings-grid) {
+    --settings-input-surface: #f7fafb;
+    --settings-input-line: #d8e4eb;
+    --settings-input-text: #102538;
+    --settings-input-ring: #268976;
+}
+
+[data-earnix-theme="dark"] :is(#earnix-password-settings, .earnix-account-settings-grid) {
+    --settings-input-surface: #1b3045;
+    --settings-input-line: #375064;
+    --settings-input-text: #edf5fa;
+    --settings-input-ring: #61c9b4;
+}
+
+#earnix-password-settings form > div:has(> input[type="password"]) {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+:is(#earnix-password-settings input[type="password"], #earnix-first-name, #earnix-last-name, #earnix-display-name, #earnix-profile-photo) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 13px;
+    border: 1px solid var(--settings-input-line);
+    border-radius: 12px;
+    background-color: var(--settings-input-surface);
+    color: var(--settings-input-text);
+    font: inherit;
+}
+
+#earnix-profile-photo {
+    padding: 5px;
+}
+
+:is(#earnix-password-settings input[type="password"], #earnix-first-name, #earnix-last-name, #earnix-display-name, #earnix-profile-photo):focus-visible {
+    outline: 2px solid var(--settings-input-ring);
+    outline-offset: 2px;
+}
+
+.earnix-account-editor form p {
+    margin: 0;
+    color: var(--account-muted);
+    font-size: .87rem;
+    line-height: 1.7;
+}
+
+.earnix-account-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-block-start: 15px;
+}
+
+.earnix-account-form-actions a {
+    color: var(--account-accent);
+}
+
+.earnix-account-page .earnix-account-primary {
+    border-color: #086653;
+    background: #086653;
+    color: #fff;
+}
+
+.earnix-account-page .earnix-account-primary:is(:hover, :focus) {
+    background: #075345;
+    color: #fff;
+}
+
+.earnix-account-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, var(--account-tile), var(--account-background) 73%);
+    text-align: center;
+}
+
+.earnix-account-preview-portrait {
+    width: min(clamp(168px, 17vw, 204px), 100%);
+    margin-block: 6px 14px;
+    border: 1px solid var(--account-border);
+    background: var(--account-background);
+    box-shadow: 0 0 0 6px var(--account-tile);
+}
+
+.earnix-account-preview .earnix-account-avatar {
+    width: 88%;
+    font-size: 3.2rem;
+}
+
+.earnix-account-preview strong {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.earnix-account-photo-form {
+    display: grid;
+    gap: 7px;
+    width: 100%;
+    margin-block-start: 18px;
+    text-align: start;
+}
+
+.earnix-account-photo-form label {
+    font-weight: 720;
+}
+
+.earnix-account-photo-form input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 5px;
+    border: 1px solid var(--account-border);
+    border-radius: 12px;
+    background: var(--account-field);
+    color: var(--account-text);
+    font-size: .85rem;
+}
+
+.earnix-account-photo-form input::file-selector-button {
+    margin-inline-end: 7px;
+    padding: 6px 9px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--account-hover);
+    color: var(--account-accent);
+    font: inherit;
+    cursor: pointer;
+}
+
+.earnix-account-photo-form p {
+    margin: 0;
+    color: var(--account-muted);
+    font-size: .82rem;
+}
+
+.earnix-account-photo-form .earnix-account-form-actions {
+    margin-block-start: 4px;
+}
+
+.earnix-account-page .earnix-account-remove-photo {
+    min-height: 44px;
+    padding: 7px 11px;
+    border: 1px solid var(--account-border);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--account-danger);
+    font-size: .9rem;
+}
+
+.earnix-account-page .earnix-account-remove-photo:hover {
+    border-color: var(--account-danger);
+    color: var(--account-danger);
+}
+
+.earnix-account-feedback {
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--account-hover);
+    color: var(--account-accent);
+}
+
+.earnix-account-feedback[role="alert"] {
+    color: var(--account-danger);
+}
+
+@media (max-width: 850px) {
+    .earnix-account-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .earnix-account-sidebar {
+        padding: 10px 13px;
+    }
+
+    .earnix-account-identity {
+        padding-block: 3px 10px;
+    }
+
+    .earnix-account-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        margin-block-start: 7px;
+    }
+}
+
+@media (max-width: 767px) {
+    .earnix-account-menu {
+        --account-avatar-size: 42px;
+    }
+
+    .earnix-account-identity .earnix-account-avatar {
+        --account-avatar-size: 54px;
+    }
+}
+
+@media (max-width: 560px) {
+    .earnix-account-grid,
+    .earnix-account-settings-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .earnix-settings-nav a {
+        gap: 4px;
+        padding-inline: 6px;
+        font-size: .83rem;
+    }
+
+    .earnix-settings-nav .dashicons {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+    }
+
+    .earnix-settings-theme-card {
+        font-size: .78rem;
+    }
+
+    .earnix-account-hero {
+        min-height: 220px;
+        grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    }
+
+    .earnix-account-hero-art {
+        width: 36%;
+    }
+}
+

@@ -156,7 +156,7 @@ final class Reports {
         while (ob_get_level() && ob_end_clean()) {
             // Prevent buffered markup from being prepended to the workbook.
         }
-        $name = 'earnix-clicks-' . Calendar::now()->format('Y-m-d') . '.xlsx';
+        $name = 'earnix-clicks-' . str_replace('/', '-', Calendar::date(Calendar::now())) . '.xlsx';
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="' . $name . '"');
         header('X-Content-Type-Options: nosniff');

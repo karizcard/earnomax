@@ -15,7 +15,7 @@ $periods = [
     <header class="ect-header">
         <div class="ect-heading">
             <span class="ect-heading-icon dashicons dashicons-chart-area" aria-hidden="true"></span>
-            <div><p class="ect-brand">ارنیکس</p><h1>آمار کلیک‌ها</h1><p>بازدید از سایت مؤسسات مالی · ساعت تهران</p></div>
+            <div><p class="ect-brand">ارنومکس</p><h1>آمار کلیک‌ها</h1><p>بازدید از سایت مؤسسات مالی · ساعت تهران</p></div>
         </div>
         <div class="ect-actions">
             <button type="button" data-theme-toggle aria-pressed="false"><span class="ect-theme-icon" aria-hidden="true"></span><span data-theme-label>حالت تاریک</span></button>

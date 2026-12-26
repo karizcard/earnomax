@@ -50,10 +50,13 @@
                 const cell = ui.node('td');
                 const text = ui.node('bdi', value, [5, 6].includes(index) ? 'esa-chip' : undefined);
                 if (index === 0 || index === 2) text.dir = 'ltr';
-                if (index === 4) cell.className = 'esa-subject';
                 if (index === 5) text.dataset.status = ticket.status;
                 if (index === 6) text.dataset.priority = ticket.priority;
                 cell.append(text);
+                if (index === 4) {
+                    cell.className = 'esa-subject';
+                    if (ticket.topic) cell.append(ui.node('small', ticket.topic, 'esa-topic'));
+                }
                 row.append(cell);
             });
             const operation = ui.node('td');
@@ -155,7 +158,7 @@
             if (atEnd) timeline.scrollTop = timeline.scrollHeight;
             if (historic.length === data.messages.length) before = data.before;
             by('[data-ticket-title]').textContent = (ticket.subject || 'گفتگو') + ' · ' + ticket.number;
-            by('[data-ticket-meta]').textContent = [ticket.name, ticket.mobile, ticket.member ? 'عضو' : 'مهمان',
+            by('[data-ticket-meta]').textContent = [ticket.topic, ticket.name, ticket.mobile, ticket.member ? 'عضو' : 'مهمان',
                 ticket.channel === 'live' ? 'گفتگوی زنده' : 'تیکت', config.reasons[ticket.reason]].filter(Boolean).join(' · ');
             by('[data-summary]').textContent = ticket.summary;
             if (!dirty) {
